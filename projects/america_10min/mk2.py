@@ -213,17 +213,25 @@ zf(US_ALL, 'us', w('stretches'), 17.4, alpha=.9, sep=True)
 flash(w('stretches'), .35)
 M(w('reaches') - .2, -122, 38, 98, 76, -6, d=1.5)                      # out over the Pacific
 carrow([-121.5, 37], [-156.5, 21.5], w('reaches'), 14.4, draw=.9, bend=-.12)
+leader([-157.4, 20.9], 'HAWAII', w('reaches') + .85, 14.4, h=130, sub='MIDDLE OF THE PACIFIC')   # name at the arrow's tip
+punch(w('reaches') + .9, .12)
 M(w('grew') - .1, -104, 41, 74, 74, 4, d=1.3)
 count(4, w('four') - .2, 17.5, xy=(1480, 330), frm=1, t=w('four'), dur=.8, prefix='×', size=200, color='#fff', glow='rgba(47,168,255,.7)', label='BIGGER')
 punch(w('four'), .2)
-# bought / won / taken
+# bought / won / taken: one at a time, each with its own push-in and its own region
 M(w('some') - .2, -101, 39.5, 58, 62, 8, d=1.4)
 zf('us48', 'us', 17.4, 25.2, alpha=.55)
-icon('paid', w('bought'), 25.0, ll=[-98, 42], big=True, color=GREEN, label='BOUGHT', size=68, lsize=40)
-punch(w('bought'), .14)
-icon('swords', w('won', 19), 25.0, ll=[-114, 37], big=True, color='#b3121f', label='WON', size=68, lsize=40)
-punch(w('won', 19), .14); shake(w('war', 20), .012)
-icon('pan_tool', w('taken'), 25.0, ll=[-104, 45.5], big=True, color='#b3121f', label='TAKEN', size=68, lsize=40)
+M(w('bought') - .35, -96, 41.5, 48, 64, 4, d=1.1)
+glow('louisiana', w('bought') - .05, w('some', 19.5) + .1, color=GOLD, alpha=.34, flash=.4)
+icon('paid', w('bought'), w('some', 19.5) + .15, ll=[-98, 42], big=True, color=GREEN, label='BOUGHT', size=80, lsize=46)
+punch(w('bought'), .16)
+M(w('won', 19) - .35, -113, 37.5, 48, 64, -4, d=1.1)
+glow('cession', w('won', 19) - .05, w('and', 21.5) + .1, color='#ff2a3c', alpha=.3, flash=.4)
+icon('swords', w('won', 19), w('and', 21.5) + .15, ll=[-114, 37], big=True, color='#b3121f', label='WON', size=80, lsize=46)
+punch(w('won', 19), .16); shake(w('war', 20), .012)
+M(w('simply') - .2, -102, 42.5, 52, 64, 6, d=1.3)
+zf('west_native', 'native', w('taken') - .1, 25.2, alpha=.6)
+icon('pan_tool', w('taken'), 25.2, ll=[-104, 45.5], big=True, color='#b3121f', label='TAKEN', size=80, lsize=46)
 punch(w('taken'), .2); shake(w('taken'), .02)
 # one deal doubled the country
 M(w('one', 25) - .2, -96, 40, 54, 76, -4, d=1.3)
@@ -828,12 +836,13 @@ KEY = {'icon', 'leader', 'maptext', 'count', 'title', 'nslam', 'rtag', 'stamp', 
 starts = sorted({(round(s['t'][0] if isinstance(s['t'], list) else s['t'], 2), json.dumps(s.get('lonlat'))) for s in sc if s['type'] in KEY})
 heroes = [tuple(s['t']) for s in sc if s['type'] == 'hero']
 stt = dict(lon=-77.5, lat=38.4, dist=27, pitch=70, head=-6)
-added, flip = [], 1
+added = []
 for i, m in enumerate(MV):
     stt = state_after(m, stt)
     end = m['t'] + m['d']
     nxt = MV[i + 1]['t'] if i + 1 < len(MV) else DUR - 1
     t = end
+    flip = 1 if math.sin(m['t'] * 12.9898) * 43758.5453 % 1 < .5 else -1   # fixed per gap, so one edit never shifts the camera elsewhere
     while nxt - t > 4.6:
         cand = [(ts, ll) for ts, ll in starts if t + 1.6 <= ts <= min(t + 4.2, nxt - 1.8)]
         if cand:
@@ -842,7 +851,7 @@ for i, m in enumerate(MV):
             ts, ll = t + min(3.6, (nxt - t) / 2), 'null'
         ll = json.loads(ll)
         flip = -flip
-        k = .80 if flip < 0 else 1.2
+        k = .80 if flip < 0 or stt['dist'] > 50 else 1.2     # wide shots only push in (pulling out further would show the map's edge)
         x = dict(t=round(ts - .35, 2), d=1.4, dist=round(stt['dist'] * k, 1), head=round(stt['head'] + 4 * flip, 1))
         if ll and not any(a <= ts <= b for a, b in heroes):
             x['lon'] = round(stt['lon'] + (ll[0] - stt['lon']) * .3, 2)

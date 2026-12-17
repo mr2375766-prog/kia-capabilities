@@ -345,12 +345,14 @@ const setCam=c=>{const pit=Math.min(85,c.pit)*Math.PI/180,head=c.head*Math.PI/18
  U.cam.value=(P.grade?.cloud??.22)*ss((c.dist-5)/20);U.glit.value=ss((c.dist-8)/22)};   // clouds fade out in close-ups (the cloud texture is low-res)
 const CRV={};const curveOf=path=>{const k=JSON.stringify(path);return CRV[k]??=new THREE.CatmullRomCurve3(path.map(([x,y])=>new THREE.Vector3(x,0,y)))};
 let camAt=null;
+// drift direction after a move that does not say it: a fixed pseudo-random sign from the move's time, so editing one beat never changes the camera elsewhere
+const hsg=t=>{const x=Math.sin(t*12.9898+78.233)*43758.5453;return x-Math.floor(x)<.5?-1:1};
 if(P.cam2){const C=P.cam2,s0=C.start,segs=[];
- let cur=[s0.lon,s0.lat,Math.log(s0.dist),s0.pitch??70,s0.head??0],R=C.drift0??[0,0,-.03,0,.25],tp=C.t0??0,alt=1;
+ let cur=[s0.lon,s0.lat,Math.log(s0.dist),s0.pitch??70,s0.head??0],R=C.drift0??[0,0,-.03,0,.25],tp=C.t0??0;
  for(const m of C.moves){const Dm=m.d??1.3;
   if(m.t>tp){segs.push({k:0,a:tp,b:m.t,P:cur.slice(),R:R.slice()});cur=cur.map((v,i)=>v+R[i]*(m.t-tp))}
   const P1=[m.lon??cur[0],m.lat??cur[1],m.dist!=null?Math.log(m.dist):cur[2],m.pitch??cur[3],m.head??cur[4]],dz=P1[2]-cur[2],dh=P1[4]-cur[4];
-  let R2=m.drift;if(!R2){const zs=Math.abs(dz)>.05?Math.sign(dz):(alt=-alt),vw=Math.exp(P1[2])*.61*1.78/KX,dl=P1[0]-cur[0],ps=Math.abs(dl)>vw*.05?Math.sign(dl):-(Math.sign(R[0])||1);R2=[ps*(m.pd??.018)*vw,0,zs*(m.zd??.05),0,(Math.abs(dh)>.3?Math.sign(dh):-(Math.sign(R[4])||1))*(m.hd??.3)]}
+  let R2=m.drift;if(!R2){const zs=Math.abs(dz)>.05?Math.sign(dz):hsg(m.t),vw=Math.exp(P1[2])*.61*1.78/KX,dl=P1[0]-cur[0],ps=Math.abs(dl)>vw*.05?Math.sign(dl):hsg(m.t+.37);R2=[ps*(m.pd??.018)*vw,0,zs*(m.zd??.05),0,(Math.abs(dh)>.3?Math.sign(dh):hsg(m.t+.71))*(m.hd??.3)]}
   const vh=Math.exp(Math.max(cur[2],P1[2]))*.61,pan=Math.hypot((P1[0]-cur[0])*KX,P1[1]-cur[1])/vh;
   segs.push({k:1,a:m.t,b:m.t+Dm,P0:cur.slice(),P1,V0:R.slice(),V1:R2.slice(),arc:m.arc??(pan>.8?Math.log(1+pan)*.75:0)});
   cur=P1;R=R2;tp=m.t+Dm}
