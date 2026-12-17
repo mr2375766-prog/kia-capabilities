@@ -3,7 +3,7 @@
 - voice on top, music always present underneath and ducked while the voice speaks;
 - a whoosh (plus a low hit on big moves) centred on the speed peak of every camera move;
 - a sound for every on-screen animation (slams, pops, ticks, typing, stamps, flags, routes ...);
-- master at -14 LUFS with a true-peak limit of -1 dBTP.
+- master at -14 LUFS with a peak limit of -1.6 dBFS (about -1 dBTP after the AAC encode).
 
 Usage: python3 mix2.py BUILD_DIR SFX_DIR MUSIC_PLAN.json OUT.wav
   BUILD_DIR holds project.json, sfx_events.json and the voice file named in project.json.
@@ -283,8 +283,8 @@ with wave.open(tmp, 'wb') as f:
     f.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
 st = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 j = json.loads(st[st.rindex('{'):st.rindex('}') + 1])
-af = (f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
-      f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.89:level=false")
+af = (f"loudnorm=I=-14:TP=-1.6:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+      f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.83:level=false")   # 0.83 = -1.6 dBFS, leaves room for the AAC encode
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR), OUTW], check=True)
 os.remove(tmp)
 st = subprocess.run(['ffmpeg', '-hide_banner', '-i', OUTW, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
