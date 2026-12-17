@@ -242,8 +242,9 @@ flash(w('doubled'), .45); punch(w('doubled'), .22); shake(w('doubled'), .015)
 count(3, w('three', 27) - .2, 30.2, xy=(1480, 330), frm=0, t=w('three', 27), dur=.6, suffix='¢', size=190, label='PER ACRE')
 # Alaska mocked, then gold
 M(w('another') - .2, -150, 63, 40, 70, -10, d=1.5)
-zf('alaska', 'ru', w('another'), w('mocked'), alpha=.9)
-zf('alaska', 'us', w('mocked'), 36.5, alpha=.9)
+# Russian flag while the camera flies in and lands; it turns American on "purchase" (it was 0.6 s, mid-flight, and blinked)
+zf('alaska', 'ru', w('another'), w('purchase', 32) - .05, alpha=.9)
+zf('alaska', 'us', w('purchase', 32) - .05, 36.5, alpha=.9)
 stamp('FOLLY', w('dumbest'), 34.0, xy=(1300, 790), size=130, rot=-11)
 E(w('mocked') + .2, 'laugh', gain=-12)
 M(w('until') - .1, -158, 64.5, 26, 62, 6, d=1.2)
@@ -865,6 +866,14 @@ print('auto moves added:', len(added))
 for a, b in zip(MV, MV[1:]):          # a move must finish before the next starts
     if a['t'] + a['d'] > b['t'] - .05:
         a['d'] = round(max(.6, b['t'] - .05 - a['t']), 2)
+# flag handoffs: the outgoing flag stays until the incoming one on the same region has fully come in
+# (a .35 s fade-out meeting a .4-.7 s fade-in left the region empty for a moment: the flag blinked)
+ZFL = [s for s in sc if s['type'] == 'zflag']
+for A_ in ZFL:
+    for B_ in ZFL:
+        c_ = B_['t'][0]
+        if B_ is not A_ and set(A_['names']) & set(B_['names']) and c_ > A_['t'][0] and A_['t'][1] - .6 < c_ <= A_['t'][1] + .3:
+            A_['t'][1] = round(max(A_['t'][1], c_ + (.4 if B_.get('cont') else .7)), 2)
 LAYER = {'zflag': 0, 'zone2': 0, 'hatch': 0, 'ghost': 0, 'spot': 1, 'route2': 1, 'network': 1, 'measure': 1, 'maptext': 1, 'xmark': 1, 'leader': 2, 'icon': 2,
          'carrow': 2, 'bubble': 2, 'rtag': 3, 'title': 3, 'nslam': 3, 'count': 3, 'pills': 3, 'lower3': 3, 'stamp': 3, 'portrait': 4, 'hero': 4,
          'vignette': 5, 'flash': 5, 'globe': 5, 'endcard': 6}
