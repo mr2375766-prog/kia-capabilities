@@ -110,3 +110,13 @@ Pacing was measured with `engine/scripts/watch.py`. Read this file before writin
 5. **The "it happened before" line:** fast montage of old borders, 0.4–0.5 s each, with a tick sound per shape.
 6. **The end of the hook:** the title.
 7. **Check with `watch.py`:** motion p50 ≥ 5.5, still seconds ≤ 8 %, longest still ≤ 2 s.
+
+## 9. Viral map videos studied with vidIQ + av_watch (18 Dec 2026)
+Sources: vidIQ video_watch on "France's Borders Are Wrong" (General Knowledge), "Malaysia's Geography is INSANE" (253x breakout), "Why the UN Voted on a World Map" (134x);
+av_watch pages of the user's Reisen, Bharat, Aerial-India and 5 s India-fill references.
+- **Muted base, one bright subject.** Satellite/terrain base is desaturated (grey in Reisen, muted in France); only the subject country is a strong colour with a white glow edge. -> hook grade sat .6 under the flags.
+- **Text is 1-4 words**, one consistent style per video, appears on the key beat only. Labels can run *along* a line or border (Reisen VEGETARIAN / NON-VEGETARIAN, Aerial "AP BEFORE 2014" along the coast) -> TXT-J rotated ntext along a border.
+- **Pace:** footage docs change every 1.5-2.5 s; map docs every 3-5 s but the camera never stops (slow pans / gentle zooms). Our hook: motion p50 7.3, 2 % still seconds - inside the reference band (6-8).
+- **Calm = premium:** simple fades, glows and slight scales; few flashes; no particles or shakes; SFX are soft whooshes on moves and light bass hits on text/icons (France), paper/page sounds on documents (UN).
+- **Photo inside a territory** (Bharat: crowd photo masked into Uttar Pradesh) and **spotlight circle** behind a state - ideas for city/people beats.
+- **Voice effects** used sparingly on key words (echo / reverb throw, radio for archive lines) - added to mix2.py as audio.vofx.
