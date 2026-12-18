@@ -1,0 +1,62 @@
+cw1600               891,983 km2  hb 1600 Poland-Lithuania (peak about 1,000,000 km2; label "about 1600")
+muscovy1600        1,864,190 km2  
+cw1715               777,219 km2  hb 1715 Commonwealth = state before the first partition (ref. about 733,000 km2 in 1771)
+ru1715             2,000,709 km2  
+pr1715               105,634 km2  Brandenburg-Prussia 1715
+at1715               535,561 km2  
+p1783                550,872 km2  hb 1783 Poland after the 1st partition (ref. about 522,300 km2)
+p72_ru               114,430 km2  1772 share Russian Empire (ref ru 92k, pr 36k, at 83k)
+p72_pr                32,599 km2  1772 share Prussia (ref ru 92k, pr 36k, at 83k)
+p72_at                93,122 km2  1772 share Austrian Empire (ref ru 92k, pr 36k, at 83k)
+s1815_ru             689,926 km2  old Commonwealth land held by Russian Empire after 1815 (hb 1815: Warsaw, Lublin, Bialystok Russian; Krakow a republic)
+s1815_pr              52,602 km2  old Commonwealth land held by Prussia after 1815 (hb 1815: Warsaw, Lublin, Bialystok Russian; Krakow a republic)
+s1815_at              49,887 km2  old Commonwealth land held by Austrian Empire after 1815 (hb 1815: Warsaw, Lublin, Bialystok Russian; Krakow a republic)
+s1815_kr               4,108 km2  old Commonwealth land held by Republic of Kraków after 1815 (hb 1815: Warsaw, Lublin, Bialystok Russian; Krakow a republic)
+de1914               539,204 km2  CShapes German Empire 1914
+ah1914               674,814 km2  CShapes Austria-Hungary 1914
+ru1914             3,349,323 km2  CShapes Russian Empire 1914
+pl1920               256,507 km2  CShapes Poland 1919-09-10..1920-10-06 (Versailles west border; east still open)
+danzig                 2,038 km2  CShapes Free City of Danzig
+eprussia              35,641 km2  East Prussia 1938 (German land east of the corridor)
+de39                 579,878 km2  Germany on 31 Aug 1939
+su39               2,651,382 km2  
+de38                 554,045 km2  
+ep_south              23,236 km2  East Prussia: south part to Poland
+ep_north              13,266 km2  East Prussia: north part (Kaliningrad oblast) to the USSR
+su_today_w            13,449 km2  
+ddr                  109,046 km2  
+frg                  247,264 km2  
+de_today             357,674 km2  
+c_ukraine            404,167 km2  
+c_belarus            207,499 km2  
+c_lithuan             64,939 km2  
+c_russia             180,380 km2  
+c_czechia             78,759 km2  
+c_slovaki             48,458 km2  
+c_germany            197,429 km2  
+c_latvia              64,457 km2  
+uk                   234,975 km2  UK (main islands)
+new mexico            315,077 km2  (ref 314,917)
+city_warsaw              802 km2  urban area Warsaw
+city_krakow              465 km2  urban area Krakow
+city_lublin              115 km2  urban area Lublin
+city_moscow            1,639 km2  urban area Moscow
+city_paris             2,415 km2  urban area Paris
+city_vienna              533 km2  urban area Vienna
+city_gdansk              257 km2  urban area Gdansk
+city_szczecin            119 km2  urban area Szczecin
+city_wroclaw             192 km2  urban area Wroclaw
+city_lviv                148 km2  urban area Lvov
+city_kaliningrad         132 km2  urban area Kaliningrad
+city_riga                171 km2  urban area Riga
+city_yalta                18 km2  urban area Yalta
+city_potsdam             115 km2  urban area Potsdam
+city_vilnius             126 km2  urban area Vilnius
+city_berlin            1,021 km2  urban area Berlin
+r_narew39        7 pts  [21.95, 53.2552] -> [21.55, 53.0759]
+r_bug39          132 pts  [24.2679, 50.45] -> [21.9, 52.695]
+r_san39          55 pts  [22.8657, 49.0307] -> [22.6712, 50.1]
+r_oder           204 pts  [17.6179, 49.7394] -> [14.5959, 53.5982]
+r_neisse         46 pts  [15.1462, 50.7968] -> [14.7609, 52.0769]
+r_vistula        238 pts  [18.8792, 49.6439] -> [18.9544, 54.3586]
+r_wieprz         39 pts  [23.3428, 50.5085] -> [21.8213, 51.5626]

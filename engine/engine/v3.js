@@ -167,3 +167,35 @@ citybadge(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(.
  fx.save();fx.beginPath();fx.rect(nx-10,by-sz*1.05,900,sz*2.2+ss);fx.clip();
  slide(s.names,by-ss*.45,sz,{weight:900,ls:3});slide(st.map(q=>[q.t,q.sub]),by+sz*.55,ss,{weight:800,color:'gold',ls:3});fx.restore()},
 });
+
+// ---------- period flags drawn in code (Poland full video). No swastika anywhere: Nazi Germany is a plain dark grey field ----------
+{const _df3=drawFlag;drawFlag=function(c,x,y,w,h){const bands=(cols,vert)=>cols.forEach((k,i)=>{fx.fillStyle=k;vert?fx.fillRect(x+w*i/cols.length,y,w/cols.length+1,h):fx.fillRect(x,y+h*i/cols.length,w,h/cols.length+1)});
+ fx.save();
+ if(c=='prussia')bands(['#151515','#f2f2ee']);                       // Prussian black and white
+ else if(c=='habsburg')bands(['#151515','#f3c300']);                 // Habsburg black and yellow
+ else if(c=='de_emp')bands(['#151515','#f2f2ee','#d4102a']);         // German Empire 1871-1918
+ else if(c=='nazi'){fx.fillStyle='#3a3d42';fx.fillRect(x,y,w,h)}
+ else if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(x,y,w,h);const u=Math.min(w,h),cx=x+u*.28,cy=y+u*.32;fx.fillStyle='#ffd21e';fx.strokeStyle='#ffd21e';
+  fx.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?u*.035:u*.085;fx.lineTo(cx+Math.cos(an)*rr,cy-u*.12+Math.sin(an)*rr)}fx.closePath();fx.fill();
+  fx.lineWidth=u*.035;fx.lineCap='round';fx.beginPath();fx.arc(cx,cy+u*.05,u*.11,Math.PI*.15,Math.PI*1.25);fx.stroke();
+  fx.beginPath();fx.moveTo(cx-u*.09,cy+u*.15);fx.lineTo(cx+u*.07,cy-u*.02);fx.stroke();fx.lineWidth=u*.05;fx.beginPath();fx.moveTo(cx+u*.03,cy-u*.06);fx.lineTo(cx+u*.11,cy+u*.02);fx.stroke()}
+ else if(c=='nm'){fx.fillStyle='#ffd700';fx.fillRect(x,y,w,h);const u=Math.min(w,h),cx=x+w/2,cy=y+h/2;fx.fillStyle='#bf0a30';fx.strokeStyle='#bf0a30';
+  fx.beginPath();fx.arc(cx,cy,u*.12,0,7);fx.fill();fx.lineWidth=u*.03;for(let q=0;q<4;q++){const an=q*Math.PI/2;for(let k=-1.5;k<=1.5;k++){const ox=Math.cos(an+Math.PI/2)*k*u*.05,oy=Math.sin(an+Math.PI/2)*k*u*.05,l=Math.abs(k)<1?u*.34:u*.29;
+   fx.beginPath();fx.moveTo(cx+Math.cos(an)*u*.16+ox,cy+Math.sin(an)*u*.16+oy);fx.lineTo(cx+Math.cos(an)*l+ox,cy+Math.sin(an)*l+oy);fx.stroke()}}}
+ else if(c=='danzig'){fx.fillStyle='#d4102a';fx.fillRect(x,y,w,h);const u=Math.min(w,h);fx.fillStyle='#fff';for(const yy of [.42,.72]){const cx=x+w*.3,cy=y+h*yy,s2=u*.11,t2=u*.035;
+   fx.save();fx.translate(cx,cy);fx.rotate(Math.PI/4);fx.fillRect(-s2,-t2,2*s2,2*t2);fx.fillRect(-t2,-s2,2*t2,2*s2);fx.restore()}
+  fx.fillStyle='#ffd21e';fx.fillRect(x+w*.3-u*.1,y+h*.13,u*.2,u*.08)}
+ else{fx.restore();return _df3(c,x,y,w,h)}
+ fx.restore()}}
+Object.assign(DRAW,{
+// periodic-table tile (Poland: polonium). Pops in, number counts, light rim; xy is the tile centre
+ptile(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const [x,y]=at(s),S0=s.size??240,e=obk((T-a)/.5,1.6);
+ fx.save();fx.globalAlpha=L.o;fx.translate(x,y);fx.rotate((s.rot??-.04)*(1-S5((T-a)/.6)));fx.scale(Math.max(.01,e),Math.max(.01,e));
+ fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f4f1ea';fx.beginPath();fx.roundRect(-S0/2,-S0/2,S0,S0,S0*.06);fx.fill();fx.shadowColor='transparent';
+ fx.strokeStyle=s.rim??'#d4102a';fx.lineWidth=S0*.035;fx.beginPath();fx.roundRect(-S0/2+S0*.05,-S0/2+S0*.05,S0*.9,S0*.9,S0*.04);fx.stroke();
+ mtext(String(s.num??84),-S0*.33,-S0*.3,S0*.15,{align:'left',weight:800,color:'#222'});
+ mtext(s.sym??'Po',0,-S0*.02,S0*.42,{weight:900,color:'#111'});
+ mtext(s.name??'POLONIUM',0,S0*.3,S0*.115,{weight:800,color:s.rim??'#d4102a',ls:2});
+ fx.restore();
+ if(s.sub){const k=S5((T-a-.6)/.4);mtext(s.sub,x,y+S0/2+(s.ssize??40)*1.1,s.ssize??40,{weight:800,color:'gold',ls:3,alpha:L.o*k})}},
+});

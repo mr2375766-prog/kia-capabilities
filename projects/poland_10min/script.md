@@ -75,3 +75,92 @@ Open loops: "three men + a 1919 line" (paid off in chapter 6), "123 years" (chap
 ### 7. FINAL (8:35 – 9:45)
 - 1950, 1970, 1990: the border made final; today 312,679 km², about a fifth smaller than before the war.
 - Closing loop: "In 1945, a country moved. And it has stayed exactly where they put it." + subscribe to REDRAWN.
+
+
+---
+
+## Full narration, chapters 1–7 (written after the hook was approved, 18 Dec 2026)
+Every claim is in `facts.md` (sections A–G, plus J for the lines added with this draft). Named city → its area is marked; named country → its flag (period-correct, or a plain fill where facts.md I says so).
+TTS spelling (voice only): Wrocław "Vrotswaf", Lwów "Lvoof", Szczecin "Shchechin", Gdańsk "Gdansk", Piłsudski "Pilsudski", Józef "Yoozef", Kościuszko "Koshchooshko", Tadeusz "Tadeoosh", Skłodowska "Skwodovska", Königsberg "Koenigsberg", Narew "Nahref", Bug "Boog", Neisse "Nyssa".
+
+### 1. THE GIANT
+To understand how a country can move, you first have to see how it disappeared.
+In 1569, Poland and Lithuania joined into one enormous state: the Polish–Lithuanian Commonwealth.
+At its peak, it covered about a million square kilometres. That's about four times the size of today's United Kingdom.
+Around twelve million people lived inside it: Poles, Lithuanians, Ruthenians, Jews and Germans.
+It was one of the largest countries in Europe. In 1610, its army even marched into Moscow, and held the Kremlin for two years.
+But it had a fatal weakness. Its kings were elected by the nobles. And in its parliament, a single noble could block any law.
+While Poland argued with itself, its neighbours grew strong. Russia in the east. Prussia in the west. Austria in the south.
+And all three were watching.
+
+### 2. EATEN ALIVE
+In 1772, they took their first bite.
+Catherine the Great of Russia, Frederick the Great of Prussia, and Maria Theresa of Austria each tore off a piece.
+Russia took land in the east. Austria took the south. Prussia's piece was the smallest, but it took most of the coast, and the mouth of the Vistula, the river that carried Poland's trade.
+In a single partition, Poland lost almost a third of its land, and millions of its people.
+Poland tried to save itself. In 1791, it wrote a new constitution, and finally abolished the veto.
+It was too late. In 1793, Russia and Prussia took more.
+The next year, the Poles rose up. They were led by Tadeusz Kościuszko, a hero of the American Revolution, who had fortified West Point.
+The uprising was crushed. Kościuszko was wounded and taken prisoner.
+And in 1795, the three powers came back for the rest. What was left was split three ways. Even Warsaw became a Prussian city. Poland had vanished.
+Russia took the biggest share: more than sixty percent of the old Commonwealth's land.
+For the next one hundred and twenty-three years, there would be no independent Poland.
+
+### 3. THE GHOST STATE
+But the idea of Poland refused to die.
+In 1807, Napoleon created a small Polish state from land Prussia had taken: the Duchy of Warsaw.
+When Napoleon fell, the Congress of Vienna gave most of it to Russia.
+From 1815, it was a kingdom in name only, with the Russian tsar as its king.
+In 1830, and again in 1863, the Poles rose up against Russian rule.
+Both uprisings were crushed. After the second, even the name "Kingdom of Poland" began to fade. Russia started calling it the Vistula Land.
+In 1867, under Russian rule, a girl named Maria Skłodowska was born in Warsaw. She moved to Paris, and became Marie Curie.
+In 1898, she and her husband discovered a new element. She named it after her homeland: polonium.
+A nation with no state of its own was now on the periodic table.
+
+### 4. REBORN
+Then, in 1918, something extraordinary happened.
+At the end of the First World War, all three empires that had divided Poland collapsed: Russia, Germany and Austria-Hungary.
+On the eleventh of November 1918, Poland was back. It was led by Józef Piłsudski.
+It had to stitch together land from three empires, each with its own laws and its own money.
+The peace treaty of 1919 gave it a narrow corridor to the sea. The great port at its end, Danzig, became a free city.
+But in the east, the new country had to fight for its borders.
+In 1920, the Red Army marched on Warsaw. On the sixteenth of August, Piłsudski struck back, and the Soviets were driven off. Poles call it the Miracle on the Vistula.
+In 1921, the Peace of Riga fixed the eastern border.
+Poland was big again: about three hundred and eighty-nine thousand square kilometres.
+But almost a third of its people spoke another language at home: Ukrainians, Jews, Belarusians and Germans.
+Remember this shape. It would last less than twenty years.
+
+### 5. ERASED AGAIN
+In August 1939, Nazi Germany and the Soviet Union signed a pact. Hidden inside it was a secret plan to divide Poland between them.
+On the first of September, Germany invaded from the west.
+On the seventeenth, the Soviet Union invaded from the east.
+By October, Poland had been divided again, along four rivers: the Pisa, the Narew, the Bug and the San.
+The country that had waited one hundred and twenty-three years to return had lasted just over twenty.
+In 1944, Warsaw rose up against the Germans. After sixty-three days, the uprising was crushed, and the city was burned, block by block. By January 1945, most of Warsaw lay in ruins.
+What followed was the darkest chapter of all. Between five and six million Polish citizens were killed in the war. About half of them were Jews, murdered in the Holocaust.
+
+### 6. THE MOVE
+In February 1945, as the war was ending, three men met at Yalta: Roosevelt, Churchill and Stalin.
+Stalin wanted to keep the eastern lands he had taken in 1939.
+So Poland's new eastern border would follow the Curzon Line, the line the British had drawn back in 1919.
+In return, Poland would be paid in the west, with land taken from Germany.
+That summer, at Potsdam, the German lands east of two rivers, the Oder and the Neisse, were placed under Polish control. Officially, only until a final peace treaty.
+Szczecin, on the western bank of the Oder, went to Poland too.
+Germany's East Prussia was split in two. The south went to Poland. The north, with the city of Königsberg, went to the Soviet Union, and became Kaliningrad.
+In the east, Poland lost almost half of its pre-war land. In the west, it got back much less than that.
+Whole cities changed countries. Stettin became Szczecin. Danzig became Gdańsk. Breslau became Wrocław.
+And people moved with the borders. Around two million Poles left the lost east. Millions of Germans fled, or were expelled to the west.
+From Lwów, part of its famous library, and many of its professors, moved to Wrocław.
+In a way, one city moved into another.
+
+### 7. FINAL
+For decades, the new western border was not fully settled.
+East Germany accepted it in 1950. West Germany, in 1970.
+Only in 1990 did a newly united Germany sign it as final.
+In 2004, Poland joined the European Union. And since the end of 2007, you can drive across the Oder into Germany without showing a passport.
+Today, Poland covers about three hundred and twelve thousand square kilometres. That's about the size of New Mexico, and about a fifth smaller than before the war.
+Before the war, almost a third of its people spoke another language at home. Today, about ninety-seven percent of its people call themselves Polish.
+On the map, the whole country had slid about two hundred kilometres to the west.
+Its borders have been redrawn again and again.
+In 1945, a country moved. And it has stayed there ever since.
+If you want to see how other borders were redrawn, subscribe to REDRAWN.

@@ -51,9 +51,10 @@ def smallest(s):
     if t == 'crowd': return min([(g['label'].get('size') or 42) for g in s.get('groups', []) if g.get('label')] or [None]) if any(g.get('label') for g in s.get('groups', [])) else None
     if t == 'flapcard': return min((s.get('plate') or 84) * .62, (s.get('plate2') or 60) * .62 if s.get('old2') else 999)
     if t == 'citybadge': return min(z or 58, s.get('ssize') or 38)
+    if t == 'ptile': return min((s.get('size') or 240) * .115, s.get('ssize') or 40)
     return None
 TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon', 'ytag', 'rename', 'photo', 'shift', 'flow', 'mapswap',
-        'bigyear', 'xcard', 'crowd', 'flapcard', 'citybadge')
+        'bigyear', 'xcard', 'crowd', 'flapcard', 'citybadge', 'ptile')
 small = [(t0(s), s['type'], round(smallest(s))) for s in SC if s['type'] in TEXT and smallest(s) and smallest(s) < 36]
 add(not small, 'all text >= 36 px', f'{len(small)} scenes under 36 px' + (': ' + ', '.join(f'{t:.0f}s {k} {z}px' for t, k, z in small[:8]) + (' ...' if len(small) > 8 else '') if small else ''))
 txt = [s for s in SC if s['type'] in TEXT and s['type'] != 'icon' and not s.get('yeartag') and s['type'] != 'ytag' and (smallest(s) is not None or s['type'] in ('nslam', 'title', 'count', 'rtag', 'maptext', 'mapswap'))]
