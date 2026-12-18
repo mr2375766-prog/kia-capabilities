@@ -1,0 +1,75 @@
+{
+ "font": "m.ttf",
+ "marker": "pmarker.woff2",
+ "zones": "v4_zones.json",
+ "out": "thumb_D_this_small.jpg",
+ "bg": {
+  "img": "test_03.00.jpg",
+  "x": 0,
+  "y": -20,
+  "s": 1.03
+ },
+ "mcol": "#ff1f2e",
+ "ow": 7,
+ "pt": {
+  "img": "cutouts/jefferson.png",
+  "x": 880,
+  "y": 40,
+  "h": 800,
+  "flip": false
+ },
+ "arrows": [
+  {
+   "pts": [
+    [
+     545,
+     212
+    ],
+    [
+     575,
+     330
+    ],
+    [
+     700,
+     352
+    ]
+   ],
+   "w": 8
+  }
+ ],
+ "marks": [
+  {
+   "text": "TODAY",
+   "x": 170,
+   "y": 470,
+   "size": 64,
+   "rot": -7
+  }
+ ],
+ "lines": [
+  {
+   "text": "AMERICA WAS",
+   "c": "w",
+   "x": 34,
+   "y": 34,
+   "size": 70
+  },
+  {
+   "text": "THIS SMALL?!",
+   "c": "y",
+   "x": 30,
+   "y": 104,
+   "size": 112
+  }
+ ],
+ "tags": [
+  {
+   "text": "13 STATES",
+   "x": 805,
+   "y": 512,
+   "size": 34,
+   "rot": -5
+  }
+ ],
+ "_how": "map still: thumb_maps.py style project with camera [-84,43.5,64,58,-4]; scenes spot(13 states, dark .62) + zone2 us48 (white .07) + zflag 13 states 'us'; render.js test 3 -> bg.img; thumb_projdump.js 3 zones.json us48 -> zones; Permanent Marker font (Google Fonts, Apache 2.0) -> marker"
+}
