@@ -74,10 +74,11 @@ print(json.dumps(m) if A.json else '\n'.join(f'{k:20s} {v}' for k, v in m.items(
 
 if A.sheet:
     from PIL import Image, ImageDraw
-    tw, th = 320, 180
+    vw, vh = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', A.video], capture_output=True, text=True).stdout.split()[0].split(','))
+    th = 180 if vw >= vh else 300; tw = int(round(th * vw / vh / 2)) * 2      # keep the aspect (vertical shorts stay vertical)
     raw = subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', A.video, '-vf', f'fps={A.fps},scale={tw}:{th}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     im = np.frombuffer(raw, np.uint8).reshape(-1, th, tw, 3)
-    cols = 6; rows = (len(im) + cols - 1) // cols
+    cols = 6 if vw >= vh else 10; rows = (len(im) + cols - 1) // cols
     S = Image.new('RGB', (cols * tw, rows * th))
     for k, f in enumerate(im):
         p = Image.fromarray(f); ImageDraw.Draw(p).text((4, 4), f'{A.start + k / A.fps:.1f}', fill=(255, 255, 0))
