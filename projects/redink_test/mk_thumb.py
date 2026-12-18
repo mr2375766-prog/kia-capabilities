@@ -13,16 +13,16 @@ PEN = max(D['zones']['pl45'], key=len)[300:400]
 P['duration'] = 2.0
 P['audio'] = {'vo': 'vo.wav', 'vo_start': 0, 'vo_gaps': [], 'auto_sfx': False, 'events': []}
 P['mblur'] = False
-P['cam2'] = {'start': {'lon': 21.6, 'lat': 53.0, 'dist': 17.5, 'pitch': 84, 'head': 0}, 'moves': []}
+P['cam2'] = {'start': {'lon': 23.5, 'lat': 53.55, 'dist': 17.2, 'pitch': 84, 'head': 0}, 'moves': []}
 S = [
     {'type': 'paperfx', 't': [0, 3]},
-    {'type': 'inkhatch', 't': [0, 3], 'names': ['pl38'], 'dur': .1, 'alpha': .35, 'keep': True},
+    {'type': 'inkhatch', 't': [0, 3], 'names': ['pl38'], 'dur': .1, 'alpha': .45, 'keep': True, 'color': '#c9ced6', 'ang': 38, 'sp': 11},
     {'type': 'paper', 't': [0, 3], 'names': ['pl45'], 'at': C45, 'off': [0, 0], 'mt': -10, 'fin': .01, 'fout': .1},
     {'type': 'inkline', 't': [0, 3], 'names': ['pl45'], 'draw': .2, 'w': 5.2, 'nib': False},
     # the pen finishing the new southern border (open path along the 1945 ring), nib lands near the Beskids
-    {'type': 'inkline', 't': [0, 3], 'path': PEN, 'draw': 2.0, 'w': 5.2, 'nsize': 92},
+    {'type': 'inkline', 't': [0, 3], 'names': ['pl45'], 'draw': .2, 'w': 2.2, 'nib': False, 'color': '#ffffff'},
     # the old border on top of everything as a dashed scar
-    {'type': 'inkline', 't': [0, 3], 'names': ['pl38'], 'draw': .2, 'start': .12, 'ghostAt': -5, 'w': 4.0, 'nib': False},
+    {'type': 'inkline', 't': [0, 3], 'names': ['pl38'], 'draw': .2, 'start': .12, 'ghostAt': -5, 'w': 4.0, 'nib': False, 'color': '#e8ebf0'},
 ]
 P['scenes'] = S
 open(out + '/project.json', 'w').write(json.dumps(P))
