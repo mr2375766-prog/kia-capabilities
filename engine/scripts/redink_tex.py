@@ -19,6 +19,8 @@ SRC = '/root/mapsrc'
 ap = argparse.ArgumentParser()
 ap.add_argument('build')
 ap.add_argument('--ppd', type=int, default=120)
+ap.add_argument('--style', default='light', choices=['light', 'dark'])
+ap.add_argument('--out', default='real.jpg')
 a = ap.parse_args()
 P = json.load(open(os.path.join(a.build, 'project.json')))
 (L0, L1), (B0, B1) = P['region']['lon'], P['region']['lat']
@@ -60,13 +62,17 @@ del r
 rng = np.random.default_rng(7)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
-paper = np.array([238, 235, 228], np.float32)
-sea_c = np.array([214, 219, 221], np.float32)
+DARK = a.style == 'dark'
+paper = np.array([17, 19, 23] if DARK else [242, 236, 224], np.float32)     # light: warm paper; dark: charcoal paper
+sea_c = np.array([9, 12, 17] if DARK else [196, 208, 214], np.float32)
 
 # graphite on land: tone 0.60 .. 1.0 of paper, a touch cooler in the shadows
-tone = .60 + .40 * sh
-land_rgb = paper[None, None, :] * tone[..., None]
-land_rgb[..., 2] += (1 - sh) * 6
+if DARK:   # graphite sheen: lit slopes catch the light
+    land_rgb = (paper[None, None, :] + np.array([22, 23, 25], np.float32)[None, None, :] * (.35 + 1.3 * sh)[..., None])
+else:
+    tone = .54 + .46 * sh
+    land_rgb = paper[None, None, :] * tone[..., None]
+    land_rgb[..., 2] += (1 - sh) * 8
 # hatching: fine diagonal pencil strokes where the relief is dark
 wob = ndimage.gaussian_filter(rng.standard_normal((H // 8, W // 8)).astype(np.float32), 2)
 wob = np.asarray(Image.fromarray(wob).resize((W, H), Image.BILINEAR))
@@ -74,8 +80,8 @@ ph = ((xx * .72 + yy * .69) / 5.0 + wob * 1.6) % 1.0
 dark = np.clip((.62 - sh) / .62, 0, 1)
 stroke = (ph < .32 * dark).astype(np.float32)
 stroke = ndimage.gaussian_filter(stroke, .55)
-land_rgb *= (1 - .10 * stroke)[..., None]
-del ph, stroke, wob, tone
+land_rgb *= (1 + (.10 if DARK else -.12) * stroke)[..., None]
+del ph, stroke, wob
 
 # ---- sea with engraved water lines parallel to the coast ----
 dist = ndimage.distance_transform_edt(land < .5).astype(np.float32)   # px from the coast, in the sea
@@ -87,7 +93,7 @@ line = np.clip((frac - (1 - lw)) / lw, 0, 1)
 fade = np.clip(1 - (k - 1) / 9.0, 0, 1) * (k > .6)
 line *= fade
 line = ndimage.gaussian_filter(line, .5)
-sea_rgb = sea_c[None, None, :] * (1 - .16 * line)[..., None]
+sea_rgb = sea_c[None, None, :] * (1 + (.9 if DARK else -.16) * line)[..., None]
 sea_rgb -= (np.clip(1 - dist / (ppd * 1.2), 0, 1) * 0)[..., None]
 del dist, k, frac, line, fade
 
@@ -97,7 +103,7 @@ del land_rgb, sea_rgb
 # ---- ink coastline ----
 edge = ndimage.binary_dilation(land > .5, iterations=1) ^ ndimage.binary_erosion(land > .5, iterations=1)
 edge = ndimage.gaussian_filter(edge.astype(np.float32), .6)
-ink = np.array([52, 54, 58], np.float32)
+ink = np.array([150, 156, 164] if DARK else [52, 54, 58], np.float32)
 img = img * (1 - .85 * edge[..., None]) + ink * (.85 * edge[..., None])
 del edge
 
@@ -118,14 +124,15 @@ for f in rv['features'] + rv2['features']:
     for ln in lines:
         pts = [px(x, y) for x, y in ln]
         if len(pts) > 1:
-            dr.line(pts, fill=(150, 160, 168) if sr_ > 4 else (128, 140, 150), width=2 if sr_ <= 4 else 1)
+            dr.line(pts, fill=((58, 66, 76) if sr_ > 4 else (72, 82, 94)) if DARK else ((150, 160, 168) if sr_ > 4 else (128, 140, 150)), width=2 if sr_ <= 4 else 1)
 
 # ---- paper grain ----
 a_ = np.asarray(im, np.float32)
-grain = rng.standard_normal((H, W)).astype(np.float32) * 3.2
+grain = rng.standard_normal((H, W)).astype(np.float32) * (2.0 if DARK else 3.2)
 fib = ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), (.6, 3.0)) * 6
 a_ += (grain + fib)[..., None]
 out = Image.fromarray(np.clip(a_, 0, 255).astype(np.uint8))
-out.save(os.path.join(a.build, 'real.jpg'), quality=92)
-out.save(os.path.join(a.build, 'dark.jpg'), quality=92)
+out.save(os.path.join(a.build, a.out), quality=92)
+if a.out == 'real.jpg':
+    out.save(os.path.join(a.build, 'dark.jpg'), quality=92)
 print('written', out.size)

@@ -788,7 +788,7 @@ function _nib(x,y,sz){fx.save();fx.translate(x,y);fx.rotate(.62);const k=sz/50;f
  fx.beginPath();fx.moveTo(0,0);fx.lineTo(-11,-28);fx.lineTo(-9,-52);fx.lineTo(9,-52);fx.lineTo(11,-28);fx.closePath();fx.fill();
  fx.strokeStyle='#3a3b3f';fx.lineWidth=1.2;fx.beginPath();fx.moveTo(0,-1);fx.lineTo(0,-30);fx.stroke();fx.fillStyle='#3a3b3f';fx.beginPath();fx.arc(0,-31,2.6,0,7);fx.fill();
  fx.fillStyle='#b3121f';fx.beginPath();fx.arc(0,-1,2.2,0,7);fx.fill();fx.restore()}
-const _stampC={};
+const _stampC={};let _PFX=null;const INKB=()=>P.look?.ink_blend??'multiply',INKC=()=>P.look?.ink??'#c1121f';
 const polyPath=Q=>{fx.beginPath();Q.forEach((p,i)=>i?fx.lineTo(...p):fx.moveTo(...p))};
 // organic blob around c with mean radius r (periodic wobble, so no seam)
 function blobPath(c,r,sd,amp){fx.beginPath();const N=90;for(let i=0;i<=N;i++){const th=i/N*2*Math.PI,k=1+amp*(.55*Math.sin(3*th+sd)+.3*Math.sin(7*th+sd*2.1)+.15*Math.sin(13*th+sd*.7));fx.lineTo(c[0]+Math.cos(th)*r*k,c[1]+Math.sin(th)*r*k)}fx.closePath()}
@@ -911,17 +911,17 @@ bartext(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let x,y;if(s.lonlat){const p=p
 // shared: arc-length walk along a projected ring
 // inkline: a red pen draws a zone outline (or line path) live; ghostAt: it fades to a faint dashed scar that stays
 inkline(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.path?[s.path.map(([x,y])=>proj(x,y,.03))]:s.names.flatMap(zq);const rings=s.all?R:[R.reduce((p,q)=>q.length>p.length?q:p)];
- const u=clamp((T-a)/(s.draw??1.6)),e=u<1?u*u*(3-2*u)*.5+u*.5:1,fo=s.fout??.4,o=1-ss((T-b+fo)/fo),gh=s.ghostAt!=null?ss((T-s.ghostAt)/.7):0,col=s.color??'#c1121f',w=s.w??4.2;
- fx.save();fx.lineJoin='round';fx.lineCap='round';fx.globalCompositeOperation=s.blend??'multiply';
+ const u=clamp((T-a)/(s.draw??1.6)),e=u<1?u*u*(3-2*u)*.5+u*.5:1,fo=s.fout??.4,o=1-ss((T-b+fo)/fo),gh=s.ghostAt!=null?ss((T-s.ghostAt)/.7):0,col=s.color??INKC(),w=s.w??4.2;
+ fx.save();fx.lineJoin='round';fx.lineCap='round';fx.globalCompositeOperation=s.blend??INKB();
  for(const Q of rings){const L=_ringLen(Q),tot=L[L.length-1],len=(s.path?tot-L[1]*0:tot)*e;
   const draw=(lw,al,dash)=>{fx.setLineDash(dash||[]);fx.globalAlpha=al*o;fx.lineWidth=lw;fx.strokeStyle=col;const r=_inkPath(Q,L,s.start??0,len);fx.stroke();return r};
-  draw(w*2.6,.10*(1-gh*.6));const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:null);
-  if(u<1&&r.head&&s.nib!==false){fx.globalCompositeOperation='source-over';fx.setLineDash([]);fx.globalAlpha=o;_nib(r.head[0],r.head[1],s.nsize??46);fx.globalCompositeOperation=s.blend??'multiply'}}
+  draw(w*2.6,.10*(1-gh*.6));if(P.look?.ink_glow){fx.shadowColor=INKC();fx.shadowBlur=P.look.ink_glow*(1-gh)}const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:null);fx.shadowBlur=0;
+  if(u<1&&r.head&&s.nib!==false){fx.globalCompositeOperation='source-over';fx.setLineDash([]);fx.globalAlpha=o;_nib(r.head[0],r.head[1],s.nsize??46);fx.globalCompositeOperation=s.blend??INKB()}}
  fx.restore()},
 // inkhatch: hand-ruled red hatching sweeps across a zone, over a light red wash
 inkhatch(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),bb=bbox(R.flat()),u=ss((T-a)/(s.dur??.8)),fo=s.fout??.4,o=1-ss((T-b+fo)/fo)*(s.keep?0:1),k=(s.alphaAt?amul(s.alphaAt,T):1);
- const col=s.color??'#c1121f',sp=s.sp??12,ang=(s.ang??-38)*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),cx=bb[0]+bb[2]/2,cy=bb[1]+bb[3]/2,rad=Math.hypot(bb[2],bb[3])/2+20,n=Math.ceil(2*rad/sp);
- fx.save();fx.globalCompositeOperation='multiply';zpath(R);fx.clip('evenodd');fx.globalAlpha=o*k;fx.fillStyle=hex(col,(s.wash??.16)*u);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
+ const col=s.color??INKC(),sp=s.sp??12,ang=(s.ang??-38)*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),cx=bb[0]+bb[2]/2,cy=bb[1]+bb[3]/2,rad=Math.hypot(bb[2],bb[3])/2+20,n=Math.ceil(2*rad/sp);
+ fx.save();fx.globalCompositeOperation=INKB();zpath(R);fx.clip('evenodd');fx.globalAlpha=o*k;fx.fillStyle=hex(col,(s.wash??.16)*u);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
  fx.strokeStyle=hex(col,s.alpha??.55);fx.lineWidth=s.lw??1.7;fx.lineCap='round';
  for(let i=0;i<n;i++){const f=i/n;if(f>u*1.02)break;const d=-rad+i*sp,x0=cx+d*sa*-1,y0=cy+d*ca,dl=rad*Math.min(1,(u*1.02-f)*8+.15);
   fx.beginPath();for(let t=-dl;t<=dl;t+=24){const j=Math.sin(i*1.7+t*.05)*1.2;fx.lineTo(x0+ca*t-sa*j,y0+sa*t+ca*j)}fx.stroke()}
@@ -931,12 +931,12 @@ paper(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),c0=s
  const p0=proj(c0[0],c0[1],.03),p1=proj(c0[0]+(s.off?.[0]??0),c0[1]+(s.off?.[1]??0),.03),dx=(p1[0]-p0[0])*km,dy=(p1[1]-p0[1])*km;
  const l=ss((T-(mt-.3))/.3)*(1-ss((T-(mt+mv-.05))/.35)),fi=ss((T-a)/(s.fin??.25)),fo=s.fout??.4,o=fi*(1-ss((T-b+fo)/fo)),bb=bbox(R.flat()),cx=bb[0]+bb[2]/2,cy=bb[1]+bb[3]/2;
  fx.save();fx.translate(cx+dx,cy+dy-l*10);fx.rotate((s.tilt??-1.5)*Math.PI/180*l);fx.scale(1+.035*l,1+.035*l);fx.translate(-cx,-cy);fx.globalAlpha=o;
- fx.shadowColor=`rgba(20,16,12,${.18+.22*l})`;fx.shadowBlur=6+30*l;fx.shadowOffsetX=3+14*l;fx.shadowOffsetY=4+22*l;zpath(R);fx.fillStyle=s.paper??'#f4f1ea';fx.fill('evenodd');fx.shadowColor='transparent';
- zpath(R);fx.clip('evenodd');fx.globalCompositeOperation='multiply';fx.fillStyle=hex(s.color??'#c1121f',s.wash??.14);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
- const sp=s.sp??12,ang=-38*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),rad=Math.hypot(bb[2],bb[3])/2+20;fx.strokeStyle=hex(s.color??'#c1121f',.5);fx.lineWidth=1.7;
+ fx.shadowColor=`rgba(20,16,12,${.18+.22*l})`;fx.shadowBlur=6+30*l;fx.shadowOffsetX=3+14*l;fx.shadowOffsetY=4+22*l;zpath(R);fx.fillStyle=s.paper??(P.look?.paper_cut??'#f4f1ea');fx.fill('evenodd');fx.shadowColor='transparent';
+ zpath(R);fx.clip('evenodd');fx.globalCompositeOperation=INKB();fx.fillStyle=hex(s.color??INKC(),s.wash??.14);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
+ const sp=s.sp??12,ang=-38*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),rad=Math.hypot(bb[2],bb[3])/2+20;fx.strokeStyle=hex(s.color??INKC(),.5);fx.lineWidth=1.7;
  for(let d=-rad,i=0;d<rad;d+=sp,i++){const x0=cx-d*sa,y0=cy+d*ca;fx.beginPath();for(let t=-rad;t<=rad;t+=24){const j=Math.sin(i*1.7+t*.05)*1.2;fx.lineTo(x0+ca*t-sa*j,y0+sa*t+ca*j)}fx.stroke()}
  fx.restore();fx.save();fx.translate(cx+dx,cy+dy-l*10);fx.rotate((s.tilt??-1.5)*Math.PI/180*l);fx.scale(1+.035*l,1+.035*l);fx.translate(-cx,-cy);fx.globalAlpha=o;
- fx.lineJoin='round';zpath(R);fx.strokeStyle=s.color??'#c1121f';fx.lineWidth=s.w??3.6;fx.stroke();fx.restore()},
+ fx.lineJoin='round';zpath(R);fx.strokeStyle=s.color??INKC();fx.lineWidth=s.w??3.6;fx.stroke();fx.restore()},
 // inkstamp: a rubber stamp slams onto the paper (date / verdict), speckled ink, printed with multiply
 inkstamp(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const key=s.text+'|'+(s.size??96)+'|'+(s.sub??'');let C=_stampC[key];
  if(!C){C=document.createElement('canvas');const g=C.getContext('2d'),sz=s.size??96;g.font=`900 ${sz}px M`;g.letterSpacing=`${Math.round(sz*.06)}px`;const w=g.measureText(s.text).width,ssz=Math.round(sz*.3);
@@ -946,10 +946,18 @@ inkstamp(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const key=s.text+'|'+(s.size?
   if(s.sub){g.font=`800 ${ssz}px M`;g.letterSpacing='6px';g.fillText(s.sub,W/2,sz*.74+sz*.62)}
   g.globalCompositeOperation='destination-out';let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
   for(let i=0;i<W*H/55;i++){g.globalAlpha=.25+rnd()*.75;g.beginPath();g.arc(rnd()*W,rnd()*H,rnd()*rnd()*3.2+.4,0,7);g.fill()}
-  g.globalCompositeOperation='source-in';g.globalAlpha=1;g.fillStyle=s.color??'#c1121f';g.fillRect(0,0,W,H);_stampC[key]=C}
+  g.globalCompositeOperation='source-in';g.globalAlpha=1;g.fillStyle=s.color??INKC();g.fillRect(0,0,W,H);_stampC[key]=C}
  const k=clamp((T-a)/.16),sc=1+(1-k)*1.3,fo=s.fout??.35,o=Math.min(1,k*1.6)*(1-ss((T-b+fo)/fo)),[x,y]=s.xy??[200,140];
- fx.save();fx.translate(x,y);fx.rotate((s.rot??-5)*Math.PI/180);fx.scale(sc,sc);fx.globalAlpha=o*(s.alpha??.92);fx.globalCompositeOperation='multiply';fx.drawImage(C,-C.width/2,-C.height/2);
+ fx.save();fx.translate(x,y);fx.rotate((s.rot??-5)*Math.PI/180);fx.scale(sc,sc);fx.globalAlpha=o*(s.alpha??.92);fx.globalCompositeOperation=INKB();fx.drawImage(C,-C.width/2,-C.height/2);
  if(k<1){fx.globalCompositeOperation='source-over';fx.globalAlpha=(1-k)*.25;fx.fillStyle='#000';fx.fillRect(-C.width/2,-C.height/2,C.width,C.height)}fx.restore()},
+// paperfx: the sheet itself - screen-space paper fibre (stays crisp at any zoom) and a soft desk-lamp light
+paperfx(s,T){if(!_PFX){_PFX=document.createElement('canvas');_PFX.width=1920;_PFX.height=1080;const g=_PFX.getContext('2d'),im=g.createImageData(1920,1080);let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<im.data.length;i+=4){const v=128+(rnd()-.5)*26;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+  for(let i=0;i<2600;i++){const x=rnd()*1920,y=rnd()*1080,l=8+rnd()*40,a=(rnd()-.5)*.9;g.strokeStyle=rnd()<.5?'rgba(255,255,255,.09)':'rgba(0,0,0,.08)';g.lineWidth=.6+rnd();g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.5,y+(rnd()-.5)*6,x+l*Math.cos(a),y+l*Math.sin(a));g.stroke()}
+  const bl=g.createImageData(1,1);}
+ const dk=!!P.look?.dark;fx.save();fx.globalCompositeOperation='overlay';fx.globalAlpha=s.alpha??(dk?.22:.4);fx.drawImage(_PFX,0,0);
+ const [lx,ly]=s.lamp??[420,140];fx.globalCompositeOperation='soft-light';fx.globalAlpha=1;let g=fx.createRadialGradient(lx,ly,40,lx,ly,1500);
+ g.addColorStop(0,dk?'rgba(255,200,160,.16)':'rgba(255,242,220,.32)');g.addColorStop(.5,'rgba(255,230,200,0)');g.addColorStop(1,dk?'rgba(0,0,0,.5)':'rgba(60,42,25,.38)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);fx.restore()},
 // rcount: the REDRAWN counter - a small corner badge that ticks up every time a border is redrawn
 rcount(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let n=s.keys[0][1],tk=-9;for(const [t,v] of s.keys)if(T>=t){n=v;tk=t}const p=Math.exp(-(T-tk)*6),o=ss((T-a)/.4)*(1-ss((T-b+.4)/.4)),[x,y]=s.xy??[1860,1010];
  fx.save();fx.translate(x,y);fx.globalAlpha=o;fx.font='800 30px M';fx.letterSpacing='5px';const lw=fx.measureText('REDRAWN').width;fx.font='900 46px M';fx.letterSpacing='0px';const nw=fx.measureText('×'+n).width,W=lw+nw+60,H=62;

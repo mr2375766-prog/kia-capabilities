@@ -1,0 +1,16 @@
+{
+ "music_db": -12,
+ "duck_db": 7,
+ "sfx_db": 0,
+ "fade_out": 1.0,
+ "sections": [
+  {
+   "track": "music_somber",
+   "a": 0.0,
+   "b": 10.4,
+   "offset": 3,
+   "fade_in": 0.2,
+   "xf": 1.0
+  }
+ ]
+}
