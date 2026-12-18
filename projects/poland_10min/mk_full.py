@@ -1109,7 +1109,7 @@ allsc = hook_scenes + sc
 allsc.sort(key=lambda s: LAYER.get(s['type'], 2))
 P['scenes'] = allsc
 P['duration'] = DUR
-P['audio'] = {'vo': 'vo_full.wav', 'vo_start': 0.0, 'vo_gaps': [], 'auto_sfx': False,
+P['audio'] = {'vo': 'vo_full.wav', 'vo_start': 0.0, 'vo_gaps': [], 'auto_sfx': False, 'vofx': P['audio'].get('vofx', []),
               'events': P['audio']['events'] + [{'sfx': n, 't': t_, 'gain': g, 'align': 'peak' if n.startswith('whoosh') or n in ('riser', 'revswell') else 'start'} for n, t_, g in EV]}
 P['flagImages'] = ['pl', 'de', 'ua', 'by', 'lt', 'eu']
 json.dump(P, open(HERE + '/project.json', 'w'), indent=0, ensure_ascii=False)

@@ -230,6 +230,50 @@ act = speech > speech.max() - 30
 gv = 10 ** ((-19 - np.median(speech[act])) / 20)
 voice *= gv
 
+# ---------- voice effects on chosen words (audio.vofx: [{t, d, fx, gain}]); the dry voice stays clear ----------
+# echo    the word repeats 3x, darker each time (throw delay on a key word)
+# reverb  a 1.8 s room tail after the word (big statement)
+# radio   the words sound like an old broadcast (band-pass + light drive) - for dates, quotes, archive moments
+# reverse the reverb of the next word, played backwards, swelling INTO it (suspense before a question)
+# sub     an octave-down shadow under the word (weight on a number)
+from scipy.signal import butter, sosfilt, fftconvolve
+def _ir(sec, seed=3):
+    r = np.random.default_rng(seed); n = int(sec * SR); t = np.arange(n) / SR
+    ir = r.standard_normal((n, 2)).astype(np.float32) * np.exp(-t * 6.9 / sec)[:, None]
+    ir[:int(.012 * SR)] *= np.linspace(0, 1, int(.012 * SR))[:, None]
+    return sosfilt(butter(2, 5000, 'low', fs=SR, output='sos'), ir, axis=0) / np.sqrt((ir ** 2).sum(0))
+def _seg(t, d):
+    s, e = int(t * SR), min(NS, int((t + d) * SR)); return s, e, voice[s:e].copy()
+def _add(x, s, g):
+    e = min(NS, s + len(x))
+    if e > s and s >= 0: voice[s:e] += x[:e - s] * g
+VFX = P.get('audio', {}).get('vofx', [])
+for v in VFX:
+    s, e, w = _seg(v['t'], v['d']); g = 10 ** (v.get('gain', 0) / 20)
+    if not len(w): continue
+    if v['fx'] == 'echo':
+        lp = sosfilt(butter(2, 2600, 'low', fs=SR, output='sos'), w, axis=0)
+        for k, (dl, a) in enumerate(((.21, .42), (.42, .24), (.63, .12))):
+            _add(lp * a * np.array([1 - .3 * (k % 2), 1 - .3 * ((k + 1) % 2)], np.float32), s + int(dl * SR), g)
+    elif v['fx'] == 'reverb':
+        tail = fftconvolve(w, _ir(1.8), axes=0).astype(np.float32); tail[:len(w)] *= np.linspace(0, 1, len(w))[:, None]
+        _add(tail * .55, s, g)
+    elif v['fx'] == 'radio':
+        bp = sosfilt(butter(3, [320, 3300], 'band', fs=SR, output='sos'), w, axis=0)
+        bp = np.tanh(bp * 3.2) / np.tanh(3.2); bp *= np.sqrt((w ** 2).mean() / max(1e-9, (bp ** 2).mean()))
+        f = min(len(w) // 4, int(.03 * SR)); m = np.ones(len(w), np.float32); m[:f] = np.linspace(0, 1, f); m[-f:] = np.linspace(1, 0, f)
+        voice[s:e] = w * (1 - m[:, None]) + bp * m[:, None] * g
+    elif v['fx'] == 'reverse':
+        tail = fftconvolve(w, _ir(1.4, 5), axes=0).astype(np.float32)[::-1]
+        L = min(len(tail), int(1.3 * SR)); tail = tail[-L:] * np.linspace(0, 1, L)[:, None] ** 1.5
+        _add(tail * .7, s - L + int(.04 * SR), g)
+    elif v['fx'] == 'sub':
+        x = np.linspace(0, len(w) - 1, len(w) * 2)
+        sub = np.stack([np.interp(x, np.arange(len(w)), w[:, c]) for c in (0, 1)], 1).astype(np.float32)
+        sub = sosfilt(butter(2, 700, 'low', fs=SR, output='sos'), sub, axis=0)
+        _add(sub * .5, s, g)
+    log.append((round(v['t'], 2), 'vofx:' + v['fx']))
+
 # ---------- music ----------
 plan = json.load(open(PLAN))
 music = np.zeros((NS, 2), np.float32)

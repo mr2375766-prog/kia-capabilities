@@ -173,6 +173,18 @@ ev = [('whoosh_big', .55, -6), ('boom', y45, -4), ('rumble', mv + .2, -4), ('who
      [('thud', f0 + .15 + i * .14, -8) for i in range(3)] + [('boom', W('at'), -1)]
 P['audio'] = {'vo': 'vo.wav', 'vo_start': 0.0, 'vo_gaps': [], 'auto_sfx': False,
               'events': [{'sfx': n, 't': round(t, 3), 'gain': g, 'align': 'peak' if n.startswith('whoosh') or n == 'riser' else 'start'} for n, t, g in ev]}
+# voice effects on a few key words only (mix2.py audio.vofx); the narration stays dry everywhere else
+P['audio']['vofx'] = [
+    {'t': W('moved'), 'd': .55, 'fx': 'echo', 'gain': -2},                     # "a country moved" ... moved ... moved
+    {'t': W('itself'), 'd': .6, 'fx': 'reverb', 'gain': -1},                   # the country itself
+    {'t': W('cut') - .02, 'd': .7, 'fx': 'echo', 'gain': -4},                  # cut away
+    {'t': W('how'), 'd': .55, 'fx': 'reverse', 'gain': -1},                    # swell into the question
+    {'t': W('country', 3) if False else W('entire'), 'd': 1.05, 'fx': 'reverb', 'gain': -2},
+    {'t': W('line') - .02, 'd': 2.4, 'fx': 'radio', 'gain': 0},                # the 1919 line: archive / broadcast voice
+    {'t': W('redrawn') - .02, 'd': .62, 'fx': 'echo', 'gain': -1},
+    {'t': W('one'), 'd': 1.6, 'fx': 'sub', 'gain': -3},                        # one hundred and twenty-three years
+    {'t': W('at') - .02, 'd': .6, 'fx': 'reverb', 'gain': 0},                  # ... at all.
+]
 P['duration'] = 52.0
 P['mblur'] = True
 json.dump(P, open(here + '/project.json', 'w'), indent=1)
