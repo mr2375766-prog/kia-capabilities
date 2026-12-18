@@ -158,6 +158,8 @@ scenes.sort(key=lambda s: LAYER.get(s['type'], 2))
 R = json.load(open(PRJ + '/redink_full/project.json'))
 P = F
 P['scenes'] = scenes
+# the map textures (height, mask, sea, graphite real/dark) were built for this window; mk2 writes a wider one
+P['region'] = dict(P['region'], lon=[-180, -30], lat=[8, 76])
 P['look'] = dict(R['look'], acc2='#e6e1d6')
 P['sea'] = R.get('sea', '#0e1116')
 P['grade'] = {'dim': 0, 'grey': 0, 'cloud': 0}

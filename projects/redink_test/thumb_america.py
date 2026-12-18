@@ -1,0 +1,102 @@
+"""REDRAWN America thumbnail (Red Ink): graphite map, 1783 U.S. in red ink vs today's U.S. in pale graphite,
+Jefferson (who doubled it) facing the map, small boxed year tags, two-line headline top-left.
+usage: python3 thumb_america.py PLATE.jpg CUTOUT.png OUT.jpg"""
+import sys, math, random, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+
+plate, cut, out = sys.argv[1:4]
+W, H = 1280, 720
+FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+AN = lambda s: ImageFont.truetype(FD + '/anton.ttf', s)
+RED = (235, 30, 50)
+
+im = Image.open(plate).convert('RGB').resize((W, H), Image.LANCZOS)
+im = ImageEnhance.Brightness(im).enhance(1.2)
+im = ImageEnhance.Contrast(im).enhance(1.2)
+im = ImageEnhance.Color(im).enhance(1.3)
+im = im.convert('RGBA')
+
+
+def ink(d, pts, w, col, seed=5):
+    rnd = random.Random(seed)
+    n = len(pts) - 1
+    for i in range(n):
+        u = i / n
+        ww = max(3, int(w * (0.45 + 0.55 * math.sin(math.pi * min(1, .15 + u * .95)))))
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        d.line((x0, y0, x1, y1 + rnd.uniform(-.5, .5)), fill=col, width=ww)
+        d.ellipse((x1 - ww / 2, y1 - ww / 2, x1 + ww / 2, y1 + ww / 2), fill=col)
+
+
+# white pen arrow: from the 1783 country west across what it would gain
+A, B = (520, 470), (300, 470)
+c = ((A[0] + B[0]) / 2, A[1] - 110)
+pts = [((1 - u) ** 2 * A[0] + 2 * (1 - u) * u * c[0] + u * u * B[0], (1 - u) ** 2 * A[1] + 2 * (1 - u) * u * c[1] + u * u * B[1]) for u in [i / 50 for i in range(51)]]
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+d = ImageDraw.Draw(lay)
+ink(d, pts, 16, (255, 255, 255, 255))
+(x1, y1), (x0, y0) = pts[-1], pts[-5]
+ang = math.atan2(y1 - y0, x1 - x0)
+tip = (x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang))
+for side in (2.45, -2.45):
+    e = (tip[0] + 44 * math.cos(ang + side), tip[1] + 44 * math.sin(ang + side))
+    ink(d, [e, tip], 15, (255, 255, 255, 255), seed=9)
+shadow = lay.split()[3].filter(ImageFilter.GaussianBlur(6)).point(lambda v: v * .8)
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), shadow)), (3, 6))
+im.alpha_composite(lay)
+
+
+def tag(x, y, t, fill, txt):
+    f = AN(46)
+    w = int(f.getlength(t)) + 30
+    g = Image.new('RGBA', (w + 10, 72), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(g)
+    gd.rectangle((5, 5, w + 5, 67), fill=fill, outline=(15, 15, 18, 255), width=3)
+    gd.text((5 + w / 2, 37), t, font=f, fill=txt, anchor='mm')
+    sh = g.split()[3].filter(ImageFilter.GaussianBlur(5))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', g.size, (0, 0, 0)).split(), sh)), (x - g.width // 2 + 3, y - 36 + 5))
+    im.alpha_composite(g, (x - g.width // 2, y - 36))
+
+
+tag(612, 545, '1783', RED + (255,), (255, 255, 255))
+tag(250, 560, 'TODAY', (232, 232, 236, 255), (20, 20, 24))
+
+# Jefferson: head and chest, mirrored to look at the map, rim light
+p = Image.open(cut).convert('RGBA')
+p = p.crop(p.getbbox()).transpose(Image.FLIP_LEFT_RIGHT)
+p = p.crop((0, 0, p.width, int(p.height * .82)))
+k = 470 / p.height
+p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
+fade = Image.linear_gradient('L').rotate(90, expand=True).resize((90, p.height))   # soft left edge of the coat
+a = p.getchannel('A'); a.paste(Image.composite(a.crop((0, 0, 90, p.height)), Image.new('L', (90, p.height), 0), fade), (0, 0)); p.putalpha(a)
+rgb = p.convert('RGB')
+rgb = ImageEnhance.Brightness(rgb).enhance(1.18)
+rgb = ImageEnhance.Contrast(rgb).enhance(1.1)
+p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
+px, py = W - p.width + 20, H - p.height
+al = p.split()[3]
+glow = al.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (255, 70, 80)).split(), glow.point(lambda v: v * .55))), (px - 6, py))
+dsh = al.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * .5)
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (0, 0, 0)).split(), dsh)), (px - 14, py + 10))
+im.alpha_composite(p, (px, py))
+
+
+def big(text, size, fill, x, y, stroke=0, sfill=(0, 0, 0)):
+    f = AN(size)
+    b = f.getbbox(text, stroke_width=stroke)
+    g = Image.new('RGBA', (b[2] - b[0] + 30, b[3] - b[1] + 30), (0, 0, 0, 0))
+    ImageDraw.Draw(g).text((15 - b[0], 15 - b[1]), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=sfill)
+    sh = g.split()[3].filter(ImageFilter.GaussianBlur(7))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', g.size, (0, 0, 0)).split(), sh)), (x + 5, y + 9))
+    im.alpha_composite(g, (x, y))
+    return g.height
+
+
+h1 = big('BOUGHT. WON.', 84, (255, 255, 255, 255), 30, 14, stroke=3)
+big('TAKEN.', 132, RED + (255,), 26, 14 + h1 - 14, stroke=6, sfill=(255, 255, 255))
+
+im = im.convert('RGB')
+im.save(out, quality=95)
+im.resize((320, 180), Image.LANCZOS).save(out.replace('.jpg', '_phone.jpg'), quality=92)
+print('wrote', out)
