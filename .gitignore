@@ -4,3 +4,4 @@ build/
 *.mp4
 node_modules/
 .env
+__pycache__/

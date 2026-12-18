@@ -3,7 +3,7 @@ Runs on project.json before rendering; optionally on the mixer's sound-event lis
 usage: python3 lint.py project.json [sfx_events.json]   (exit code 1 if any FAIL)
 
 Text sizes are the smallest text each scene draws, taken from the engine's draw code
-(rtag second line = size2 or 0.92*size, count label = lsize or 0.33*size, leader/lower3 sub-line = 0.62*size,
+(rtag second line = size2 or 0.92*size, count label = lsize or 0.33*size, leader sub-line = ssize or 0.62*size, lower3 sub-line = 0.62*size,
 icon label = lsize or 36). Map labels (maptext) scale with the camera, so they are only counted here."""
 import json, sys, collections
 
@@ -12,7 +12,7 @@ EV = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
 DUR = P.get('duration') or 1
 MIN = DUR / 60
 t0 = lambda s: s['t'][0] if isinstance(s['t'], list) else s['t']
-SC = sorted(P['scenes'], key=t0)
+SC = sorted([s for s in P['scenes'] if 't' in s], key=t0)          # blur spans and subtitle lists have no single time
 rows = []                      # (status, check, detail)
 def add(ok, check, detail, warn=False): rows.append(('PASS' if ok else ('WARN' if warn else 'FAIL'), check, detail))
 def per_min_window(times, w=60):
@@ -23,8 +23,9 @@ def per_min_window(times, w=60):
     return best
 
 # --- technique budgets --------------------------------------------------------------------
-flags = [t0(s) for s in SC if s['type'] == 'zflag' and not s.get('cont') and (s.get('alpha') or 1) >= .8]
-add(len(flags) / MIN <= 2, 'flag reveals <= 2/min', f'{len(flags)} in {DUR/60:.1f} min = {len(flags)/MIN:.1f}/min, worst 60 s: {per_min_window(flags)}')
+flags = [t0(s) for s in SC if (s['type'] == 'zflag' and not s.get('cont') and (s.get('alpha') or 1) >= .8)
+         or (s['type'] == 'zflag2' and s.get('reveal', 'circle') != 'cut' and (s.get('alpha') or .82) >= .8)]
+add(len(flags) / max(MIN, 1) <= 2 and per_min_window(flags) <= 2, 'flag reveals <= 2/min', f'{len(flags)} in {DUR/60:.1f} min = {len(flags)/MIN:.1f}/min, worst 60 s: {per_min_window(flags)}')
 icons = [t0(s) for s in SC if s['type'] == 'icon']
 add(len(icons) / MIN <= 1, 'icons <= 1/min', f'{len(icons)} = {len(icons)/MIN:.1f}/min')
 fl = [t0(s) for s in SC if s['type'] == 'flash']
@@ -35,16 +36,21 @@ def smallest(s):
     t, z = s['type'], s.get('size')
     if t == 'rtag': z = z or 60; return min(z, s.get('size2') or z * .92)
     if t == 'count': z = z or 170; return s.get('lsize') or z * .33 if s.get('label') else z
-    if t == 'leader': z = z or 46; return z * .62 if s.get('sub') else z
+    if t == 'leader': z = z or 46; return min(z, s.get('ssize') or z * .62) if s.get('sub') else z
     if t == 'lower3': z = z or 50; return z * .62 if s.get('sub') else z
     if t == 'icon': return (s.get('lsize') or 36) if s.get('label') else None
     if t == 'title': return min(l[1] for l in s['lines'] if isinstance(l, list) and len(l) > 1)
     if t in ('nslam', 'bubble', 'measure'): return z or {'nslam': 150, 'bubble': 46, 'measure': 56}[t]
+    if t == 'ytag': z = z or 58; return z * .66 if s.get('label') else z
+    if t == 'rename': return min(s.get('osize') or 52, z or 78, (s.get('ssize') or 40) if s.get('sub') else 999)
+    if t == 'photo': return (s.get('csize') or 40) if s.get('caption') else None
+    if t == 'shift': return (z or 72) if s.get('label') else None
+    if t == 'flow': return (s['label'].get('size') or 44) if s.get('label') else None
     return None
-TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon')
+TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon', 'ytag', 'rename', 'photo', 'shift', 'flow', 'mapswap')
 small = [(t0(s), s['type'], round(smallest(s))) for s in SC if s['type'] in TEXT and smallest(s) and smallest(s) < 36]
 add(not small, 'all text >= 36 px', f'{len(small)} scenes under 36 px' + (': ' + ', '.join(f'{t:.0f}s {k} {z}px' for t, k, z in small[:8]) + (' ...' if len(small) > 8 else '') if small else ''))
-txt = [s for s in SC if s['type'] in TEXT and s['type'] != 'icon' and not s.get('yeartag')]
+txt = [s for s in SC if s['type'] in TEXT and s['type'] != 'icon' and not s.get('yeartag') and s['type'] != 'ytag' and (smallest(s) is not None or s['type'] in ('nslam', 'title', 'count', 'rtag', 'maptext', 'mapswap'))]
 rep = [(t0(b), b['type']) for a, b in zip(txt, txt[1:]) if a['type'] == b['type'] and t0(b) - t0(a) < 20]
 add(len(rep) <= len(txt) * .1, 'same text preset not repeated within 20 s', f'{len(rep)} repeats of {len(txt)} text events' + (': ' + ', '.join(f'{t:.0f}s {k}' for t, k in rep[:8]) + (' ...' if len(rep) > 8 else '') if rep else ''))
 add(len(txt) / MIN <= 12, 'text events <= 12/min (key points only)', f'{len(txt)} = {len(txt)/MIN:.1f}/min', warn=True)

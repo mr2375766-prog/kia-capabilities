@@ -70,11 +70,15 @@ gy, gx = np.gradient(cv2.GaussianBlur(dem, (0,0), 6))
 shade = np.clip(1 + hp/150 + hp2/220 + np.clip((-gx-gy)*.14, -.25, .25), .55, 1.45)[..., None]
 rng = np.random.default_rng(2)
 grain = sum(cv2.resize(rng.random((H//s, W//s)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)*a for s, a in ((3,.05),(9,.06),(28,.07))) - .09
-d2 = cv2.addWeighted(day, 1.45, cv2.GaussianBlur(day, (0,0), 9), -.45, 0)
-lc = np.clip(d2*shade*(1 + grain[..., None]), 0, 255); lc = np.clip((lc-110)*1.12 + 114, 0, 255)
-sea = np.array([8,30,56], np.float32) + np.array([20,86,104], np.float32)*np.exp(-dist/55)[..., None] + np.clip(hp,-30,30)[..., None]*.12
+LOOK = P.get('look', {})        # per-project colour grade (style guide v2: calmer sea, less saturated land); defaults = America look
+shp = LOOK.get('sharpen', .45)   # unsharp amount on the 4096 px colour photo; 0 = smooth colour, the relief layer gives the detail
+d2 = cv2.addWeighted(day, 1+shp, cv2.GaussianBlur(day, (0,0), 9), -shp, 0) if shp else cv2.GaussianBlur(day, (0,0), LOOK.get('soften', S/30))
+lc = np.clip(d2*shade*(1 + grain[..., None]*LOOK.get('grain', 1)), 0, 255); lc = np.clip((lc-110)*1.12 + 114, 0, 255)
+if 'land_sat' in LOOK:
+    g = lc.mean(axis=2, keepdims=True); lc = np.clip(g + (lc-g)*LOOK['land_sat'], 0, 255)
+sea = np.array(LOOK.get('sea', [8,30,56]), np.float32) + np.array(LOOK.get('shelf', [20,86,104]), np.float32)*np.exp(-dist/(LOOK['shelf_km']*S/111 if 'shelf_km' in LOOK else 55))[..., None] + np.clip(hp,-30,30)[..., None]*.12
 col = np.clip(lc*m + sea*(1-m), 0, 255).astype(np.uint8)
-ov = col.copy(); cv2.polylines(ov, borders, False, (255,250,235), 2, cv2.LINE_AA); col = cv2.addWeighted(ov, .45, col, .55, 0)
+ba = LOOK.get('border_alpha', .45); ov = col.copy(); cv2.polylines(ov, borders, False, (255,250,235), 2, cv2.LINE_AA); col = cv2.addWeighted(ov, ba, col, 1-ba, 0)
 Image.fromarray(col).save(out + '/real.jpg', quality=94)
 Image.fromarray(cv2.resize(255-land, (W//4, H//4), interpolation=cv2.INTER_AREA)).save(out + '/sea.png')
 # 2) elevation for the 3D mesh
@@ -131,7 +135,10 @@ for f in ('scene.js','index.html','render.js'): shutil.copy(os.path.join(here,'.
 shutil.copy(proj + '/project.json', out)
 for f in os.listdir(proj + '/assets'): shutil.copy(f'{proj}/assets/{f}', out)
 isos = {P['hero']['iso']} | {s['iso'] for s in P['scenes'] if s['type']=='compare'} | {c['iso'] for c in world}
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sys.exit('build ready (no flag PNGs: Python Playwright is not installed; render them with Node, e.g. projects/poland_10min/prep_build.sh): ' + out)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width':1200,'height':900})
     for c in isos:

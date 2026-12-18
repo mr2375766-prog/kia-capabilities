@@ -78,7 +78,7 @@ function flagLL(code,names,T,full){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n
 // real flag images (flag-icons, MIT) where available; drawn 'cover' into the flag box
 const FIMG={};for(const c of P.flagImages??[])FIMG[c]=await load('flags/'+c+'.png');
 {const _df=drawFlag;drawFlag=function(c,x,y,w,h){const im=FIMG[c];if(!im)return _df(c,x,y,w,h);const ia=im.width/im.height,ta=w/h;let sx=0,sy=0,sw=im.width,sh=im.height;if(ta>ia){sh=im.width/ta;sy=(im.height-sh)/2}else{sw=im.height*ta;sx=(im.width-sw)/2}fx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}}
-const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
+const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
 const OUTL={};function outlined(img,r=10){if(OUTL[img.src])return OUTL[img.src];const k=Math.min(1,1300/img.height),w=Math.round(img.width*k)+r*4,h=Math.round(img.height*k)+r*4,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  for(let i=0;i<28;i++){const an=i/28*6.283;g.drawImage(img,r*2+Math.cos(an)*r,r*2+Math.sin(an)*r,w-r*4,h-r*4)}g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.drawImage(img,r*2,r*2,w-r*4,h-r*4);return OUTL[img.src]=c}
 const STAMPS={};function stampCanvas(text,sz,col){const key=text+sz+col;if(STAMPS[key])return STAMPS[key];const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';
@@ -129,7 +129,7 @@ leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonla
  const top=[p[0]+(s.dx??0)*k1,p[1]-h*k1];fx.lineWidth=3;fx.shadowBlur=8;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(...top);fx.stroke();fx.restore();
  if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
   fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
-  if(s.sub)mtext(s.sub,top[0],ly-sz*.95,sz*.62,{color:'gold',weight:800,alpha:clamp((T-a-.5)/.25)*L.o,ls:2})}},
+  if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-a-.5)/.25)*L.o,ls:2})}},
 // lower third: dark translucent box with accent bar (Mexico style)
 lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)/.4),x=s.x??80,y=s.y??860,sz=s.size??50,w=Math.max(mw(s.text,sz,800,'M',2),s.sub?mw(s.sub,sz*.62,700,'M',3):0)+sz*1.3,h=s.sub?sz*2.35:sz*1.5;
  fx.save();fx.globalAlpha=L.o;fx.translate(x-(1-k)*120,y);fx.fillStyle='rgba(6,10,20,.74)';fx.shadowColor='rgba(0,0,0,.4)';fx.shadowBlur=20;fx.fillRect(0,0,w*k,h);fx.shadowColor='transparent';
@@ -208,7 +208,7 @@ globe(s,T){},
 });
 
 // ---------- motion blur: average sub-frames over a 180-degree shutter when the camera or a slam moves fast ----------
-const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam']);
+const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo']);
 const OUTC=document.getElementById('out'),OUT=OUTC.getContext('2d'),TMPC=document.createElement('canvas');TMPC.width=1920;TMPC.height=1080;const TMP=TMPC.getContext('2d');
 function camDisp(T){if(!camAt)return 0;const A=camAt(T-SH/2),B=camAt(T+SH/2),vh=A.dist*.61,pts=[];for(const [dx,dy] of [[-.75,-.35],[0,-.35],[.75,-.35],[-.75,.4],[0,.4],[.75,.4],[0,0]])pts.push([A.lon+dx*vh*1.6/KX,A.lat+dy*vh]);
  setCam(A);const pa=pts.map(p=>proj(p[0],p[1]));setCam(B);const pb=pts.map(p=>proj(p[0],p[1]));let m=0;pa.forEach((p,i)=>{const d=Math.hypot(p[0]-pb[i][0],p[1]-pb[i][1]);if(isFinite(d))m=Math.max(m,d)});return m}

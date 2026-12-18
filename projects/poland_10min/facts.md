@@ -69,8 +69,8 @@ Before the voice is recorded, each ✔ line below is checked again against the s
 ## F2. Still to open before the voice (not yet verified in this session)
 | Claim | Use | Status |
 |---|---|---|
-| ☐ Yalta conference, February 1945: Roosevelt, Churchill, Stalin ("three of the most powerful men on Earth") | hook line 11 | open the Yalta Conference article |
-| ✔ The Curzon Line was drawn by the British in 1919 (the 1939 Soviet line roughly followed it) | hook line 11 | [Soviet invasion of Poland](https://en.wikipedia.org/wiki/Soviet_invasion_of_Poland) — open the Curzon Line article for the exact year wording |
+| ✔ Yalta conference, 4–11 February 1945: Roosevelt, Churchill, Stalin agreed Poland's eastern border would follow the Curzon Line, with compensation from Germany ("three of the most powerful men on Earth") | hook line 11 | [Yalta Conference](https://en.wikipedia.org/wiki/Yalta_Conference), [Curzon Line](https://en.wikipedia.org/wiki/Curzon_Line) |
+| ✔ The Curzon Line: issued by the Allied Supreme War Council on 8 Dec 1919, proposed by the British Foreign Secretary Lord Curzon; his July 1920 note proposed it as a ceasefire line; the 1921 Riga border lay about 200 km east of it | hook line 11 ("a line the British had drawn in 1919", wording also used by the Soviet-invasion article) | [Curzon Line](https://en.wikipedia.org/wiki/Curzon_Line), [Soviet invasion of Poland](https://en.wikipedia.org/wiki/Soviet_invasion_of_Poland) |
 | ☐ Size anchor for US/UK viewers (e.g. today's Poland vs New Mexico; the Commonwealth vs the UK) | chapters 1 and 7 | areas to be checked on the state/country pages |
 | ☐ Portrait licences: Catherine II, Frederick II, Maria Theresa, Napoleon, Piłsudski, Stalin, Churchill, Roosevelt | chapters 2–6 | Commons pages, public-domain status per image |
 
@@ -80,20 +80,40 @@ Before the voice is recorded, each ✔ line below is checked again against the s
 | ✔ 1950 Treaty of Zgorzelec (East Germany), 1970 Treaty of Warsaw (West Germany, ratified 1972), 14 Nov 1990 German–Polish Border Treaty (in force 16 Jan 1992) | "it took until 1990 for a united Germany to sign it as final" | [Oder–Neisse line](https://en.wikipedia.org/wiki/Oder%E2%80%93Neisse_line), [Treaty of Warsaw (1970)](https://en.wikipedia.org/wiki/Treaty_of_Warsaw_(1970)) |
 
 ## H. Our own measurements (map data, reproducible)
-Data: historical-basemaps (aourednik, GPL-3.0, credit in the description) for 1600–1938; Natural Earth for today. Areas are geodesic (WGS84).
+Data used on screen since the hook: **CShapes 2.0** (Schvitz, Girardin, Rüegger, Weidmann, Cederman & Gleditsch 2022,
+"Mapping the International System, 1886–2019", *Journal of Conflict Resolution*; data from the `cshapes` R package, GPL ≥ 2,
+credit in the description) for Poland 1921–1939 and after 1945, clipped to the Natural Earth coastline; Natural Earth for today.
+Areas are geodesic (WGS84). Script: `zones.py` (writes `zones_report.txt`).
 
 | Shape | Our area | Reference area | Difference |
 |---|---|---|---|
-| Poland 1938 (historical-basemaps) | 393,771 km² | 388,634 km² | +1.3 % |
-| Poland 1945 (historical-basemaps) | 306,998 km² | 312,679 km² | −1.8 % |
-| Poland today (Natural Earth) | 313,431 km² | 312,679 km² (after 1947, section F) | +0.2 % |
+| Poland 1938 (CShapes, 1938-06-01, raw) | 388,378 km² | 388,634 km² | −0.1 % |
+| Poland after 1945 (CShapes, raw) | 311,677 km² | 312,679 km² | −0.3 % |
+| Poland 1938, clipped to Natural Earth land (on screen) | 387,029 km² | | |
+| Poland today (Natural Earth, on screen) | 311,866 km² | 312,679 km² | −0.3 % |
+| Lost in the east (1938 shape minus today's) | 178,345 km² = **46 %** of 1938 | 179,000–187,000 km² (section F) | in range |
+| Gained in the west and north | 103,182 km² | about 112,000 km² (section F; sources differ) | −8 %: no area number on screen |
+
+- The 1938 shape is the state before the October 1938 Zaolzie annexation (CShapes keeps it out); the year tag says 1938, which fits.
+- Centre of Poland (area-weighted, equal-area projection): 1938 at 22.72° E, 51.81° N; today at 19.40° E, 52.08° N.
+  **Shift: 230 km, almost due west (azimuth −81°).** Matches the sources' "200–300 km". On screen: "200+ KM"; voice "about 200 kilometres".
+- Curzon Line on screen (hook): only the stretch of today's border along the Bug, lat 52.29° → 50.67° (Brest to Kryłów).
+  The 1919 line followed the Bug there: Grodno – Jałówka – Niemirów – Brest – Dorohusk – Ustiług – east of Hrubieszów – Kryłów
+  ([Encyclopedia of Ukraine](https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%2FC%2FU%2FCurzonLine.htm),
+  [Geographia Polonica 2012](https://rcin.org.pl/Content/28362)). The on-screen stretch runs from about Niemirów (52.3° N)
+  to Kryłów. North of it, today's border differs from the 1919 line by some kilometres (Yalta allowed small digressions
+  in Poland's favour), so that part is **not** labelled as the Curzon Line.
+- The 1951 Polish–Soviet border swap (about 480 km² each way) is too small to see at these zoom levels; mention it only in words if needed.
+- Previous source for the hook draft: historical-basemaps (aourednik, GPL-3.0) — 1938 at about 21 km segments was too coarse,
+  so it is kept only for the older periods below:
+
+| Shape | Our area | Reference area | Difference |
+|---|---|---|---|
 | Poland 1783 = after the 1st partition (historical-basemaps) | 551,343 km² | ≈522,300 km² | +5.6 % — label "about", no area on screen |
 | Commonwealth 1600 (historical-basemaps) | 893,081 km² | ≈1,000,000 km² at peak | −11 % — use only as "about 1600", no area on screen |
 
-- Centre of Poland (area-weighted, equal-area projection): 1938 at 22.65° E, 51.86° N; today at 19.42° E, 52.11° N.
-  **Shift: 223 km, almost due west (azimuth −82°).** Matches the sources' "200–300 km". Script says "about 200 kilometres".
 - Missing shapes that must be built and checked before use: 1793 (second partition) line, 1939 German–Soviet line,
-  Duchy of Warsaw 1807/1812, Congress Poland 1815. Rule: no animation of a border we cannot source.
+  Duchy of Warsaw 1807/1812, Congress Poland 1815 (CShapes starts in 1886). Rule: no animation of a border we cannot source.
 
 ## I. Flags and symbols
 - Poland: white over red (used throughout; the modern flag is the same colours).

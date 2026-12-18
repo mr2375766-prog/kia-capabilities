@@ -8,6 +8,11 @@ here = os.path.dirname(os.path.abspath(__file__))
 eng = os.path.join(here, '..', 'engine')
 src = open(os.path.join(eng, 'scene_base.js')).read()   # v1 engine; scene.js is generated, do not edit it by hand
 v2 = open(os.path.join(eng, 'v2.js')).read()
+v3 = open(os.path.join(eng, 'v3.js')).read()   # style guide v2 presets
+# v3 goes before the motion-blur section of v2 (that section reads P.scenes types, the draw functions must exist first)
+mb = '// ---------- motion blur'
+assert mb in v2
+v2 = v2.replace(mb, v3 + '\n' + mb, 1)
 
 # 1. (re)insert the v2 block before the blur/frame section
 src = re.sub(r'// >>> v2\n.*?// <<< v2\n', '', src, flags=re.S)
@@ -37,7 +42,7 @@ new = ("const VIG=(()=>{const c=document.createElement('canvas');c.width=1920;c.
        "function renderAt(T,gl=true){" + body + " if(gl){if(globeOn(T)){globeCam(T);R.render(GS,gcam)}else R.render(S,cam)}}\n"
        "const BASEC=document.createElement('canvas');BASEC.width=1920;BASEC.height=1080;const BASE=BASEC.getContext('2d');\n"
        "const blurAt=(t,bk)=>{let bl=0;if(blurK)for(const [a,b,px] of blurK.spans)bl=Math.max(bl,px*Math.sin(Math.PI*clamp((t-a)/(b-a))));return bl+bk*7};\n"
-       "const mapTo=(t,bk)=>{const bl=blurAt(t,bk);BASE.fillStyle='#000';BASE.fillRect(0,0,1920,1080);BASE.filter=bl>.2||bk>0?`blur(${bl.toFixed(1)}px) brightness(${(1-.4*bk).toFixed(3)})`:'none';BASE.drawImage(R.domElement,0,0);BASE.filter='none';BASE.drawImage(VIG,0,0)};\n"
+       "const mapTo=(t,bk)=>{const bl=blurAt(t,bk),gf=gradeFX(t);BASE.fillStyle='#000';BASE.fillRect(0,0,1920,1080);BASE.filter=bl>.2||bk>0||gf?`blur(${bl.toFixed(1)}px) brightness(${(1-.4*bk).toFixed(3)}) ${gf}`:'none';BASE.drawImage(R.domElement,0,0);BASE.filter='none';BASE.drawImage(VIG,0,0)};\n"
        "// camera nearly still: draw the 3D map once and motion-blur only the overlays (much faster in software GL)\n"
        "window.frame=T=>{TC=T;const mN=mapSamplesAt(T),n=Math.max(mN,fxSamplesAt(T)),bk=bgFX(T),shared=mN==1;\n"
        " if(shared){renderAt(T,true);mapTo(T,bk)}\n"

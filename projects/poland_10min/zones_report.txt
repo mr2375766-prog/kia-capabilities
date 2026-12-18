@@ -1,0 +1,5 @@
+area 1938 (kept+lost) 387,029 km2 | today 311,866 | lost 178,345 (46% of 1938) | gained 103,182 | kept 208,684
+centre 1938 22.72E 51.81N -> today 19.40E 52.08N : 230 km, azimuth -81 deg
+cut line: 234 points, [np.float64(23.4167), np.float64(54.175)] -> [np.float64(22.8333), np.float64(49.0)]
+curzon/bug stretch: 152 points, lat 52.2894 -> 50.6692
+zones: pl38:1 rings/1231 pts, pl45:2 rings/1061 pts, pl_kept:1 rings/927 pts, pl_lost:1 rings/765 pts, pl_gained:2 rings/1026 pts

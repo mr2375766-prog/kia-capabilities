@@ -18,6 +18,11 @@ EVX = json.load(open(f'{BUILD}/sfx_events.json')) if os.path.exists(f'{BUILD}/sf
 DUR = P['duration']
 NS = int(DUR * SR)
 rnd = random.Random(7)
+# style guide v2: audio.auto_sfx = false -> no automatic sounds for camera moves and animations; only the cue sheet
+# (audio.events in project.json and/or sfx_events.json) is placed
+AUTO = P.get('audio', {}).get('auto_sfx', True)
+if not AUTO:
+    EVX = EVX + P['audio'].get('events', [])
 
 
 def load(path):
@@ -70,7 +75,7 @@ def put(name, t, gain=0.0, align='start', pitch=None, length=None, pan=0.0):
 # ---------- camera moves ----------
 KX = math.cos(math.radians(P['region'].get('centre', [0, 40])[1]))
 C2 = P.get('cam2')
-if C2:
+if C2 and AUTO:
     cur = dict(C2['start'])
     for m in C2['moves']:
         nxt = {k: m.get(k, cur[k]) for k in ('lon', 'lat', 'dist', 'pitch', 'head')}
@@ -105,7 +110,7 @@ def once(key, t, gap=.25):
     return True
 
 
-for s in sorted(P['scenes'], key=t0):
+for s in (sorted(P['scenes'], key=t0) if AUTO else []):
     ty, a = s['type'], t0(s)
     if ty == 'zflag':
         if s.get('alpha', .9) >= .8 and once('flag', a, .3):
@@ -276,6 +281,8 @@ music *= duck[:, None]
 
 # ---------- sum and master ----------
 out = voice + music + mix * 10 ** (plan.get('sfx_db', 0) / 20)
+if os.environ.get('MIX_STEMS'):        # balance check: voice / music / sfx stems before the master, as float32
+    np.savez(OUTW + '.stems.npz', voice=voice, music=music, sfx=mix * 10 ** (plan.get('sfx_db', 0) / 20))
 tmp = OUTW + '.pre.wav'
 import wave
 with wave.open(tmp, 'wb') as f:
