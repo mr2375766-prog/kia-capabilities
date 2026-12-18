@@ -10,3 +10,18 @@
   (Wikimedia Commons file "Rathaus Breslau 1900.jpg"), 1280 px copy.
 - Licence: public domain (published before 1931; no known restrictions). No credit required; credit "Library of Congress" in the description anyway.
 - Use: hook, Breslau → Wrocław card. Caption on screen shows only the city and country names, not a date.
+
+## Portraits (portraits/)
+All from Wikimedia Commons; paintings and photos old enough to be public domain. Only a cropped face is shown on screen.
+
+| File | Person | Commons file | Licence |
+|---|---|---|---|
+| catherine.jpg | Catherine II of Russia (Johann Baptist Lampi, 1780s) | "Catherine II by J.B.Lampi (1780s, Kunsthistorisches Museum).jpg" | Public domain (painting, 18th c.) |
+| frederick.jpg | Frederick II of Prussia (Anton Graff) | "Friedrich-II-des-Grossen.jpg" | Public domain (painting, 18th c.) |
+| maria_theresa.jpg | Maria Theresa of Austria | "Kaiserin Maria Theresia (HRR).jpg" | Public domain (painting, 18th c.) |
+| napoleon.jpg | Napoleon (Jacques-Louis David, 1812) | "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg" | Public domain (painting, 1812) |
+| kosciuszko.jpg | Tadeusz Kościuszko (Józef Grassi) | "Joseph Grassi Kosciuszko.jpg" (960 px copy) | Public domain (painting, c. 1792) |
+| pilsudski.jpg | Józef Piłsudski (photo, 1920s) | "Jozef Pilsudski1.jpg" (960 px copy) | Public domain (Poland, published before 1994 without a copyright notice) |
+| curie.jpg | Marie Skłodowska-Curie (photo, c. 1920) | "Marie Curie c1920.jpg" | Public domain (age) |
+
+Flags are drawn in code (engine/engine/v3.js, badgeFlag/drawFlag), not downloaded.

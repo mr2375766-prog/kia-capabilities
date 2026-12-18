@@ -16,6 +16,9 @@ de1914               539,204 km2  CShapes German Empire 1914
 ah1914               674,814 km2  CShapes Austria-Hungary 1914
 ru1914             3,349,323 km2  CShapes Russian Empire 1914
 pl1920               256,507 km2  CShapes Poland 1919-09-10..1920-10-06 (Versailles west border; east still open)
+pl20_de               49,907 km2  Poland 1920 land that was de in 1914
+pl20_ah               80,420 km2  Poland 1920 land that was ah in 1914
+pl20_ru              133,771 km2  Poland 1920 land that was ru in 1914
 danzig                 2,038 km2  CShapes Free City of Danzig
 eprussia              35,641 km2  East Prussia 1938 (German land east of the corridor)
 de39                 579,878 km2  Germany on 31 Aug 1939
@@ -36,7 +39,10 @@ c_slovaki             48,458 km2
 c_germany            197,429 km2  
 c_latvia              64,457 km2  
 uk                   234,975 km2  UK (main islands)
+pl_gw                 80,256 km2  land gained in 1945 except southern East Prussia (Potsdam beat; East Prussia gets its own beat)
 new mexico            315,077 km2  (ref 314,917)
+uk_cw            United Kingdom (main islands) at true size, centred in the Commonwealth (25.6, 53.4)
+nm_pl                316,359 km2  New Mexico at true size, centred on Poland 1945 (19.40, 52.08)
 city_warsaw              802 km2  urban area Warsaw
 city_krakow              465 km2  urban area Krakow
 city_lublin              115 km2  urban area Lublin

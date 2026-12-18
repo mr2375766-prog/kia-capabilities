@@ -54,10 +54,13 @@ old = cw1715.union(p1783)
 for k, n in (('ru', 'Russian Empire'), ('pr', 'Prussia'), ('at', 'Austrian Empire'), ('kr', 'Republic of Kraków')):
     put(f's1815_{k}', clean(old.intersection(hb(1815, n).buffer(.02)), 300), note=f'old Commonwealth land held by {n} after 1815 (hb 1815: Warsaw, Lublin, Bialystok Russian; Krakow a republic)')
 # ---------- chapter 4: three empires, rebirth ----------
-put('de1914', clean(cs('Germany (Prussia)', '1914-06-01')).intersection(box(4, 45, 25, 56)), .015, note='CShapes German Empire 1914')
-put('ah1914', clean(cs('Austria-Hungary', '1914-06-01')), .015, note='CShapes Austria-Hungary 1914')
-put('ru1914', cs('Russia (Soviet Union)', '1914-06-01').intersection(box(17, 44, 48, 64)), .02, note='CShapes Russian Empire 1914')
+de14 = put('de1914', clean(cs('Germany (Prussia)', '1914-06-01')).intersection(box(4, 45, 25, 56)), .015, note='CShapes German Empire 1914')
+ah14 = put('ah1914', clean(cs('Austria-Hungary', '1914-06-01')), .015, note='CShapes Austria-Hungary 1914')
+ru14 = put('ru1914', cs('Russia (Soviet Union)', '1914-06-01').intersection(box(17, 44, 48, 64)), .02, note='CShapes Russian Empire 1914')
 pl1920 = put('pl1920', clean(cs('Poland', '1920-01-01')), note='CShapes Poland 1919-09-10..1920-10-06 (Versailles west border; east still open)')
+# the 1920 state as a patchwork of the three empires it was stitched from (the seams are the 1914 borders)
+for k, g in (('de', de14), ('ah', ah14), ('ru', ru14)):
+    put(f'pl20_{k}', clean(pl1920.intersection(g.buffer(.03)), 300), note=f'Poland 1920 land that was {k} in 1914')
 put('danzig', clean(cs('Danzig', '1925-01-01'), 50), .004, note='CShapes Free City of Danzig')
 pl38 = cs('Poland', '1938-06-01')
 de38 = cs('Germany (Prussia)', '1938-06-01')
@@ -84,9 +87,25 @@ put('uk', unary_union([p for p in uk if area(p) > 2000]), .02, note='UK (main is
 A1 = {f['properties']['name']: shape(f['geometry']).buffer(0) for f in json.load(open(NE + 'ne_10m_admin_1_states_provinces.geojson'))['features'] if f['properties'].get('admin') == 'United States of America'}
 nm = A1['New Mexico']; D0 = json.load(open(B + '/data.json'))
 D0.setdefault('compare', {})
+from shapely.geometry import Polygon
+_pg = unary_union([Polygon(r) for r in D0['zones']['pl_gained'] if len(r) > 3]).buffer(0)
+put('pl_gw', clean(_pg.difference(ep.buffer(.03)), 200), .006, note='land gained in 1945 except southern East Prussia (Potsdam beat; East Prussia gets its own beat)')
+
 D0['compare']['nm'] = [[round(x, 4), round(y, 4)] for x, y in nm.exterior.coords]
 D0['compare']['uk'] = [[round(x, 4), round(y, 4)] for x, y in max(uk, key=area).simplify(.02).exterior.coords]
 R.append(f'new mexico        {area(nm):>11,.0f} km2  (ref 314,917)')
+import numpy as np
+from shapely.ops import transform as _tf
+def shift_to(g, c):
+    '''move a shape so its centroid sits at c (lon, lat), keeping each vertex's east-west km (true size)'''
+    m = g.centroid
+    def f(x, y, z=None):
+        x, y = np.asarray(x), np.asarray(y); y2 = y - m.y + c[1]
+        return c[0] + (x - m.x) * np.cos(np.radians(y)) / np.cos(np.radians(y2)), y2
+    return _tf(f, g)
+Z['uk_cw'] = rings(shift_to(unary_union([p for p in uk if area(p) > 2000]), (25.6, 53.4)), .01); R.append('uk_cw            United Kingdom (main islands) at true size, centred in the Commonwealth (25.6, 53.4)')
+Z['nm_pl'] = rings(shift_to(nm, (19.40, 52.08)), .006); R.append(f'nm_pl            {area(shift_to(nm, (19.40, 52.08))):>11,.0f} km2  New Mexico at true size, centred on Poland 1945 (19.40, 52.08)')
+
 # ---------- city areas (Natural Earth urban areas, LandScan) ----------
 U = {f['properties']['name_conve']: shape(f['geometry']).buffer(0) for f in json.load(open(URB))['features']}
 CITY = {'warsaw': 'Warsaw', 'krakow': 'Krakow', 'lublin': 'Lublin', 'moscow': 'Moscow', 'paris': 'Paris', 'vienna': 'Vienna', 'gdansk': 'Gdansk',

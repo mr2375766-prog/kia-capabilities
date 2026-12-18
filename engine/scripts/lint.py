@@ -51,13 +51,21 @@ def smallest(s):
     if t == 'crowd': return min([(g['label'].get('size') or 42) for g in s.get('groups', []) if g.get('label')] or [None]) if any(g.get('label') for g in s.get('groups', [])) else None
     if t == 'flapcard': return min((s.get('plate') or 84) * .62, (s.get('plate2') or 60) * .62 if s.get('old2') else 999)
     if t == 'citybadge': return min(z or 58, s.get('ssize') or 38)
+    if t == 'fchip': return min(z or 50, s.get('ssize') or 38) if s.get('text') else None
     if t == 'ptile': return min((s.get('size') or 240) * .115, s.get('ssize') or 40)
     return None
 TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon', 'ytag', 'rename', 'photo', 'shift', 'flow', 'mapswap',
-        'bigyear', 'xcard', 'crowd', 'flapcard', 'citybadge', 'ptile')
+        'bigyear', 'xcard', 'crowd', 'flapcard', 'citybadge', 'ptile', 'fchip')
 small = [(t0(s), s['type'], round(smallest(s))) for s in SC if s['type'] in TEXT and smallest(s) and smallest(s) < 36]
 add(not small, 'all text >= 36 px', f'{len(small)} scenes under 36 px' + (': ' + ', '.join(f'{t:.0f}s {k} {z}px' for t, k, z in small[:8]) + (' ...' if len(small) > 8 else '') if small else ''))
 txt = [s for s in SC if s['type'] in TEXT and s['type'] != 'icon' and not s.get('yeartag') and s['type'] != 'ytag' and (smallest(s) is not None or s['type'] in ('nslam', 'title', 'count', 'rtag', 'maptext', 'mapswap'))]
+# labels of one beat that share a 'grp' id (e.g. three river names, a pair of dates) count as one text event
+_seen, _t = set(), []
+for s in txt:
+    g = s.get('grp')
+    if g is None or g not in _seen: _t.append(s)
+    if g is not None: _seen.add(g)
+txt = _t
 rep = [(t0(b), b['type']) for a, b in zip(txt, txt[1:]) if a['type'] == b['type'] and t0(b) - t0(a) < 20]
 add(len(rep) <= len(txt) * .1, 'same text preset not repeated within 20 s', f'{len(rep)} repeats of {len(txt)} text events' + (': ' + ', '.join(f'{t:.0f}s {k}' for t, k in rep[:8]) + (' ...' if len(rep) > 8 else '') if rep else ''))
 add(len(txt) / MIN <= 12, 'text events <= 12/min (key points only)', f'{len(txt)} = {len(txt)/MIN:.1f}/min', warn=True)

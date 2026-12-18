@@ -11,5 +11,5 @@ const {chromium}=require("playwright"),fs=require("fs");
  for(const c of process.argv.slice(2)){const svg=fs.readFileSync(`/root/mapsrc/flags/flags/4x3/${c}.svg`).toString("base64");
   await p.setContent(`<style>body{margin:0}img{width:1200px;height:900px;display:block}</style><img src="data:image/svg+xml;base64,${svg}">`);
   await p.waitForFunction("document.images[0].complete");await p.screenshot({path:process.argv[1]+`/flags/${c}.png`})}
- await b.close()})()' "$B" pl de ua by lt
+ await b.close()})()' "$B" pl de ua by lt eu
 ls "$B/flags"

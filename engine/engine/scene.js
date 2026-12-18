@@ -724,9 +724,24 @@ citybadge(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(.
  else if(c=='danzig'){fx.fillStyle='#d4102a';fx.fillRect(x,y,w,h);const u=Math.min(w,h);fx.fillStyle='#fff';for(const yy of [.42,.72]){const cx=x+w*.3,cy=y+h*yy,s2=u*.11,t2=u*.035;
    fx.save();fx.translate(cx,cy);fx.rotate(Math.PI/4);fx.fillRect(-s2,-t2,2*s2,2*t2);fx.fillRect(-t2,-s2,2*t2,2*s2);fx.restore()}
   fx.fillStyle='#ffd21e';fx.fillRect(x+w*.3-u*.1,y+h*.13,u*.2,u*.08)}
+ else if(c=='us13'){for(let i=0;i<13;i++){fx.fillStyle=i%2?'#fff':'#B22234';fx.fillRect(x,y+h*i/13,w,h/13+1)}const cw=w*.42,ch=h*7/13,cx=x+cw/2,cy=y+ch/2,rr=Math.min(cw,ch)*.33;fx.fillStyle='#3C3B6E';fx.fillRect(x,y,cw,ch);fx.fillStyle='#fff';
+  for(let i=0;i<13;i++){const an=-Math.PI/2+i*2*Math.PI/13;STAR(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr,Math.min(cw,ch)*.07);fx.fill()}}   // 1777 flag: 13 stars in a ring
+ else if(c=='ddr'){bands(['#151515','#dd0000','#ffce00']);const u=Math.min(w,h),cx=x+w/2,cy=y+h/2;fx.strokeStyle='#ffce00';fx.lineWidth=u*.05;fx.beginPath();fx.arc(cx,cy,u*.2,0,7);fx.stroke();
+  fx.fillStyle='#dd0000';fx.beginPath();fx.arc(cx,cy,u*.17,0,7);fx.fill();fx.strokeStyle='#ffce00';fx.lineWidth=u*.035;fx.lineCap='round';fx.beginPath();fx.moveTo(cx-u*.08,cy+u*.08);fx.lineTo(cx,cy-u*.1);fx.lineTo(cx+u*.08,cy+u*.08);fx.stroke();
+  fx.beginPath();fx.moveTo(cx-u*.1,cy-u*.06);fx.lineTo(cx+u*.1,cy-u*.06);fx.stroke()}   // East Germany: black-red-gold with a simplified emblem (hammer and compass in a ring)
  else{fx.restore();return _df3(c,x,y,w,h)}
  fx.restore()}}
 Object.assign(DRAW,{
+// flag chip: round flag badge (coin turn-in) + a name and a gold sub-line, in screen space (xy) or pinned over a place (lonlat + off)
+fchip(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.35);if(!L)return;let x,y;if(s.lonlat){const p=proj(...s.lonlat,.3),[ox,oy]=s.off??[0,-110];x=p[0]+ox;y=p[1]+oy;
+  if(s.pin!==false){fx.save();fx.globalAlpha=L.o;fx.fillStyle='#fff';fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=10;fx.beginPath();fx.arc(p[0],p[1],Math.max(.1,7*obk((T-a)/.3)),0,7);fx.fill();
+   const ks=S5((T-a-.1)/.3);fx.strokeStyle='#fff';fx.lineWidth=2.5;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[0]+(x-p[0])*ks,p[1]+(y+(s.r??40)+4-p[1])*ks);fx.stroke();fx.restore()}}
+ else [x,y]=s.xy;const r=s.r??40,e=obk((T-a)/.45,1.8),turn=Math.max(.03,Math.abs(Math.cos((1-S5((T-a)/.5))*Math.PI/2)));
+ fx.save();fx.globalAlpha=L.o;fx.translate(x,y);fx.scale(Math.max(.01,e)*turn,Math.max(.01,e));fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=16;fx.shadowOffsetY=4;fx.fillStyle='#fff';fx.beginPath();fx.arc(0,0,r+4,0,7);fx.fill();
+ fx.shadowColor='transparent';fx.shadowOffsetY=0;fx.beginPath();fx.arc(0,0,r,0,7);fx.clip();badgeFlag(s.flag,r);fx.restore();
+ if(s.text){const sz=s.size??50,ss2=s.ssize??38,al=s.align??'left',nx=al=='left'?x+r+20:al=='right'?x-r-20:x,ny=al=='center'?y+r+sz*.75:y-(s.sub?ss2*.45:0),k=clamp((T-a-.3)/.3);
+  mtext(s.text,nx+(al=='center'?0:(1-k)*(al=='left'?-18:18)),ny,sz,{align:al,weight:900,alpha:L.o*k,ls:3});
+  if(s.sub)mtext(s.sub,nx,ny+sz*.55+ss2*.5,ss2,{align:al,weight:800,color:'gold',alpha:L.o*clamp((T-(s.subAt??a+.55))/.3),ls:3})}},
 // periodic-table tile (Poland: polonium). Pops in, number counts, light rim; xy is the tile centre
 ptile(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const [x,y]=at(s),S0=s.size??240,e=obk((T-a)/.5,1.6);
  fx.save();fx.globalAlpha=L.o;fx.translate(x,y);fx.rotate((s.rot??-.04)*(1-S5((T-a)/.6)));fx.scale(Math.max(.01,e),Math.max(.01,e));
@@ -740,7 +755,7 @@ ptile(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const [x,y]=at(s)
 });
 
 // ---------- motion blur: average sub-frames over a 180-degree shutter when the camera or a slam moves fast ----------
-const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo','bigyear','xcard','flapcard','citybadge','ptile']);
+const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo','bigyear','xcard','flapcard','citybadge','ptile','fchip']);
 const OUTC=document.getElementById('out'),OUT=OUTC.getContext('2d'),TMPC=document.createElement('canvas');TMPC.width=1920;TMPC.height=1080;const TMP=TMPC.getContext('2d');
 function camDisp(T){if(!camAt)return 0;const A=camAt(T-SH/2),B=camAt(T+SH/2),vh=A.dist*.61,pts=[];for(const [dx,dy] of [[-.75,-.35],[0,-.35],[.75,-.35],[-.75,.4],[0,.4],[.75,.4],[0,0]])pts.push([A.lon+dx*vh*1.6/KX,A.lat+dy*vh]);
  setCam(A);const pa=pts.map(p=>proj(p[0],p[1]));setCam(B);const pb=pts.map(p=>proj(p[0],p[1]));let m=0;pa.forEach((p,i)=>{const d=Math.hypot(p[0]-pb[i][0],p[1]-pb[i][1]);if(isFinite(d))m=Math.max(m,d)});return m}
