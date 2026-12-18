@@ -21,92 +21,108 @@
    "xf": 2.0
   },
   {
-   "track": "music_drive",
+   "track": "music_ch1",
    "a": 54.6,
-   "b": 116.2,
+   "b": 124.42099999999999,
    "offset": 0,
    "fade_in": 1.5,
-   "xf": 1.5
+   "xf": 1.2
   },
   {
    "track": "music_ch2",
-   "a": 115.6,
-   "b": 155.45,
+   "a": 123.621,
+   "b": 158.0,
    "offset": 0,
    "fade_in": 0.2,
    "xf": 0.3
   },
   {
    "track": "music_ch2",
-   "a": 156.3,
-   "b": 170.75,
+   "a": 157.8,
+   "b": 186.883,
+   "offset": 19.37,
+   "fade_in": 1.5,
+   "xf": 0.3
+  },
+  {
+   "track": "music_ch2",
+   "a": 188.233,
+   "b": 202.73,
    "offset": 50.4,
    "fade_in": 0.3,
    "xf": 0.4
   },
   {
    "track": "music_ch2",
-   "a": 170.6,
-   "b": 198.6,
+   "a": 202.58,
+   "b": 230.13299999999998,
    "offset": 76.9,
    "fade_in": 0.4,
    "xf": 1.5
   },
   {
-   "track": "music_somber",
-   "a": 198.0,
-   "b": 238.2,
-   "offset": 13.4,
-   "fade_in": 1.5,
-   "xf": 1.5
-  },
-  {
-   "track": "music_drive",
-   "a": 237.8,
-   "b": 260.0,
-   "offset": 10,
-   "fade_in": 1.0,
-   "xf": 1.5
-  },
-  {
-   "track": "music_epic",
-   "a": 259.6,
-   "b": 333.6,
+   "track": "music_ch3",
+   "a": 229.333,
+   "b": 291.623,
    "offset": 0,
-   "fade_in": 1.0,
-   "xf": 1.5
-  },
-  {
-   "track": "music_drive",
-   "a": 333.2,
-   "b": 384.4,
-   "offset": 45,
    "fade_in": 0.8,
-   "xf": 2.0
+   "xf": 1.2
   },
   {
-   "track": "music_somber",
-   "a": 384.0,
-   "b": 420.4,
+   "track": "music_ch4",
+   "a": 290.923,
+   "b": 376.114,
    "offset": 0,
-   "fade_in": 2.5,
-   "xf": 1.5,
-   "gain": -3
+   "fade_in": 0.8,
+   "xf": 1.2
   },
   {
-   "track": "music_drive",
-   "a": 420.0,
-   "b": 489.8,
-   "offset": 15,
-   "fade_in": 1.0,
-   "xf": 1.5
+   "track": "music_ch5",
+   "a": 375.414,
+   "b": 409.768,
+   "offset": 0,
+   "fade_in": 0.5,
+   "xf": 1.2
   },
   {
-   "track": "music_epic",
-   "a": 489.4,
-   "b": 564.543,
-   "offset": 20,
+   "track": "music_ch2",
+   "a": 408.96799999999996,
+   "b": 421.206,
+   "offset": 77.5,
+   "fade_in": 1.5,
+   "xf": 1.2,
+   "gain": -2
+  },
+  {
+   "track": "music_ch5",
+   "a": 420.906,
+   "b": 451.735,
+   "offset": 45.0,
+   "fade_in": 0.6,
+   "xf": 1.2
+  },
+  {
+   "track": "music_ch6",
+   "a": 450.935,
+   "b": 554.953,
+   "offset": 0,
+   "fade_in": 0.8,
+   "xf": 1.2
+  },
+  {
+   "track": "music_ch3",
+   "a": 554.2529999999999,
+   "b": 579.4,
+   "offset": 38.0,
    "fade_in": 1.0,
+   "xf": 1.2
+  },
+  {
+   "track": "music_finale",
+   "a": 579.0,
+   "b": 629.778,
+   "offset": 0,
+   "fade_in": 0.5,
    "xf": 0.5
   }
  ]

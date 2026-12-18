@@ -868,6 +868,15 @@ silo(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.45);if(!L)return;const R=s
   fx.filter=s.filter??'saturate(.9) contrast(1.05)';fx.drawImage(feathered(img),c[0]-cx*img.width*scl,c[1]+dy-cy*img.height*scl,img.width*scl,img.height*scl);fx.filter='none';
   const g=fx.createLinearGradient(0,bb[1],0,bb[1]+bb[3]);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');fx.fillStyle=g;fx.fillRect(bb[0],bb[1],bb[2],bb[3]);fx.restore()}
  fx.save();fx.globalAlpha=L.o*S5((T-a-.2)/.5);if(dr>1){fx.save();fx.beginPath();fx.rect(-400,-400,2720,1880);fx.arc(c[0],c[1],dr,0,7);fx.clip('evenodd')}edgeStroke(R,'#ffffff',2.8,14,null);if(dr>1)fx.restore();if(dr>1){fx.strokeStyle='#ffffff';fx.lineWidth=3;fx.shadowColor='#ffffff';fx.shadowBlur=14;fx.beginPath();fx.arc(c[0],c[1],dr,0,7);fx.stroke()}fx.restore()},
+// ccard: calm documentary chapter card - light wide-tracked title, small gold part line, thin rule, slow tracking drift
+ccard(s,T){const [a,b]=tw(s),L=life(T,a,b,s.fin??.9,s.fout??.8);if(!L)return;const u=clamp((T-a)/(b-a)),y=s.y??540,o=L.i*L.o;
+ fx.save();fx.globalAlpha=o*(s.dim??.55);const g=fx.createLinearGradient(0,y-260,0,y+260);g.addColorStop(0,'rgba(6,7,10,0)');g.addColorStop(.5,'rgba(6,7,10,.85)');g.addColorStop(1,'rgba(6,7,10,0)');fx.fillStyle=g;fx.fillRect(0,y-260,1920,520);fx.restore();
+ const ts=s.size??88,ls=(s.ls0??26)+((s.ls1??14)-(s.ls0??26))*S5(u*1.15),rise=(1-S5((T-a)/1.2))*14;
+ fx.save();fx.font=`300 ${ts}px M`;fx.letterSpacing=ls+'px';const tw2=fx.measureText(s.text).width;fx.restore();
+ const kp=S5((T-a-.15)/.8);mtext(s.part,960,y-ts*.95+rise*.6,s.psize??36,{weight:600,color:s.pcolor??'#d8b765',ls:12,alpha:o*kp,shadow:'rgba(0,0,0,.5)'});
+ mtext(s.text,960+ls*.5,y+rise,ts,{weight:300,ls:ls,alpha:o*S5((T-a-.3)/1.0),shadow:'rgba(0,0,0,.55)'});
+ const kl=S5((T-a-.55)/1.1),hw=(tw2/2+30)*kl;fx.save();fx.globalAlpha=o*.85;const lg=fx.createLinearGradient(960-hw,0,960+hw,0);lg.addColorStop(0,'rgba(216,183,101,0)');lg.addColorStop(.5,'rgba(216,183,101,1)');lg.addColorStop(1,'rgba(216,183,101,0)');fx.fillStyle=lg;fx.fillRect(960-hw,y+ts*.72,2*hw,2);fx.restore();
+ if(s.sub)mtext(s.sub,960,y+ts*1.25,s.ssize??36,{weight:500,color:'#d6d3cc',ls:6,alpha:o*S5((T-a-.9)/.8),shadow:'rgba(0,0,0,.5)'})},
 scrawl(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,.35);if(!L)return;const [x,y]=s.xy,sz=s.size??66,col=s.color??'#ffe14d',k=S5((T-a)/(s.write??.7));
  fx.save();fx.globalAlpha=L.o;fx.font=`700 ${sz}px H`;fx.letterSpacing='0px';const W=fx.measureText(s.text).width;fx.translate(x,y);fx.rotate((s.rot??-4)*Math.PI/180);
  fx.save();fx.beginPath();fx.rect(-20,-sz,(W+40)*k,sz*2);fx.clip();fx.textAlign='left';fx.textBaseline='middle';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=col;fx.fillText(s.text,0,0);fx.restore();fx.restore();

@@ -15,6 +15,19 @@ words = json.load(open('words.json'))
 for w in words: w['ch'] = 0
 out = [hook, np.zeros(int(TITLE*SR), np.float32)]; cur = len(hook)/SR + TITLE
 hop = 441
+# Deeper-explanation lines (voice/inserts.mp3, same voice), each spliced in after one sentence of the chapters.
+INS_AFTER = {(0, 109): 0, (0, 214): 1, (0, 231): 2, (1, 227): 3, (1, 400): 4, (2, 17): 5, (2, 202): 6}
+INS_POST = [.5, .7, .45, .55, 1.3, .55, .6]          # air after each inserted line
+ia = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice/inserts.mp3','-af',f'atempo={TEMPO}','-f','f32le','-ac','1','-ar',str(SR),'-'],
+                   capture_output=True, check=True).stdout, np.float32)
+IS = json.load(open('voice/inserts_words.json'))['segments']
+def cut_min(t0, t1):
+    i0, i1 = int(t0*SR), int(t1*SR); e = np.convolve(ia[i0:i1]**2, np.ones(441)/441, 'same'); return (i0 + int(np.argmin(e)))
+bnd = [0] + [cut_min(IS[i][-1]['e']/TEMPO - .02, IS[i+1][0]['t']/TEMPO + .02) for i in range(6)] + [len(ia)]
+PIECES = []
+for i in range(7):
+    p = ia[bnd[i]:bnd[i+1]].copy(); f = int(.012*SR); p[:f] *= np.linspace(0, 1, f); p[-f:] *= np.linspace(1, 0, f)
+    PIECES.append((p, [{'w': w['w'], 't': w['t']/TEMPO - bnd[i]/SR, 'e': w['e']/TEMPO - bnd[i]/SR} for w in IS[i]]))
 def quiet_runs(a):
     e = np.sqrt(np.convolve(a**2, np.ones(1100)/1100, 'same')[::hop]); db = 20*np.log10(e+1e-6); return db < db.max()-40
 chap = 0; marks = []
@@ -37,24 +50,38 @@ for k in range(3):
         if w['text'].startswith('['):
             if w['text'] == '[serious]':
                 t = 0.0 if i == 0 else gap_mid(W[i-1]['end']/TEMPO - .35, W[i+1]['start']/TEMPO + .05)
-                cuts.append((t, (0 if (k == 0 and i == 0) else CHAP), True))
+                cuts.append((t, (0 if (k == 0 and i == 0) else CHAP), True, None))
             continue
         if re.search(r'[.?!…:]$', w['text']) and i+1 < len(W) and not W[i+1]['text'] == '[serious]':
             if w['text'].endswith(':'): ln = .12
             else: ln = BASE + EXTRA.get(w['text'], 0)
             t = gap_mid(w['end']/TEMPO - .35, W[i+1]['start']/TEMPO + .05)
-            cuts.append((t, ln, False))
+            if (k, i) in INS_AFTER:
+                n = INS_AFTER[(k, i)]; p = PIECES[n][0]
+                cuts.append((t, ln + len(p)/SR + BASE + INS_POST[n], False, (n, ln)))
+            else: cuts.append((t, ln, False, None))
+    cuts = [c if len(c) == 4 else c + (None,) for c in cuts]
     cuts.sort(key=lambda c: c[0])
-    pos = 0
-    for t, ln, isch in cuts:
-        j = int(t*SR); out += [a[pos:j], np.zeros(int(ln*SR), np.float32)]; pos = j
+    pos = 0; ins_words = []
+    for t, ln, isch, ins in cuts:
+        j = int(t*SR); out.append(a[pos:j]); pos = j
+        if ins is None: out.append(np.zeros(int(round(ln*SR)), np.float32)); continue
+        n, pre = ins; p, pw = PIECES[n]
+        z0 = int(round(pre*SR)); z1 = int(round(ln*SR)) - z0 - len(p)
+        out += [np.zeros(z0, np.float32), p, np.zeros(z1, np.float32)]
+        base = cur + t + sum(c[1] for c in cuts if c[0] < t) + z0/SR
+        ins_words.append((t, [{'w': w['w'], 't': round(base + w['t'], 3), 'e': round(base + w['e'], 3), 'ins': n} for w in pw]))
     out.append(a[pos:])
-    m = lambda t: cur + t/TEMPO + sum(ln for tc, ln, _ in cuts if tc <= t/TEMPO + 1e-6)
+    m = lambda t: cur + t/TEMPO + sum(c[1] for c in cuts if c[0] <= t/TEMPO + 1e-6)
     for i, w in enumerate(W):
         if w['text'] == '[serious]':
             chap += 1; marks.append(round(m(w['start']) - (0 if (k == 0 and i == 0) else CHAP) + .0, 3)); continue
         if w['text'].startswith('['): continue
-        words.append({'w': w['text'], 't': round(m(w['start']), 3), 'e': round(m(w['end']), 3), 'ch': chap})
+        words.append({'w': w['text'], 't': round(m(w['start']), 3), 'e': round(m(w['start']) + (w['end']-w['start'])/TEMPO, 3), 'ch': chap})
+        for tc, iw in ins_words:
+            if iw and 'ch' not in iw[0] and i+1 < len(W) and w['end']/TEMPO - .4 <= tc <= W[i+1]['start']/TEMPO + .06:
+                for x in iw: x['ch'] = chap
+                words.extend(iw)
     cur += len(a)/SR + sum(c[1] for c in cuts)
 out.append(np.zeros(int(TAIL*SR), np.float32))
 x = np.concatenate(out)

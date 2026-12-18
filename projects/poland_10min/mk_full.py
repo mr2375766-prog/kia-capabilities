@@ -17,8 +17,18 @@ subprocess.run(['python3', HERE + '/mk_hook.py'], check=True)          # hook sc
 P = json.load(open(HERE + '/project.json'))
 HM = json.load(open(HERE + '/music.json'))
 D = json.load(open(B + '/data.json'))
-WF = json.load(open(HERE + '/words_full.json'))
-WORDS, DUR = WF['words'], WF['duration']
+# The timeline is written against the v1 narration timings (words_full_v1.json); the v2 narration adds seven
+# deeper-explanation lines (voice/inserts.mp3). Every time is moved onto the v2 narration at the end (remap),
+# except items made with NEW() for the inserted lines, which are written in v2 time (wn()).
+WF = json.load(open(HERE + '/words_full_v1.json'))
+WF2 = json.load(open(HERE + '/words_full.json'))
+WORDS, DUR = WF['words'], WF2['duration']
+WORDS2 = WF2['words']
+_o = WF['words']; _n = [x for x in WORDS2 if 'ins' not in x]
+SHIFTS = []                                  # (old time of the first word after an inserted line, shift in s)
+for i in range(1, len(_o)):
+    d0, d1 = _n[i - 1]['t'] - _o[i - 1]['t'], _n[i]['t'] - _o[i]['t']
+    if d1 - d0 > .5: SHIFTS.append((_o[i]['t'] - .55, round(d1, 3), round(d1 - d0, 3)))
 
 
 def N(z):
@@ -34,7 +44,24 @@ def w(word, after, end=False):
     raise SystemExit(f'word not found: {word} after {after}')
 
 
+def wn(word, after, end=False, ins=None):
+    """like w() but in the v2 narration (with the inserted lines); ins= limits the search to one inserted line"""
+    k, pre = N(word.rstrip('*')), word.endswith('*')
+    for x in WORDS2:
+        if ins is not None and x.get('ins') != ins: continue
+        if x['t'] >= after - .01 and (N(x['w']).startswith(k) if pre else N(x['w']) == k):
+            return x['e'] if end else x['t']
+    raise SystemExit(f'word not found (v2): {word} after {after}')
+
+
+def INS(n):
+    """start and end (v2 time) of inserted line n"""
+    ws = [x for x in WORDS2 if x.get('ins') == n]
+    return ws[0]['t'], ws[-1]['e']
+
+
 sc, MV, PU, SHK, FOL, EV = [], [], [], [], [], []
+NEWMARK = []                                  # ids of items already in v2 time
 R2 = lambda v: round(v, 2)
 
 
@@ -149,18 +176,31 @@ S('title', 51.45, 54.65, lines=[['THE COUNTRY', 100, '#ffffff'], ['THAT MOVED', 
 M(51.2, 23.5, 52.6, 16.5, 66, -10, d=3.2)
 E('whoosh_big', 51.6, -5); E('hit', 51.75, -6)
 
+def gfill(names, a, b, color, **k): return S('gfill', a, b, names=names if isinstance(names, list) else [names], color=color, **k)
+def crack(path, a, b, **k): return S('crack', a, b, path=path, **k)
+def ntext(text, a, b, **k): return S('ntext', a, b, text=text, **k)
+def roll(keys, a, b, **k): return S('roll', a, b, keys=[[R2(t_), v] for t_, v in keys], **k)
+def donut(pct, a, b, **k): return S('donut', a, b, pct=pct, **k)
+def kb(img, a, b, r0, r1, **k): return S('kb', a, b, img=img, r0=r0, r1=r1, **k)
+def silo(names, img, a, b, **k): return S('silo', a, b, names=names if isinstance(names, list) else [names], img=img, **k)
+def scrawl(text, a, b, xy, **k): return S('scrawl', a, b, text=text, xy=list(xy), **k)
+
+
+COL['prussia'] = '#8a6bd1'                    # look 3 only: chapter 1 is already built with the grey
+DATE = dict(xy=[60, 150], left=True, size=96, panel=True)    # one date corner for the whole video (user: upper left, never the top centre)
+
 # =====================================================================================
 # CHAPTER 1 - THE GIANT (54.8-115.6)
 # =====================================================================================
 t = 54.95
-S('lower3', 55.1, 59.6, text='PART 1', sub='THE GIANT', size=60)
+S('ccard', 55.0, 58.9, part='PART ONE', text='THE GIANT', sub='1569 – 1772')
 E('swipe', 55.1, -8)
 zfill('pl45', 55.3, w('disappeared', t) + .5, alpha=0, edge='#ffffff', ew=2.5, glow=5, dash=[12, 9], fin=.6, fout=.7)
 M(55.0, 21.0, 52.1, 13.0, 78, -2, d=2.6)
 # 1569: Poland and Lithuania join -> the Commonwealth fills with the Polish white and red
 t = 60.82
 y = w('1569', t)
-bigyear(1569, y - .05, w('poland', t) + .35)
+roll([[y - .05, 1500], [y - .05 + .8, 1569]], y - .05, w('poland', t) + .35, **DATE, rd=.75, label='UNION OF LUBLIN')
 E('hit', y, -7)
 M(y - .3, 25.0, 52.2, 20.0, 74, -8, d=1.6)
 maptext('POLAND', [19.6, 51.4], w('poland', t) - .05, 69.0, size=.55, step=.04, grp='pl-lt')
@@ -201,7 +241,7 @@ E('whoosh_soft', 84.3, -5)
 # 1610 Moscow
 t = 87.19
 y = w('1610', t)
-bigyear(1610, y - .05, w('army', t) + .3)
+roll([[y - .05, 1569], [y - .05 + .8, 1610]], y - .05, w('army', t) + .3, **DATE, rd=.75, label='POLES IN MOSCOW', accent='#ff5a5a', enter='drop')
 M(y - .3, 31.0, 54.6, 12.0, 58, 22, d=1.6)                      # orbit-like swing east
 m0 = w('marched', t)
 route([[21.0, 52.23], [26.5, 53.9], [32.05, 54.78], [37.62, 55.75]], m0 - .1, 93.6, draw=1.8, color=LGOLD, width=7, nodes=[[37.62, 55.75]])
@@ -280,23 +320,11 @@ def border_runs(za, zb, tol=.03):
     return sorted([r for r in out if len(r) > 2], key=len, reverse=True)
 
 
-def gfill(names, a, b, color, **k): return S('gfill', a, b, names=names if isinstance(names, list) else [names], color=color, **k)
-def crack(path, a, b, **k): return S('crack', a, b, path=path, **k)
-def ntext(text, a, b, **k): return S('ntext', a, b, text=text, **k)
-def roll(keys, a, b, **k): return S('roll', a, b, keys=[[R2(t_), v] for t_, v in keys], **k)
-def donut(pct, a, b, **k): return S('donut', a, b, pct=pct, **k)
-def kb(img, a, b, r0, r1, **k): return S('kb', a, b, img=img, r0=r0, r1=r1, **k)
-def silo(names, img, a, b, **k): return S('silo', a, b, names=names if isinstance(names, list) else [names], img=img, **k)
-def scrawl(text, a, b, xy, **k): return S('scrawl', a, b, text=text, xy=list(xy), **k)
-
-
-COL['prussia'] = '#8a6bd1'                    # look 3 only: chapter 1 is already built with the grey
-DATE = dict(xy=[60, 150], left=True, size=96, panel=True)    # one date corner for the whole video (user: upper left, never the top centre)
 S('grade', 116.0, 198.4, sat=.3, sepia=.12, bright=.84, fade=1.2)           # grey base: only Poland and its eaters carry colour
 END2 = 198.6
 # title: neon from big (Telangana clip) instead of the lower third used for every other part
-ntext('EATEN ALIVE', 115.7, 118.05, xy=[960, 150], size=78, **{'from': 'big'}, hold=.6, big=2.3, glow='#ff3b3b', sub='PART 2', ssize=38, fout=.3)
-E('subdrop', 115.75, -6); E('whoosh_soft', 116.4, -6)
+S('ccard', 115.55, 118.5, part='PART TWO', text='THE PARTITIONS', sub='1772 – 1795', fout=.5)
+E('whoosh_soft', 115.6, -9); E('drone', 115.7, -12)
 
 # 1772, "their first bite": the Cake of Kings print, with the year rolling on top of it
 t = 118.19
@@ -362,7 +390,7 @@ th = w('third', t)
 donut(30, th - .35, 145.1, xy=[1480, 300], r=92, color='#ff4d4d', label='OF ITS LAND LOST', lsize=36, dur=.9)
 E('thud', th, -8)
 t = 145.0
-kb('archive/rejtan.jpg', 145.0, 149.45, [0, 0, .98], [.45, .38, 1.0], caption='REJTAN, OR THE FALL OF POLAND', credit='JAN MATEJKO, 1866', fout=.35)
+kb('archive/rejtan.jpg', 145.0, 147.2, [0, 0, .98], [.22, .19, .99], caption='REJTAN, OR THE FALL OF POLAND', credit='JAN MATEJKO, 1866', fout=.35)
 E('slide', 145.0, -9); E('heartbeat', 146.0, -12)
 
 # 1791: the Constitution of 3 May, the veto struck out; "too late" cuts back to a darker map
@@ -456,7 +484,7 @@ E('drone', 193.1, -8); E('thud', 197.3, -8)
 # =====================================================================================
 # CHAPTER 3 - THE GHOST STATE (198-259.6)
 # =====================================================================================
-S('lower3', 198.4, 203.0, text='PART 3', sub='THE GHOST STATE', size=60)
+S('ccard', 198.00, 202.00, part='PART THREE', text='THE GHOST STATE', sub='1795 – 1918')
 E('swipe', 198.4, -8)
 t = 200.54
 M(200.3, 20.5, 52.3, 12.0, 74, -10, d=2.0)
@@ -465,7 +493,7 @@ E('sparkle', w('idea', t), -12)
 # 1807 Duchy of Warsaw (no border drawn: label + city)
 t = 204.04
 y = w('1807', t)
-bigyear(1807, y - .05, w('napoleon', t) + .2)
+roll([[y - .05, 1795], [y - .05 + .8, 1807]], y - .05, w('napoleon', t) + .2, **DATE, rd=.75, label='DUCHY OF WARSAW', accent='#7cc8ff', skew=-.12, lpos='bottom')
 na, du = w('napoleon', t), w('duchy', t)
 portrait('portraits/napoleon.jpg', na - .1, 212.2, (1480, 390), 'NAPOLEON', 'EMPEROR OF THE FRENCH', PORT['napoleon'], toMap={'t': R2(du - .3), 'lonlat': [20.0, 52.7], 'scale': .34})
 E('shutter', na - .05, -8)
@@ -491,14 +519,14 @@ M(r15 - .4, 23.5, 52.4, 16.0, 70, 6, d=1.3)
 punch(r15 + .1, .12); E('flag', r15, -7)
 t = 216.09
 y = w('1815', t)
-bigyear(1815, y - .05, w('it', t) + .3)
+roll([[y - .05, 1807], [y - .05 + .8, 1815]], y - .05, w('it', t) + .3, **DATE, rd=.75, label='CONGRESS OF VIENNA', accent='#e8dcc0', plate='rgba(34,24,10,.80)')
 M(y - .3, 21.0, 52.2, 9.0, 60, -6, d=1.4)
 S('citybadge', w('kingdom', t) - .05, 221.8, lonlat=WARSAW, off=[0, -150], r=46, size=56, ssize=38, names=[[R2(w('kingdom', t) - .05), 'KINGDOM OF POLAND']],
   states=[{'t': R2(w('kingdom', t) - .05), 'flag': 'ru', 'sub': 'IN NAME ONLY'}, {'t': R2(w('tsar', t)), 'flag': 'ru', 'sub': 'KING: THE RUSSIAN TSAR'}])
 E('pop', w('kingdom', t), -9)
 # 1830 / 1863 uprisings, crushed
 t = 221.97
-S('ytag', w('1830', t) - .05, 227.8, text='1830', to={'t': R2(w('1863', t)), 'text': '1863'}, xy=[150, 150], size=64, label='UPRISINGS')
+roll([[w('1830', t) - .05, 1815], [w('1830', t) + .6, 1830], [w('1863', t) + .2, 1863]], w('1830', t) - .1, 227.8, **DATE, rd=.7, label='UPRISINGS', accent='#ff7a59', skew=-.08)
 M(221.7, 21.6, 51.9, 11.0, 66, 20, d=1.5)
 S('swords', w('rose', t) - .1, 229.6, points=[WARSAW, [22.6, 51.25], [20.0, 50.9], [22.2, 53.1]], step=.18, size=36)
 E('swords', w('rose', t), -7)
@@ -516,7 +544,7 @@ E('swipe', w('fade', t) + .1, -8); E('typing', vl, -10)
 # Maria Sklodowska -> Marie Curie
 t = 238.09
 y = w('1867', t)
-bigyear(1867, y - .05, w('under', t) + .5)
+roll([[y - .05, 1863], [y - .05 + .8, 1867]], y - .05, w('under', t) + .5, **DATE, rd=.75, label='BORN IN WARSAW', accent='#8fe3a8', enter='drop', lpos='bottom')
 M(y - .3, 21.0, 52.24, 5.5, 50, 14, d=1.5)
 gi, wa, mv, pa = w('girl', t), w('warsaw', t), w('moved', 244.39), w('paris', 244.39)
 portrait('portraits/curie.jpg', gi - .1, 247.3, (1480, 390), 'MARIA SKŁODOWSKA', 'BORN IN WARSAW, 1867', PORT['curie'], toMap={'t': R2(pa + .3), 'lonlat': PARIS, 'scale': .34})
@@ -529,7 +557,7 @@ S('rename', w('became', 244.39) - .1, 251.6, lonlat=PARIS, off=[80, -160], old='
 E('whoosh_soft', mv, -7); E('marker', pa, -8)
 t = 247.61
 y = w('1898', t)
-bigyear(1898, y - .05, w('she', t) + .4)
+roll([[y - .05, 1867], [y - .05 + .8, 1898]], y - .05, w('she', t) + .4, **DATE, rd=.75, label='A NEW ELEMENT', accent='#ffb347', skew=-.1)
 M(y - .3, 2.8, 49.0, 6.5, 58, 10, d=1.6)
 el = w('element', t)
 punch(el, .12); E('sparkle', el, -10)
@@ -545,11 +573,11 @@ E('ding', w('table', t), -10)
 # =====================================================================================
 # CHAPTER 4 - REBORN (259.6-333)
 # =====================================================================================
-S('lower3', 260.0, 264.6, text='PART 4', sub='REBORN', size=60)
+S('ccard', 259.60, 263.60, part='PART FOUR', text='REBORN', sub='1918 – 1939')
 E('swipe', 260.0, -8)
 t = 262.06
 y = w('1918', t)
-bigyear(1918, y - .05, w('something', t) + .4)
+roll([[y - .05, 1898], [y - .05 + .8, 1918]], y - .05, w('something', t) + .4, **DATE, rd=.75, label='THE EMPIRES FALL', accent='#c9a7ff', tick=8)
 M(y - .3, 21.0, 51.8, 19.0, 78, -6, d=1.6)
 t = 266.58
 co = w('collapsed', t)
@@ -565,7 +593,7 @@ for zone, key, nm, cam, ll in (('ru1914', 'ru', 'russia', (27.4, 53.6, 14.0, 64,
 M(co - .3, 21.0, 51.6, 19.5, 80, 0, d=1.1)
 # 11 November 1918: Poland is back
 t = 274.95
-S('rtag', w('eleventh', t) - .05, 279.5, tag='11 NOVEMBER', text='1918', xy=[150, 150], size=62)
+roll([[w('eleventh', t) - .05, 1918]], w('eleventh', t) - .1, 279.5, **DATE, label='11 NOVEMBER', accent='#ffffff', plate='rgba(120,14,28,.82)', enter='drop')
 E('typing', w('eleventh', t) + .3, -10)
 bk = w('back', t)
 M(bk - .5, 20.0, 52.0, 12.5, 72, 0, d=1.5)
@@ -608,7 +636,7 @@ S('swords', w('fight', t) - .1, 300.0, points=[[25.6, 53.4], [26.0, 51.6], [25.0
 E('swords', w('fight', t), -8)
 t = 300.21
 y = w('1920', t)
-bigyear(1920, y - .05, w('red', t) + .3)
+roll([[y - .05, 1918], [y - .05 + .8, 1920]], y - .05, w('red', t) + .3, **DATE, rd=.75, label='WAR WITH THE SOVIETS')
 M(y - .3, 23.2, 52.7, 11.0, 62, 22, d=1.4)
 ma = w('marched', t)
 for i, pth in enumerate([[[28.0, 54.6], [24.5, 53.6], [21.4, 52.6]], [[28.2, 53.0], [24.8, 52.4], [21.6, 52.2]], [[27.6, 51.2], [24.6, 51.6], [21.9, 51.9]]]):
@@ -617,7 +645,7 @@ city('warsaw', w('warsaw', t) - .05, 311.5, color=LGOLD)
 E('taiko', ma, -5); E('whoosh_fast', ma + .4, -8)
 # 16 August: Pilsudski strikes back from the Wieprz
 t = 303.82
-S('ytag', w('sixteenth', t) - .05, 308.7, text='16 AUG 1920', xy=[150, 150], size=60)
+roll([[w('sixteenth', t) - .05, 1920]], w('sixteenth', t) - .1, 308.7, **DATE, label='16 AUGUST', accent='#8fd0ff', lpos='bottom')
 sb = w('struck', t)
 M(sb - .4, 22.4, 52.1, 8.5, 56, -6, d=1.2)
 pline('r_wieprz', sb - .4, 308.7, draw=.8, color=LGOLD, glow=8, width=4)
@@ -633,7 +661,7 @@ M(mi - .3, 20.4, 52.4, 11.0, 74, 4, d=1.4)
 # 1921 Peace of Riga, Poland big again
 t = 312.16
 y = w('1921', t)
-bigyear(1921, y - .05, w('peace', t) + .3)
+roll([[y - .05, 1920], [y - .05 + .8, 1921]], y - .05, w('peace', t) + .3, **DATE, rd=.75, label='PEACE OF RIGA', accent='#ff5a5a', enter='drop')
 ri = w('riga', t)
 M(312.0, 23.6, 54.6, 11.0, 66, 14, d=1.5)
 city('riga', ri - .05, 316.3)
@@ -659,18 +687,19 @@ S('title', w('last', 330.57) - .1, 333.2, lines=[['LESS THAN', 60, '#ffffff'], [
 # =====================================================================================
 # CHAPTER 5 - ERASED AGAIN (333-396)
 # =====================================================================================
-S('lower3', 333.4, 338.0, text='PART 5', sub='ERASED AGAIN', size=60)
+S('ccard', 333.00, 337.00, part='PART FIVE', text='ERASED AGAIN', sub='1939 – 1945')
 E('swipe', 333.4, -8)
 t = 335.48
 y = w('1939', t)
-bigyear(1939, y - .05, w('nazi', t) + .2)
+roll([[y - .05, 1921], [y - .05 + .8, 1939]], y - .05, w('nazi', t) + .2, **DATE, rd=.75, label='THE SECRET PACT', accent='#7cc8ff', skew=-.12, lpos='bottom')
 nz, so, pa = w('nazi', t), w('soviet', t), w('pact', t)
 M(335.2, 21.5, 52.2, 15.5, 76, 0, d=1.6)
 M(nz - .35, 15.6, 52.0, 12.0, 64, -8, d=1.0)
 zf('de39', 'nazi', nz - .05, 363.0, reveal='circle', dur=.9, alpha=.6, fout=1.0)
 M(so - .35, 27.8, 53.2, 12.0, 64, 8, d=1.0)
 zf('su39', 'su', so - .05, 363.0, reveal='circle', dur=.9, alpha=.55, fout=1.0)
-icon('handshake', pa - .05, 340.6, ll=[21.0, 52.3], big=True, color='#2b2f36', label='THE PACT · 23 AUG 1939', size=70, lsize=42)
+kb('archive/pact1939.jpg', pa - .2, 344.8, [0, .04, 1.0], [.06, .14, .9], caption='MOSCOW, 23 AUGUST 1939: STALIN AND RIBBENTROP', credit='BUNDESARCHIV BILD 183-H27337 · CC BY-SA 3.0 DE', fout=.4)
+E('shutter', pa - .2, -8)
 M(pa - .3, 21.2, 52.2, 14.5, 78, 0, d=1.1)
 E('whoosh_fast', nz - .15, -8); E('flag', nz, -9); E('whoosh_fast', so - .15, -8); E('flag', so, -9); E('hit', pa, -6)
 t = 340.72
@@ -679,15 +708,17 @@ S('stamp', se - .05, 344.8, text='SECRET', xy=[1320, 620], size=120, plate='#f2e
 punch(se, .14); E('stamp', se, -5)
 # 1 and 17 September
 t = 345.02
-S('rtag', w('first', t) - .05, 348.4, tag='1 SEPTEMBER', xy=[150, 150], size=62, grp='sept')
+roll([[w('first', t) - .05, 1939]], w('first', t) - .1, 348.4, **DATE, label='1 SEPTEMBER', accent='#9aa3ad', skew=-.1)
 inv = w('invaded', t)
+kb('archive/border1939.jpg', w('first', t) - .25, w('west', t) + .25, [0, .04, 1.0], [.08, .12, .9], caption='GERMAN SOLDIERS REMOVE A POLISH BORDER BARRIER', credit='BUNDESARCHIV BILD 146-1979-056-18A · CC BY-SA 3.0 DE', fout=.3, flash=False)
+E('slide', w('first', t) - .25, -10)
 M(344.8, 19.4, 52.3, 12.0, 66, -14, d=1.3)
 for i, pth in enumerate([[[14.6, 52.5], [17.2, 52.4], [19.6, 52.2]], [[16.6, 54.1], [18.2, 53.4], [19.6, 52.8]], [[18.5, 50.2], [19.5, 50.8], [20.4, 51.3]],
                          [[20.8, 53.9], [20.9, 53.2], [21.0, 52.6]]]):
-    route(pth, inv - .2 + i * .15, 348.5, draw=1.2, color='#f1f3f5', width=8, solid=True)
+    route(pth, w('west', t) + .05 + i * .15, 348.5, draw=1.0, color='#f1f3f5', width=8, solid=True)
 shake(inv + .2, .02); E('cannon', inv, -6); E('whoosh_big', inv + .3, -8)
 t = 348.57
-S('rtag', w('seventeenth', t) - .05, 352.1, tag='17 SEPTEMBER', xy=[150, 150], size=62, color='#b3121f', grp='sept')
+roll([[w('seventeenth', t) - .05, 1939]], w('seventeenth', t) - .1, 352.1, **DATE, label='17 SEPTEMBER', accent='#e0353f', enter='drop')
 iv2 = w('invaded', t)
 M(348.3, 25.0, 52.2, 12.0, 66, 10, d=1.3)
 for i, pth in enumerate([[[28.4, 53.6], [26.2, 53.3], [24.0, 53.0]], [[28.6, 51.6], [26.5, 51.5], [24.4, 51.4]], [[27.6, 49.8], [26.0, 49.9], [24.4, 49.9]]]):
@@ -716,7 +747,7 @@ E('heartbeat', w('lasted', t), -9)
 # Warsaw 1944: the uprising, 63 days, the city burned
 t = 367.12
 y = w('1944', t)
-bigyear(1944, y - .05, w('warsaw', t) + .3)
+roll([[y - .05, 1939], [y - .05 + .8, 1944]], y - .05, w('warsaw', t) + .3, **DATE, rd=.75, label='WARSAW RISES', accent='#e8dcc0', plate='rgba(34,24,10,.80)')
 M(y - .3, 21.0, 52.25, 5.0, 46, -18, d=1.8)
 wa = w('warsaw', t)
 city('warsaw', wa - .05, 383.6, color=LGOLD, alpha=.55, to={'t': R2(w('burned', 370.89)), 'color': '#c2410c', 'alpha': .7, 'dur': 1.4}, fout=1.2)
@@ -729,6 +760,8 @@ M(370.6, head=10, d=3.0, pd=.004)
 E('tick', w('days', t), -7); E('cannon', w('crushed', t), -10); E('wind', w('burned', t), -10)
 t = 378.27
 M(378.0, 21.0, 52.25, 7.0, 62, 2, d=3.0)
+kb('archive/warsaw1945.jpg', w('january', t) - .15, 383.95, [0, .08, 1.0], [.14, .26, .86], caption='WARSAW, JANUARY 1945', credit='PUBLIC DOMAIN', fout=.6)
+E('wind', w('january', t), -9)
 # the darkest chapter: everything quiet, no sound effects, plain text
 t = 383.96
 S('grade', 383.8, 397.2, sat=.45, sepia=.15, bright=.72, fade=1.2)
@@ -740,11 +773,11 @@ S('title', w('half', 392.51) - .3, 397.0, lines=[['ABOUT HALF', 92, '#ffffff'], 
 # =====================================================================================
 # CHAPTER 6 - THE MOVE (396-489.2)
 # =====================================================================================
-S('lower3', 397.2, 401.8, text='PART 6', sub='THE MOVE', size=60)
+S('ccard', 396.80, 400.80, part='PART SIX', text='THE MOVE', sub='1945')
 E('swipe', 397.2, -8)
 t = 398.48
 y = w('1945', t)
-bigyear(1945, y - .05, w('as', t) + .4)
+roll([[y - .05, 1944], [y - .05 + .8, 1945]], y - .05, w('as', t) + .4, **DATE, rd=.75, label='YALTA', accent='#8fe3a8', enter='drop', lpos='bottom')
 M(398.2, 28.5, 49.0, 13.0, 66, 8, d=2.0)
 ya = w('yalta', t)
 M(ya - .5, 33.6, 45.6, 7.0, 54, 20, d=1.5)
@@ -791,6 +824,8 @@ M(po - .45, 13.7, 52.35, 6.0, 52, -16, d=1.4)
 city('potsdam', po - .05, 430.0)
 leader(POTSDAM, 'POTSDAM', po, 429.8, sub='SUMMER 1945', size=58, ssize=40, h=140, dx=-60)
 E('marker', po, -8)
+kb('archive/potsdam.jpg', w('summer', t) - .25, w('two', t) - .1, [0, .12, 1.0], [.12, .22, .9], caption='POTSDAM, JULY 1945', credit='U.S. NATIONAL ARCHIVES', fout=.3)
+E('shutter', w('summer', t) - .25, -10)
 od, ne_ = w('oder', t), w('ˈnaɪ*', t)
 M(od - .4, 15.1, 52.2, 9.0, 74, 0, d=1.2)
 pline('r_oder', od - .1, 507.0, draw=1.2, color='#8fd3ff', glow=8, width=4, fout=.8)
@@ -885,7 +920,7 @@ E('whoosh_soft', w('one', t) + .4, -8)
 # =====================================================================================
 # CHAPTER 7 - FINAL (489.2-564.5)
 # =====================================================================================
-S('lower3', 489.6, 494.2, text='PART 7', sub='FINAL', size=60)
+S('ccard', 489.20, 493.20, part='PART SEVEN', text='THE NEW MAP', sub='1945 – TODAY')
 E('swipe', 489.6, -8)
 zf('pl45', 'pl', 489.5, 563.0, reveal='cut', box=BOX, fout=1.5, alphaAt=[[542.6, 546.3, .55]])
 t = 491.75
@@ -907,7 +942,7 @@ fchip('de', we + .1, 501.6, lonlat=[9.0, 50.6], off=[0, -120], r=40, text='WEST 
 E('flag', we, -8)
 t = 501.68
 y = w('1990', t)
-bigyear(1990, y - .05, w('did', t) + .3, xy=(960, 300))
+roll([[y - .05, 1970], [y - .05 + .8, 1990]], y - .05, w('did', t) + .3, **DATE, rd=.75, label='BORDER TREATY', accent='#ffb347', skew=-.1)
 un = w('united', t)
 M(un - .4, 14.2, 52.0, 12.0, 70, 0, d=1.3)
 zf('de_today', 'de', un - .05, 522.0, reveal='fade', dur=.7, fout=.8, alphaAt=[[507.0, 522.0, .7]])
@@ -918,7 +953,7 @@ punch(fi, .18); shake(fi + .05, .012); E('stamp', fi, -4); E('boom', fi, -8)
 # 2004 EU, 2007 Schengen
 t = 507.10
 y = w('2004', t)
-bigyear(2004, y - .05, w('poland', t) + .3)
+roll([[y - .05, 1990], [y - .05 + .8, 2004]], y - .05, w('poland', t) + .3, **DATE, rd=.75, label='EUROPEAN UNION', accent='#c9a7ff', tick=8)
 M(y - .3, 19.8, 52.1, 12.0, 72, -8, d=1.5)
 fchip('eu', w('european', t) - .1, 512.0, lonlat=WARSAW, off=[0, -130], r=46, text='EUROPEAN UNION', sub='MEMBER SINCE 2004', size=54, ssize=38)
 E('flag', w('european', t), -7); E('sparkle', w('union', t), -12)
@@ -941,8 +976,8 @@ zfill('pl38', w('fifth', t) - .1, 528.0, alpha=0, edge=LGOLD, ew=2.5, glow=5, da
 E('flag', nmx, -8); E('pop', w('fifth', t), -10)
 M(nmx - .3, 20.2, 52.0, 12.5, 76, 6, d=1.4)
 t = 527.68
-S('pills', w('third', t) - .5, 537.2, xy=[330, 650], w=1260, size=60, step=round(w('ninety-seven', 532.69) - w('third', t) + .2, 2),
-  rows=[['69%', 'POLISH MOTHER TONGUE, 1931'], ['97%', 'CALL THEMSELVES POLISH, 2021']])
+donut(69, w('third', t) - .4, 537.2, xy=[1250, 330], r=92, color='#e9e4d8', label='1931 · POLISH MOTHER TONGUE', lsize=34, dur=.9)
+donut(97, w('ninety-seven', 532.69) - .3, 537.2, xy=[1250, 700], r=92, color='#ff4d5e', label='2021 · CALL THEMSELVES POLISH', lsize=34, dur=1.0)
 M(527.4, 19.6, 51.4, 11.5, 62, -10, d=1.8)
 E('pop', w('third', t), -9); E('pop', w('ninety-seven', 532.69), -8)
 # the whole country slid west (callback to the hook)
@@ -955,21 +990,86 @@ E('tick', w('two', t), -7); E('tick', w('two', t) + .5, -7); E('tick', w('two', 
 t = 542.79
 M(542.5, 23.0, 52.6, 16.0, 80, 0, d=2.2)
 ag = w('again', t)
+# closing montage: the story's archive pictures flash past while every outline is redrawn underneath
+rd_ = w('redrawn', t)
+for i, (img, r0, r1) in enumerate((('archive/cake_bnf.jpg', [.1, .2, .9], [.15, .25, .85]), ('archive/rejtan.jpg', [.4, .3, .95], [.45, .33, .93]),
+                                   ('archive/warsaw1945.jpg', [.1, .2, .9], [.16, .26, .86]), ('archive/potsdam.jpg', [.05, .15, .95], [.1, .2, .9]))):
+    kb(img, rd_ - .15 + i * .62, rd_ - .15 + (i + 1) * .62 + .08, r0, r1, fin=.08, fout=.1, flash=False, filter='grayscale(.6) contrast(1.1) brightness(.9)')
+    E('shutter', rd_ - .15 + i * .62, -12)
 for i, z in enumerate(['cw1600', 'p1783', 'pl1920', 'pl38', 'pl45']):
     zfill(z, ag - .4 + i * .55, (ag + 2.6) if z != 'pl45' else 549.4, alpha=0, edge=LGOLD if z != 'pl45' else '#ffffff', ew=3, glow=8, fin=.2, fout=.5)
     E('pop', ag - .4 + i * .55, -11)
 t = 546.43
 y = w('1945', t)
-bigyear(1945, y - .05, w('moved', t) + .5)
+roll([[y - .05, 1944], [y - .05 + .8, 1945]], y - .05, w('moved', t) + .5, **DATE, rd=.75, label='A COUNTRY MOVED', accent='#ffd21e')
 M(y - .3, 19.4, 52.0, 12.0, 74, -6, d=2.0)
 S('flash', y, None, alpha=.3)
 E('boom', y, -5)
+ntext('THE COUNTRY THAT MOVED', w('moved', t) - .5, 553.0, xy=[960, 880], size=66, glow='#ffd21e', stagger=.03, fout=.8)
+E('riser', w('moved', t) - .6, -12)
 t = 549.73
-M(549.5, 19.4, 52.0, 10.0, 62, 6, d=3.2)
+M(549.5, 19.8, 52.4, 26.0, 86, 0, d=3.4)
+zfill('pl45', 549.4, 553.2, alpha=.0, edge='#ffffff', ew=3.5, glow=14, fin=.01, fout=.8)
+zfill('pl38', 549.6, 553.2, alpha=0, edge=LGOLD, ew=2.5, glow=5, dash=[13, 9], fin=.6, fout=.8)
 # subscribe
 t = 553.30
 S('endcard', w('subscribe', t) - .6, None)
 E('ding', w('redrawn', t), -8)
+
+# =====================================================================================
+# move the v1-timed timeline onto the v2 narration (seven inserted lines)
+# =====================================================================================
+def _sh(t):
+    v = 0.0
+    for thr, d, _ in SHIFTS:
+        if t >= thr: v = d
+    return v
+
+
+def f2(t): return R2(t + _sh(t))
+
+
+SPANS = []
+
+
+def _span(a, b, what):
+    """a span that crosses an inserted line: short overlays end where they did (before the line), long ones carry on"""
+    sa, sb = _sh(a), _sh(b)
+    if sa == sb: return f2(a), f2(b)
+    thr = max(x[0] for x in SHIFTS if a < x[0] <= b)
+    keep = (b - thr) < 1.5
+    SPANS.append((what, a, b, 'ends before the line' if keep else 'runs through the line'))
+    return f2(a), (R2(b + sa) if keep else f2(b))
+
+
+def _inner(o, top=False):
+    if isinstance(o, dict):
+        for k, v in list(o.items()):
+            if top and k == 't': continue
+            if k in ('t', 'tn', 'strike', 'subAt', 'holdAt') and isinstance(v, (int, float)): o[k] = f2(v)
+            elif k in ('to', 'count', 'toMap') and isinstance(v, dict): _inner(v)
+            elif k in ('to', 'states') and isinstance(v, list) and v and isinstance(v[0], dict):
+                for x in v: _inner(x)
+            elif k in ('names', 'keys') and isinstance(v, list) and v and isinstance(v[0], list) and isinstance(v[0][0], (int, float)):
+                for x in v: x[0] = f2(x[0])
+            elif k == 'alphaAt':
+                for x in v: x[0], x[1] = f2(x[0]), f2(x[1])
+
+
+for s_ in sc:
+    if isinstance(s_['t'], list): s_['t'] = list(_span(s_['t'][0], s_['t'][1], (s_['type'] + ' ' + str(s_.get('text', s_.get('names', s_.get('img', '')))))[:60]))
+    else: s_['t'] = f2(s_['t'])
+    _inner(s_, top=True)
+for m in MV: m['t'] = f2(m['t'])
+for p in PU: p[0] = f2(p[0])
+for p in SHK: p[0] = f2(p[0])
+for fo in FOL:
+    a0, b0 = fo['a'], fo['b']; fo['a'], fo['b'] = _span(a0, b0, 'follow'); fo['t0'] = f2(fo['t0'])
+EV[:] = [(n, f2(t_), g) for n, t_, g in EV]
+for x in SPANS: print('span', *x)
+
+# ---------------- v2-time additions: the seven inserted lines (written with wn() / INS()) ----------------
+exec(open(HERE + '/mk_inserts.py').read())
 
 # =====================================================================================
 # assemble
@@ -1002,7 +1102,7 @@ H.update(moves=moves, punch=H.get('punch', []) + PU, shake=H.get('shake', []) + 
 
 LAYER = {'grade': 0, 'zflag2': 0, 'zfill': 0, 'ghost': 0, 'spot': 1, 'pline': 1, 'route2': 1, 'flow': 1, 'crowd': 1, 'shift': 1, 'maptext': 1, 'swords': 1, 'xmark': 1,
          'carrow': 2, 'leader': 2, 'icon': 2, 'citybadge': 2, 'fchip': 2, 'rename': 2, 'mapswap': 2,
-         'bigyear': 3, 'title': 3, 'nslam': 3, 'count': 3, 'pills': 3, 'lower3': 3, 'stamp': 3, 'rtag': 3, 'ytag': 3, 'xcard': 3, 'ptile': 3,
+         'bigyear': 3, 'title': 3, 'nslam': 3, 'count': 3, 'pills': 3, 'lower3': 3, 'ccard': 4.5, 'stamp': 3, 'rtag': 3, 'ytag': 3, 'xcard': 3, 'ptile': 3,
          'gfill': 0, 'crack': 1, 'silo': 1, 'kb': 2.9, 'ntext': 3, 'roll': 3, 'donut': 3,
          'photo': 4, 'flapcard': 4, 'portrait': 4, 'scrawl': 4, 'vignette': 5, 'flash': 5, 'endcard': 6}
 allsc = hook_scenes + sc
@@ -1014,22 +1114,26 @@ P['audio'] = {'vo': 'vo_full.wav', 'vo_start': 0.0, 'vo_gaps': [], 'auto_sfx': F
 P['flagImages'] = ['pl', 'de', 'ua', 'by', 'lt', 'eu']
 json.dump(P, open(HERE + '/project.json', 'w'), indent=0, ensure_ascii=False)
 
+CH2 = WF2['chapters']
+TOOLATE = wn('too', 180.0)
 # music: the hook's two sections (epic extended under the title), then one plan per chapter
 hs = HM['sections']
 hs[-1]['b'] = 56.0; hs[-1]['xf'] = 2.0
 music = {'music_db': HM['music_db'], 'duck_db': HM['duck_db'], 'sfx_db': 0, 'fade_out': 5.0, 'sections': hs + [
-    {'track': 'music_drive', 'a': 54.6, 'b': 116.2, 'offset': 0, 'fade_in': 1.5, 'xf': 1.5},
-    # chapter 2: its own score (music_ch2, made for this chapter): menace -> stop on "too late" -> march -> lament
-    {'track': 'music_ch2', 'a': 115.6, 'b': 155.45, 'offset': 0, 'fade_in': .2, 'xf': .3},
-    {'track': 'music_ch2', 'a': 156.3, 'b': 170.75, 'offset': 50.4, 'fade_in': .3, 'xf': .4},
-    {'track': 'music_ch2', 'a': 170.6, 'b': 198.6, 'offset': 76.9, 'fade_in': .4, 'xf': 1.5},
-    {'track': 'music_somber', 'a': 198.0, 'b': 238.2, 'offset': 13.4, 'fade_in': 1.5, 'xf': 1.5},
-    {'track': 'music_drive', 'a': 237.8, 'b': 260.0, 'offset': 10, 'fade_in': 1.0, 'xf': 1.5},
-    {'track': 'music_epic', 'a': 259.6, 'b': 333.6, 'offset': 0, 'fade_in': 1.0, 'xf': 1.5},
-    {'track': 'music_drive', 'a': 333.2, 'b': 384.4, 'offset': 45, 'fade_in': .8, 'xf': 2.0},
-    {'track': 'music_somber', 'a': 384.0, 'b': 420.4, 'offset': 0, 'fade_in': 2.5, 'xf': 1.5, 'gain': -3},
-    {'track': 'music_drive', 'a': 420.0, 'b': 489.8, 'offset': 15, 'fade_in': 1.0, 'xf': 1.5},
-    {'track': 'music_epic', 'a': 489.4, 'b': DUR, 'offset': 20, 'fade_in': 1.0, 'xf': .5}]}
+    # v2: a score made for every chapter (sfx/README.md), placed in v2 time on the chapter starts and story beats
+    {'track': 'music_ch1', 'a': 54.6, 'b': CH2[1] + .6, 'offset': 0, 'fade_in': 1.5, 'xf': 1.2},
+    {'track': 'music_ch2', 'a': CH2[1] - .2, 'b': 158.0, 'offset': 0, 'fade_in': .2, 'xf': .3},
+    {'track': 'music_ch2', 'a': 157.8, 'b': TOOLATE + .05, 'offset': R2(48.45 - (TOOLATE + .05 - 157.8)), 'fade_in': 1.5, 'xf': .3},
+    {'track': 'music_ch2', 'a': TOOLATE + 1.4, 'b': R2(TOOLATE + 15.9), 'offset': 50.4, 'fade_in': .3, 'xf': .4},
+    {'track': 'music_ch2', 'a': R2(TOOLATE + 15.75), 'b': CH2[2] + .6, 'offset': 76.9, 'fade_in': .4, 'xf': 1.5},
+    {'track': 'music_ch3', 'a': CH2[2] - .2, 'b': CH2[3] + .5, 'offset': 0, 'fade_in': .8, 'xf': 1.2},
+    {'track': 'music_ch4', 'a': CH2[3] - .2, 'b': CH2[4] + .5, 'offset': 0, 'fade_in': .8, 'xf': 1.2},
+    {'track': 'music_ch5', 'a': CH2[4] - .2, 'b': INS(4)[0] + .2, 'offset': 0, 'fade_in': .5, 'xf': 1.2},
+    {'track': 'music_ch2', 'a': INS(4)[0] - .6, 'b': INS(4)[1] + 1.0, 'offset': 77.5, 'fade_in': 1.5, 'xf': 1.2, 'gain': -2},
+    {'track': 'music_ch5', 'a': INS(4)[1] + .7, 'b': CH2[5] + .6, 'offset': 45.0, 'fade_in': .6, 'xf': 1.2},
+    {'track': 'music_ch6', 'a': CH2[5] - .2, 'b': CH2[6] + .5, 'offset': 0, 'fade_in': .8, 'xf': 1.2},
+    {'track': 'music_ch3', 'a': CH2[6] - .2, 'b': 579.4, 'offset': 38.0, 'fade_in': 1.0, 'xf': 1.2},
+    {'track': 'music_finale', 'a': 579.0, 'b': DUR, 'offset': 0, 'fade_in': .5, 'xf': .5}]}
 json.dump(music, open(HERE + '/music_full.json', 'w'), indent=1)
 
 # portraits into the build folder (the renderer loads images relative to build/)
