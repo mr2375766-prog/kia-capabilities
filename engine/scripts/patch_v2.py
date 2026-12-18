@@ -9,10 +9,11 @@ eng = os.path.join(here, '..', 'engine')
 src = open(os.path.join(eng, 'scene_base.js')).read()   # v1 engine; scene.js is generated, do not edit it by hand
 v2 = open(os.path.join(eng, 'v2.js')).read()
 v3 = open(os.path.join(eng, 'v3.js')).read()   # style guide v2 presets
+v4 = open(os.path.join(eng, 'v4.js')).read()   # look 3: glossy fills, cracks, neon names, odometer, donut, Ken Burns, silhouettes, scrawl
 # v3 goes before the motion-blur section of v2 (that section reads P.scenes types, the draw functions must exist first)
 mb = '// ---------- motion blur'
 assert mb in v2
-v2 = v2.replace(mb, v3 + '\n' + mb, 1)
+v2 = v2.replace(mb, v3 + '\n' + v4 + '\n' + mb, 1)
 
 # 1. (re)insert the v2 block before the blur/frame section
 src = re.sub(r'// >>> v2\n.*?// <<< v2\n', '', src, flags=re.S)
@@ -53,6 +54,6 @@ src = src[:start] + new + src[end:]
 
 # 4. fonts
 src = src.replace("await document.fonts.load('800 40px M');await document.fonts.load('40px B');",
-                  "await document.fonts.load('800 40px M');await document.fonts.load('900 40px M');await document.fonts.load('40px B');await document.fonts.load('40px I','home');await document.fonts.load('40px A');")
+                  "await document.fonts.load('800 40px M');await document.fonts.load('900 40px M');await document.fonts.load('40px B');await document.fonts.load('40px I','home');await document.fonts.load('40px A');await document.fonts.load('700 40px H');")
 open(os.path.join(eng, 'scene.js'), 'w').write(src)
 print('patched scene.js', len(src))

@@ -78,7 +78,7 @@ function flagLL(code,names,T,full){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n
 // real flag images (flag-icons, MIT) where available; drawn 'cover' into the flag box
 const FIMG={};for(const c of P.flagImages??[])FIMG[c]=await load('flags/'+c+'.png');
 {const _df=drawFlag;drawFlag=function(c,x,y,w,h){const im=FIMG[c];if(!im)return _df(c,x,y,w,h);const ia=im.width/im.height,ta=w/h;let sx=0,sy=0,sw=im.width,sh=im.height;if(ta>ia){sh=im.width/ta;sy=(im.height-sh)/2}else{sw=im.height*ta;sx=(im.width-sw)/2}fx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}}
-const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo'||s.type=='flapcard')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
+const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo'||s.type=='flapcard'||s.type=='kb'||s.type=='silo')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
 const OUTL={};function outlined(img,r=10){if(OUTL[img.src])return OUTL[img.src];const k=Math.min(1,1300/img.height),w=Math.round(img.width*k)+r*4,h=Math.round(img.height*k)+r*4,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  for(let i=0;i<28;i++){const an=i/28*6.283;g.drawImage(img,r*2+Math.cos(an)*r,r*2+Math.sin(an)*r,w-r*4,h-r*4)}g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.drawImage(img,r*2,r*2,w-r*4,h-r*4);return OUTL[img.src]=c}
 const STAMPS={};function stampCanvas(text,sz,col,plate){const key=text+sz+col+(plate||'');if(STAMPS[key])return STAMPS[key];const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';
@@ -209,7 +209,7 @@ globe(s,T){},
 });
 
 // ---------- motion blur: average sub-frames over a 180-degree shutter when the camera or a slam moves fast ----------
-const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo','bigyear','xcard','flapcard','citybadge','ptile','fchip']);
+const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo','bigyear','xcard','flapcard','citybadge','ptile','fchip','kb']);
 const OUTC=document.getElementById('out'),OUT=OUTC.getContext('2d'),TMPC=document.createElement('canvas');TMPC.width=1920;TMPC.height=1080;const TMP=TMPC.getContext('2d');
 function camDisp(T){if(!camAt)return 0;const A=camAt(T-SH/2),B=camAt(T+SH/2),vh=A.dist*.61,pts=[];for(const [dx,dy] of [[-.75,-.35],[0,-.35],[.75,-.35],[-.75,.4],[0,.4],[.75,.4],[0,0]])pts.push([A.lon+dx*vh*1.6/KX,A.lat+dy*vh]);
  setCam(A);const pa=pts.map(p=>proj(p[0],p[1]));setCam(B);const pb=pts.map(p=>proj(p[0],p[1]));let m=0;pa.forEach((p,i)=>{const d=Math.hypot(p[0]-pb[i][0],p[1]-pb[i][1]);if(isFinite(d))m=Math.max(m,d)});return m}

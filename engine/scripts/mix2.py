@@ -43,7 +43,10 @@ for f in sorted(os.listdir(SFXD)):
 GAIN = {'whoosh_big': -9, 'whoosh_fast': -11, 'whoosh_soft': -10, 'whoosh_in': -11, 'swipe': -14, 'revswell': -10, 'boom': -9, 'hit': -12, 'slam': -11,
         'pop': -15, 'tick': -19, 'typing': -17, 'stamp': -10, 'riser': -13, 'paper': -12, 'cash': -14, 'shutter': -15, 'glitch': -14, 'flag': -14,
         'marker': -17, 'swords': -14, 'cannon': -10, 'sparkle': -14, 'train': -12, 'taiko': -9, 'ding': -17, 'heartbeat': -10, 'laugh': -12,
-        'wagon': -12, 'waves': -14, 'wind': -14}
+        'wagon': -12, 'waves': -14, 'wind': -14,
+        # look 3 (Poland v2): cinematic set
+        'tear': -11, 'rip': -12, 'subdrop': -9, 'slide': -14, 'quill': -15, 'cheer': -13, 'drums': -12, 'battle': -13, 'chains': -12,
+        'crack': -11, 'bell': -10, 'dust': -15, 'thud': -9, 'seal': -12, 'rumble': -12, 'drone': -14}
 mix = np.zeros((NS, 2), np.float32)
 log = []
 

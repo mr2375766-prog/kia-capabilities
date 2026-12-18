@@ -3,7 +3,7 @@
 set -e
 B=$(dirname "$0")/build; F=$(dirname "$0")/../america_10min/fonts
 cp /root/usa10/build/m.ttf "$B/" 2>/dev/null || cp /root/usa/assets/m.ttf "$B/"
-cp "$F/bebas.woff2" "$F/oswald.woff2" "$B/"; cp "$(dirname "$0")/../../engine/engine/"{anton.woff2,icons.woff2} "$B/"
+cp "$F/bebas.woff2" "$F/oswald.woff2" "$B/"; cp "$(dirname "$0")/../../engine/engine/"{anton.woff2,icons.woff2,caveat.ttf} "$B/"
 mkdir -p "$B/flags"
 node -e '
 const {chromium}=require("playwright"),fs=require("fs");

@@ -29,18 +29,34 @@
    "xf": 1.5
   },
   {
-   "track": "music_drive",
-   "a": 115.8,
-   "b": 185.0,
-   "offset": 30,
-   "fade_in": 0.8,
+   "track": "music_ch2",
+   "a": 115.6,
+   "b": 155.45,
+   "offset": 0,
+   "fade_in": 0.2,
+   "xf": 0.3
+  },
+  {
+   "track": "music_ch2",
+   "a": 156.3,
+   "b": 170.75,
+   "offset": 50.4,
+   "fade_in": 0.3,
+   "xf": 0.4
+  },
+  {
+   "track": "music_ch2",
+   "a": 170.6,
+   "b": 198.6,
+   "offset": 76.9,
+   "fade_in": 0.4,
    "xf": 1.5
   },
   {
    "track": "music_somber",
-   "a": 184.6,
+   "a": 198.0,
    "b": 238.2,
-   "offset": 0,
+   "offset": 13.4,
    "fade_in": 1.5,
    "xf": 1.5
   },

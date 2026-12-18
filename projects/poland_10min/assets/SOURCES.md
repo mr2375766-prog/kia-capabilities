@@ -25,3 +25,15 @@ All from Wikimedia Commons; paintings and photos old enough to be public domain.
 | curie.jpg | Marie Skłodowska-Curie (photo, c. 1920) | "Marie Curie c1920.jpg" | Public domain (age) |
 
 Flags are drawn in code (engine/engine/v3.js, badgeFlag/drawFlag), not downloaded.
+
+## Archival images (archive/), chapter 2
+Downloaded from Wikimedia Commons (upload.wikimedia.org). All are public domain (works of the 18th and 19th centuries).
+Shown full screen with a slow camera move; the on-screen caption names the work and the artist.
+
+| File | Work | Commons file | Licence |
+|---|---|---|---|
+| cake_bnf.jpg | "The Troelfth Cake" / "Le Gâteau des Rois", satirical print on the first partition (1770s), Bibliothèque nationale de France | "The Troelfth Cake - estampe - Le Gateau des Rois - btv1b8409860w.jpg" (1280 px copy) | Public domain (18th c. print) |
+| rejtan.jpg | Jan Matejko, "Rejtan, or the Fall of Poland" (1866) | "Jan Matejko - Upadek Polski (Reytan).jpg" (1920 px copy) | Public domain (painter died 1893) |
+| constitution.jpg | Jan Matejko, "The Constitution of 3 May 1791" (1891) | "Jan Matejko - Konstytucja 3 maja 1791.jpg" (1920 px copy) | Public domain (painter died 1893) |
+| raclawice.jpg | Jan Matejko, "Kościuszko at Racławice" (1888), National Museum Kraków | "Jan Matejko - Kościuszko at Racławice - MNK II-a-151 - National Museum Kraków.jpg" (1920 px copy) | Public domain (painter died 1893) |
+| maciejowice.jpg | Jan Bogumił Plersch, Kościuszko in the battle of Maciejowice | "Plersch Kościuszko in the battle of Maciejowice.jpg" (1920 px copy) | Public domain (18th c. painting) |

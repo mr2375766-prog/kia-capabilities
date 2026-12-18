@@ -231,13 +231,13 @@ E('stamp', bl, -4)
 # the neighbours grow strong: one at a time, each with its own push-in and flag (America BOUGHT/WON move)
 t = 103.84
 M(103.6, 23.0, 51.8, 19.5, 76, 0, d=1.8)
-own('cw1715', 'pl', 103.9, 128.9, fin=.8, fout=.01)
+own('cw1715', 'pl', 103.9, 118.9, fin=.8, fout=.6)   # chapter 2 (look 3) takes over under the cartoon
 ru0, pr0, at0 = w('russia', 107.9), w('prussia', 109.6), w('austria', 111.4)
 for zone, key, tt, cam, nm, ll in (('ru1715', 'ru', ru0, (30.5, 54.0, 15.5, 66, 6), 'RUSSIA', [32.5, 55.2]),
                                     ('pr1715', 'prussia', pr0, (16.4, 52.8, 14.5, 66, -6), 'PRUSSIA', [14.0, 52.6]),
                                     ('at1715', 'habsburg', at0, (19.0, 48.8, 14.5, 64, 6), 'AUSTRIA', [16.4, 48.0])):
     M(tt - .35, *cam, d=1.1)
-    own(zone, key, tt - .05, 198.6, alpha=.6, wipe={'from': {'ru': 'east', 'prussia': 'west', 'habsburg': 'south'}[key], 'dur': .9}, fout=1.0, alphaAt=[[tt + 2.2, 198.6, .75]])
+    own(zone, key, tt - .05, 119.2, alpha=.6, wipe={'from': {'ru': 'east', 'prussia': 'west', 'habsburg': 'south'}[key], 'dur': .9}, fout=.8, alphaAt=[[tt + 2.2, 119.2, .75]])
     zfill(zone, tt - .05, tt + 1.4, alpha=0, edge='#ffffff', ew=3, glow=14, fin=.15, fout=.6)
     chip(key, ll, tt + .05, 117.4, text=nm, grp='neighbours')
     punch(tt + .05, .1)
@@ -250,129 +250,208 @@ S('vignette', 113.4, 118.2, strength=.6)
 E('heartbeat', w('watching', t) - .1, -8)
 
 # =====================================================================================
-# CHAPTER 2 - EATEN ALIVE (115.6-198)
+# CHAPTER 2 - EATEN ALIVE (115.6-198)   look 3 (after the user's review: cinematic, not word-by-word)
+# grey base map with Poland in colour; set pieces: the Cake of Kings print, the rulers rising inside their shares
+# along electric cracks, organic takeovers in the owners' colours, four paintings at the human moments.
+# Text styles are spread out on purpose: neon title from big, odometer years, neon names along the cracks,
+# donut charts, handwritten note, plus REDRAWN's own flags, stamps, portrait card and city badge.
 # =====================================================================================
-S('lower3', 116.0, 120.6, text='PART 2', sub='EATEN ALIVE', size=60)
-E('swipe', 116.0, -8)
+def _segd(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]; L = dx * dx + dy * dy or 1e-12
+    t_ = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
+    return math.hypot(a[0] + t_ * dx - p[0], a[1] + t_ * dy - p[1])
+
+
+def border_runs(za, zb, tol=.03):
+    """the stretches of zone za's outline that lie on zone zb's outline (sourced shared borders), longest first"""
+    out = []
+    for R in D['zones'][za]:
+        segs = [(r[i], r[(i + 1) % len(r)]) for r in D['zones'][zb] for i in range(len(r))]
+        on = [min(_segd(p, *sg) for sg in segs) < tol for p in R]
+        st = next((i for i in range(len(R)) if not on[i]), None)
+        if st is None:
+            out.append(R); continue
+        cur = []
+        for j in range(len(R)):
+            i = (st + 1 + j) % len(R)
+            if on[i]: cur.append(R[i])
+            elif cur: out.append(cur); cur = []
+        if cur: out.append(cur)
+    return sorted([r for r in out if len(r) > 2], key=len, reverse=True)
+
+
+def gfill(names, a, b, color, **k): return S('gfill', a, b, names=names if isinstance(names, list) else [names], color=color, **k)
+def crack(path, a, b, **k): return S('crack', a, b, path=path, **k)
+def ntext(text, a, b, **k): return S('ntext', a, b, text=text, **k)
+def roll(keys, a, b, **k): return S('roll', a, b, keys=[[R2(t_), v] for t_, v in keys], **k)
+def donut(pct, a, b, **k): return S('donut', a, b, pct=pct, **k)
+def kb(img, a, b, r0, r1, **k): return S('kb', a, b, img=img, r0=r0, r1=r1, **k)
+def silo(names, img, a, b, **k): return S('silo', a, b, names=names if isinstance(names, list) else [names], img=img, **k)
+def scrawl(text, a, b, xy, **k): return S('scrawl', a, b, text=text, xy=list(xy), **k)
+
+
+COL['prussia'] = '#8a6bd1'                    # look 3 only: chapter 1 is already built with the grey
+DATE = dict(xy=[60, 150], left=True, size=96, panel=True)    # one date corner for the whole video (user: upper left, never the top centre)
+S('grade', 116.0, 198.4, sat=.3, sepia=.12, bright=.84, fade=1.2)           # grey base: only Poland and its eaters carry colour
+END2 = 198.6
+# title: neon from big (Telangana clip) instead of the lower third used for every other part
+ntext('EATEN ALIVE', 115.7, 118.05, xy=[960, 150], size=78, **{'from': 'big'}, hold=.6, big=2.3, glow='#ff3b3b', sub='PART 2', ssize=38, fout=.3)
+E('subdrop', 115.75, -6); E('whoosh_soft', 116.4, -6)
+
+# 1772, "their first bite": the Cake of Kings print, with the year rolling on top of it
 t = 118.19
-y = w('1772', t)
-bigyear(1772, y - .05, w('they', t) + .3)
-M(y - .3, 23.0, 52.0, 19.5, 72, -8, d=1.5)
+kb('archive/cake_bnf.jpg', 118.1, 121.75, [0, .40, 1.0], [.12, .45, .88], caption='THE CAKE OF KINGS', credit='SATIRICAL PRINT, 1770s · BnF', fout=.5)
+roll([[118.1, 1715], [w('1772', t) + .5, 1772]], 118.15, 121.5, **DATE, rd=1.1, label='FIRST PARTITION')
+E('slide', 118.1, -8); E('paper', 118.3, -10); E('tick', w('1772', t) + .5, -8)
 bi = w('bite', t)
-punch(bi, .2); shake(bi + .05, .018); E('hit', bi, -4)
-# three rulers, each card flies onto its own country
+E('rip', bi, -3); punch(bi, .12)
+
+# Poland in colour under the print (glossy fill); the 1772 shares are still Polish until each ruler tears theirs off
+M(121.0, 23.4, 52.4, 17.5, 74, 0, d=.9)
+gfill('p1783', 117.9, END2, COL['pl'], reveal='fade', dur=.6, to={'t': 185.0, 'color': '#24262b', 'dur': 1.9, 'seed': WARSAW}, fout=1.0)
+SEED = {'ru': [31.5, 55.0], 'habsburg': [24.5, 48.6], 'prussia': [16.0, 53.6]}
+OWN = {}
+for zone, key, at_ in (('p72_ru', 'ru', w('russia', 129.0)), ('p72_at', 'habsburg', w('austria', 131.3)), ('p72_pr', 'prussia', w("prussia's", 133.2))):
+    OWN[key] = gfill(zone, 117.9, END2, COL['pl'], reveal='fade', dur=.6, fout=1.0, edge=None,
+                     to={'t': R2(at_ - .05), 'color': COL[key], 'dur': 1.2, 'seed': SEED[key]})
+
+# three rulers, each rising inside the share they took, the share cut out by an electric crack with the name written along it
 t = 121.91
 ca, fr, ma, tore = w('catherine', t), w('frederick', t), w('maria', t), w('tore', t)
-portrait('portraits/catherine.jpg', ca - .1, 133.6, (1480, 400), 'CATHERINE THE GREAT', 'RUSSIA', PORT['catherine'], toMap={'t': R2(fr - .35), 'lonlat': [30.0, 54.6], 'scale': .34})
-portrait('portraits/frederick.jpg', fr - .1, 135.6, (440, 400), 'FREDERICK THE GREAT', 'PRUSSIA', PORT['frederick'], toMap={'t': R2(ma - .35), 'lonlat': [14.6, 52.9], 'scale': .34})
-portrait('portraits/maria_theresa.jpg', ma - .1, 133.6, (1480, 400), 'MARIA THERESA', 'AUSTRIA', PORT['maria_theresa'], toMap={'t': R2(tore + .1), 'lonlat': [17.2, 48.3], 'scale': .34})
-for tt in (ca, fr, ma):
-    E('shutter', tt - .05, -8)
-E('paper', tore + .1, -3); shake(tore + .2, .012)
-M(ca - .4, 23.0, 52.0, 19.0, 78, 4, d=1.6)
-M(ma - .3, 22.6, 51.6, 18.5, 74, -4, d=1.4)
-# the first partition: each piece turns to its new owner's flag on the spoken name
-own('p1783', 'pl', 128.85, 186.6, fin=.01, fout=1.6)
-for zone, key, tt, cam, ll in (('p72_ru', 'ru', w('russia', 129.0), (27.4, 54.2, 13.0, 62, 6), [28.3, 55.2]),
-                                ('p72_at', 'habsburg', w('austria', 131.3), (22.6, 50.0, 13.0, 62, -6), [22.5, 49.6]),
-                                ('p72_pr', 'prussia', w("prussia's", 133.2), (19.0, 53.6, 11.5, 58, 8), [18.4, 53.7])):
-    own(zone, 'pl', 128.85, 198.6, fin=.01, fout=1.0, to={'t': R2(tt), 'color': COL[key], 'dur': .8})
-    zfill(zone, tt - .05, tt + 1.6, alpha=0, edge='#ffffff', ew=3, glow=12, fin=.15, fout=.6)
-    chip(key, ll, tt + .1, tt + 4.6, off=[0, -80], r=36)
+RUL = (('ru1715', 'catherine', ca, [33.0, 55.2], 600, 'CATHERINE THE GREAT', 'RUSSIA', (31.0, 54.6, 15.0, 60, 6)),
+       ('pr1715', 'frederick', fr, [13.6, 52.9], 330, 'FREDERICK THE GREAT', 'PRUSSIA', (14.6, 52.9, 8.8, 56, -6)),
+       ('at1715', 'maria_theresa', ma, [16.6, 48.7], 470, 'MARIA THERESA', 'AUSTRIA', (17.8, 49.2, 12.5, 60, 5)))
+# Modi-clip move: each ruler rises inside the land they ruled, the name pops in neon under the face
+for zone, img, tt, at_, sz, nm, cn, cam in RUL:
+    silo(zone, f'portraits/{img}.jpg', tt - .05, tore + .2, crop=PORT[img], size=sz, at=at_, color='#1b1d22', fout=.45, disc=150 if img == 'frederick' else 0)
+    ntext(nm, tt + .2, tore + .15, lonlat=at_, off=[0, 150], size=46, glow='#ffe600', sub=cn, ssize=34, stagger=.03, fout=.35)
+    M(tt - .3, *cam, d=1.0)
+    E('whoosh_soft', tt - .2, -10); E('shutter', tt + .05, -14)
+# "each tore off a piece": the three 1772 shares split from Poland along electric cracks (sourced borders only)
+for zone in ('p72_ru', 'p72_pr', 'p72_at'):
+    for r in border_runs(zone, 'p1783')[:2]:
+        crack(r, tore - .05, 133.9, draw=.7, seed=len(r), fout=.8)
+E('crack', tore - .05, -7)
+M(tore - .35, 23.2, 52.3, 17.0, 72, 0, d=1.0)
+E('tear', tore, -3); shake(tore + .15, .014); punch(tore + .05, .12)
+for g in OWN.values():
+    g['pulse'] = [R2(tore + .05)]
+
+# each piece goes over to its new owner: organic takeover in the owner's colour, flag badge on the land (America BOUGHT/WON move)
+for key, tt, cam, ll in (('ru', w('russia', 129.0), (27.4, 54.2, 13.0, 62, 6), [28.3, 55.2]),
+                         ('habsburg', w('austria', 131.3), (22.6, 50.0, 13.0, 62, -6), [22.5, 49.6]),
+                         ('prussia', w("prussia's", 133.2), (19.0, 53.6, 11.5, 58, 8), [18.4, 53.7])):
+    chip(key, ll, tt + .15, tt + 4.4, off=[0, -80], r=36)
     M(tt - .35, *cam, d=1.1)
-    punch(tt + .05, .12)
-    E('whoosh_fast', tt - .15, -8); E('flag', tt + .1, -8)
+    punch(tt + .05, .1)
+    E('whoosh_fast', tt - .1, -9); E('flag', tt + .15, -9)
 t = 133.24
+co = w('coast', t)
+OWN['prussia']['pulse'] = OWN['prussia']['pulse'] + [R2(co - .1)]
+E('waves', co - .2, -10)
 vi = w('vistula', t)
-pline('r_vistula', vi - .4, 140.6, draw=1.6, color='#8fd3ff', glow=8, width=4, fout=.8)
-leader([18.95, 54.33], 'VISTULA', vi, 140.4, sub="POLAND'S TRADE", subAt=w('trade', t) - .2, size=56, ssize=40, h=140, dx=60)
+pline('r_vistula', vi - .4, 140.6, draw=1.6, color='#8fd3ff', glow=10, width=5, fout=.8)
+ntext('VISTULA', vi - .1, 140.5, line=[[18.75, 53.25], [18.95, 54.25]], f=.45, off=-42, size=50, fill='#e9f7ff', glow='#36b4ff',
+      sub="POLAND'S TRADE", ssize=34, subColor='#ffffff', stagger=.06)
 M(vi - .5, 19.4, 53.3, 9.5, 66, -2, d=1.6)
-E('waves', vi - .2, -12)
-# almost a third lost
+
+# almost a third of the land (donut), millions of people (Rejtan: the protest against the partition)
 t = 140.74
 M(140.5, 23.0, 52.0, 18.5, 80, 0, d=1.5)
-count(30, w('third', t) - .3, 147.0, xy=(1440, 300), t=w('third', t) - .1, dur=.9, raw=True, prefix='~', suffix='%', size=150, label='OF ITS LAND LOST', lsize=44,
-      color='#ffffff', glow='rgba(255,60,60,.35)')
-E('hit', w('third', t), -8)
-# 1791 constitution, veto abolished
-t = 147.23
-M(147.0, 21.0, 52.25, 8.5, 60, -10, d=1.4)
+th = w('third', t)
+donut(30, th - .35, 145.1, xy=[1480, 300], r=92, color='#ff4d4d', label='OF ITS LAND LOST', lsize=36, dur=.9)
+E('thud', th, -8)
+t = 145.0
+kb('archive/rejtan.jpg', 145.0, 149.45, [0, 0, .98], [.45, .38, 1.0], caption='REJTAN, OR THE FALL OF POLAND', credit='JAN MATEJKO, 1866', fout=.35)
+E('slide', 145.0, -9); E('heartbeat', 146.0, -12)
+
+# 1791: the Constitution of 3 May, the veto struck out; "too late" cuts back to a darker map
 t = 149.50
-y = w('1791', t)
-bigyear(1791, y - .05, w('it', t) + .35)
-leader(WARSAW, 'NEW CONSTITUTION', w('constitution', t) - .1, 154.7, size=56, h=150, dx=-40)
-city('warsaw', w('constitution', t) - .1, 154.7, color=LGOLD, alpha=.5)
-E('paper', w('constitution', t), -6)
+kb('archive/constitution.jpg', 149.4, 155.28, [0, 0, .99], [.25, .1, .8], caption='THE CONSTITUTION OF 3 MAY 1791', credit='JAN MATEJKO, 1891', fout=.12, flash=False)
+E('quill', w('wrote', t) - .1, -6); E('cheer', w('constitution', t) - .2, -6)
 ve = w('veto', t)
-S('xcard', ve - .45, 154.8, icon='block', text='VETO', xy=[960, 870], size=60, strike=R2(ve + .25))
+S('xcard', ve - .45, 155.2, icon='block', text='VETO', xy=[1520, 880], size=60, strike=R2(ve + .25))
 E('swipe', ve + .25, -6)
 t = 154.89
-M(154.6, 23.0, 52.0, 18.0, 76, 6, d=1.6)
-S('vignette', 154.9, 160.0, strength=.55)
-E('heartbeat', 155.0, -10)
-# 1793: Russia and Prussia take more (no 1793 line is drawn: arrows only)
+tl = w('too', t)
+S('grade', tl - .1, 157.6, sat=1, sepia=0, bright=.72, fade=.25)
+M(155.2, 23.0, 52.0, 19.5, 80, 6, d=2.0)
+E('thud', tl, -2); E('subdrop', tl + .05, -5)
+
+# 1793: Russia and Prussia take more (no 1793 line exists in the sources: arrows only)
 t = 156.44
 y = w('1793', t)
-bigyear(1793, y - .05, w('russia', t) + .3)
+roll([[y - .05, 1791], [y + .6, 1793]], y - .1, w('more', t) + .6, **DATE, rd=.6, label='SECOND PARTITION', accent='#ff5a5a', enter='drop')
 M(y - .3, 23.0, 52.4, 17.5, 68, -6, d=1.3)
 S('carrow', w('russia', t) - .05, 160.5, **{'from': [31.0, 53.6]}, to=[26.3, 52.9], draw=.7, bend=.18, width=12)
 S('carrow', w('prussia', t) - .05, 160.5, **{'from': [15.0, 52.7]}, to=[18.9, 52.3], draw=.7, bend=-.18, width=12)
-E('whoosh_fast', w('russia', t) + .2, -7); E('whoosh_fast', w('prussia', t) + .2, -7)
+E('rumble', w('russia', t), -8); E('whoosh_fast', w('russia', t) + .2, -9); E('whoosh_fast', w('prussia', t) + .2, -9)
 punch(w('more', t), .14)
-# 1794 uprising, Kosciuszko
+
+# 1794: the uprising (Raclawice painting), then Kosciuszko's card with a handwritten note
 t = 160.60
-ro = w('rose', t)
-M(ro - .4, 20.4, 50.5, 8.5, 52, 12, d=1.4)
-S('swords', ro, 169.4, points=[KRAKOW], size=40)
-E('swords', ro, -7)
-t = 163.29
-ko = w('tɑ*', t)
-portrait('portraits/kosciuszko.jpg', ko - .15, 174.4, (1460, 390), 'TADEUSZ KOŚCIUSZKO', 'HERO OF THE AMERICAN REVOLUTION', PORT['kosciuszko'], size=150, nsize=64)
-E('shutter', ko - .1, -8)
-fchip('us13', w('west', t) - .1, 169.3, xy=[1100, 140], r=40, text='WEST POINT', sub='HE FORTIFIED IT', size=50, ssize=38)
-E('pop', w('west', t), -9)
-M(ko - .3, 21.4, 51.2, 13.0, 68, -2, d=1.6)
+kb('archive/raclawice.jpg', 161.45, 165.4, [0, 0, .89], [.28, .14, .83], caption='BATTLE OF RACŁAWICE, 1794', credit='JAN MATEJKO, 1888', fout=.4)
+E('drums', 161.5, -4); E('battle', w('rose', t), -8)
+M(164.8, 20.4, 50.5, 8.5, 52, 12, d=1.0)
+t = 165.4
+portrait('portraits/kosciuszko.jpg', 165.25, 171.4, (560, 420), 'TADEUSZ KOŚCIUSZKO', None, PORT['kosciuszko'], size=150, nsize=60)
+E('shutter', 165.25, -10)
+scrawl('hero of the American Revolution!', w('hero', t) - .05, 171.3, xy=[780, 800], size=62, rot=-4, to=[640, 600], bend=-70, write=.8)
+E('quill', w('hero', t), -10)
+fchip('us13', w('west', t) - .1, 169.4, xy=[1440, 190], r=40, text='WEST POINT', sub='HE FORTIFIED IT', size=50, ssize=38)
+E('pop', w('west', t), -10)
 t = 169.50
 cr = w('crushed', t)
-S('stamp', cr - .05, 171.6, text='CRUSHED', xy=[600, 640], size=110, plate='#f2ead9')
-shake(cr + .05, .02); punch(cr, .14); E('stamp', cr, -5)
+S('stamp', cr - .05, 171.55, text='CRUSHED', xy=[1400, 420], size=110, plate='#f2ead9')
+shake(cr + .05, .02); punch(cr, .14); E('stamp', cr, -5); E('subdrop', cr, -8)
 t = 171.69
-S('rtag', w('wounded', t) - .05, 174.5, tag='WOUNDED', text='TAKEN PRISONER', xy=[150, 150], size=60)
-E('typing', w('wounded', t) + .3, -10)
+kb('archive/maciejowice.jpg', 171.55, 174.7, [0, 0, 1.0], [.2, .2, .75], caption='MACIEJOWICE, 1794: KOŚCIUSZKO CAPTURED', credit='JAN BOGUMIŁ PLERSCH', fout=.35)
+E('slide', 171.55, -9); E('chains', w('taken', t) - .1, -4)
+
 # 1795: the rest is split three ways, Warsaw becomes Prussian, Poland vanishes
 t = 174.66
 y = w('1795', t)
-bigyear(1795, y - .05, w('three', t) + .4)
-M(y - .3, 23.0, 52.2, 18.5, 80, 0, d=1.5)
+M(174.5, 23.0, 52.2, 18.5, 80, 0, d=1.5)
+roll([[y - .05, 1793], [y + .6, 1795]], y - .1, w('ways', t) + .5, **DATE, rd=.6, label='THIRD PARTITION', accent='#7cc8ff', skew=-.12, lpos='bottom')
+E('hit', y + .15, -5)
+po = w('powers', t)
+for g in OWN.values():
+    g['pulse'] = g['pulse'] + [R2(po)]
+E('rumble', po, -6)
 t = 179.38
 sp = w('split', t)
+crack(D['zones']['p1783'][0] + [D['zones']['p1783'][0][0]], sp - .15, 186.0, draw=1.0, amp=5, color='#ffb3b3', fout=.8)
 for fr_, to_, bd in (([31.2, 53.4], [23.4, 52.4], .15), ([15.0, 52.6], [20.0, 52.3], -.15), ([18.5, 48.6], [21.6, 51.2], .18)):
     S('carrow', sp - .1, 182.1, **{'from': fr_}, to=to_, draw=.6, bend=bd, width=11)
-E('whoosh_fast', sp, -6); shake(sp + .5, .012)
+E('rip', sp, -3); E('crack', sp + .1, -8); shake(sp + .5, .012)
 t = 182.12
 wa = w('warsaw', t)
 M(wa - .4, 21.0, 52.24, 5.5, 50, -14, d=1.3)
 city('warsaw', wa - .05, 185.2, color='#f2f2ee', alpha=.55)
 S('citybadge', wa - .05, 185.3, lonlat=WARSAW, off=[0, -150], r=46, size=60, ssize=38, names=[[R2(wa - .05), 'WARSAW']],
   states=[{'t': R2(wa - .05), 'flag': 'pl', 'sub': 'POLAND'}, {'t': R2(w('prussian', t)), 'flag': 'prussia', 'sub': 'PRUSSIA'}])
-E('marker', wa, -8); E('flag', w('prussian', t) + .1, -8)
+E('marker', wa, -9); E('flag', w('prussian', t) + .1, -9)
 t = 184.92
 va = w('vanished', t)
-M(va - .3, 23.0, 52.0, 19.0, 84, 0, d=2.2)
-zfill('p1783', va + .3, 198.6, color='#2a2d33', alpha=.35, fin=1.4, fout=.8)
+M(184.6, 22.0, 52.1, 15.5, 82, 0, d=2.4)
+ntext('POLAND', 184.85, va + .2, lonlat=[20.6, 52.3], size=74, glow='#ff3b3b', stagger=.04, fout=1.3)
 zfill('p1783', va + .2, 262.2, alpha=0, edge=GOLD, ew=2.5, glow=4, dash=[13, 9], fin=1.0, fout=1.0)    # the ghost border of the lost state
-E('revswell', va - .3, -8); E('wind', va + .2, -12)
-# shares of the old Commonwealth
+E('dust', 185.0, -6); E('bell', va, -3); E('wind', va + .4, -14)
+
+# shares of the old Commonwealth: three donuts in the owners' colours
 t = 187.59
-S('pills', w('biggest', t) - .2, 193.0, xy=[1250, 230], w=560, size=52, head='THE THREE SHARES', step=.35,
-  rows=[['62%', 'RUSSIA'], ['20%', 'PRUSSIA'], ['18%', 'AUSTRIA']])
+bg = w('share', t)
 M(187.3, 25.0, 52.4, 19.5, 72, 6, d=1.6)
-E('pop', w('biggest', t), -10)
-# 123 years without an independent Poland: the year slides from 1795 to 1918
+donut(62, bg - .3, 192.9, xy=[1500, 330], r=96, color=COL['ru'], label='RUSSIA', lsize=36, dur=1.2)
+donut(20, w('percent', t) - .2, 192.9, xy=[430, 330], r=74, color=COL['prussia'], label='PRUSSIA', lsize=34, dur=.8)
+donut(18, w('percent', t) + .15, 192.9, xy=[960, 840], r=72, color=COL['habsburg'], label='AUSTRIA', lsize=34, dur=.8)
+E('thud', bg - .2, -10); E('pop', w('percent', t) - .1, -12); E('pop', w('percent', t) + .25, -12)
+
+# 123 years without an independent Poland: the odometer rolls 1795 -> 1918
 t = 193.06
-S('ytag', w('next', t) - .05, 198.3, text='1795', to={'t': R2(w('years', t)), 'text': '1918'}, xy=[640, 880], size=72, label='NO INDEPENDENT POLAND')
 M(192.8, 22.0, 52.0, 16.0, 84, 0, d=2.4)
-E('tick', w('years', t), -6)
+roll([[193.2, 1795], [197.3, 1918]], 193.15, 198.4, **DATE, rd=3.6, label='NO INDEPENDENT POLAND', accent='#ffffff', tick=7, plate='rgba(40,8,12,.78)')
+E('drone', 193.1, -8); E('thud', 197.3, -8)
 
 # =====================================================================================
 # CHAPTER 3 - THE GHOST STATE (198-259.6)
@@ -899,7 +978,7 @@ E('ding', w('redrawn', t), -8)
 H = P['cam2']
 MV.sort(key=lambda m: m['t'])
 keyt = sorted({s['t'][0] for s in sc if isinstance(s['t'], list) and s['type'] in
-               ('icon', 'leader', 'maptext', 'count', 'title', 'nslam', 'rtag', 'stamp', 'portrait', 'route2', 'zflag2', 'pills', 'fchip', 'citybadge', 'rename', 'flow', 'ptile')})
+               ('icon', 'leader', 'maptext', 'count', 'title', 'nslam', 'rtag', 'stamp', 'portrait', 'route2', 'zflag2', 'pills', 'fchip', 'citybadge', 'rename', 'flow', 'ptile', 'kb', 'silo', 'donut', 'roll', 'ntext')})
 added, stt = [], dict(lon=20.6, lat=52.3, dist=17, pitch=80, head=-4)
 for i, m in enumerate(MV):
     stt.update({k: m[k] for k in ('lon', 'lat', 'dist', 'pitch', 'head') if k in m})
@@ -924,7 +1003,8 @@ H.update(moves=moves, punch=H.get('punch', []) + PU, shake=H.get('shake', []) + 
 LAYER = {'grade': 0, 'zflag2': 0, 'zfill': 0, 'ghost': 0, 'spot': 1, 'pline': 1, 'route2': 1, 'flow': 1, 'crowd': 1, 'shift': 1, 'maptext': 1, 'swords': 1, 'xmark': 1,
          'carrow': 2, 'leader': 2, 'icon': 2, 'citybadge': 2, 'fchip': 2, 'rename': 2, 'mapswap': 2,
          'bigyear': 3, 'title': 3, 'nslam': 3, 'count': 3, 'pills': 3, 'lower3': 3, 'stamp': 3, 'rtag': 3, 'ytag': 3, 'xcard': 3, 'ptile': 3,
-         'photo': 4, 'flapcard': 4, 'portrait': 4, 'vignette': 5, 'flash': 5, 'endcard': 6}
+         'gfill': 0, 'crack': 1, 'silo': 1, 'kb': 2.9, 'ntext': 3, 'roll': 3, 'donut': 3,
+         'photo': 4, 'flapcard': 4, 'portrait': 4, 'scrawl': 4, 'vignette': 5, 'flash': 5, 'endcard': 6}
 allsc = hook_scenes + sc
 allsc.sort(key=lambda s: LAYER.get(s['type'], 2))
 P['scenes'] = allsc
@@ -939,8 +1019,11 @@ hs = HM['sections']
 hs[-1]['b'] = 56.0; hs[-1]['xf'] = 2.0
 music = {'music_db': HM['music_db'], 'duck_db': HM['duck_db'], 'sfx_db': 0, 'fade_out': 5.0, 'sections': hs + [
     {'track': 'music_drive', 'a': 54.6, 'b': 116.2, 'offset': 0, 'fade_in': 1.5, 'xf': 1.5},
-    {'track': 'music_drive', 'a': 115.8, 'b': 185.0, 'offset': 30, 'fade_in': .8, 'xf': 1.5},
-    {'track': 'music_somber', 'a': 184.6, 'b': 238.2, 'offset': 0, 'fade_in': 1.5, 'xf': 1.5},
+    # chapter 2: its own score (music_ch2, made for this chapter): menace -> stop on "too late" -> march -> lament
+    {'track': 'music_ch2', 'a': 115.6, 'b': 155.45, 'offset': 0, 'fade_in': .2, 'xf': .3},
+    {'track': 'music_ch2', 'a': 156.3, 'b': 170.75, 'offset': 50.4, 'fade_in': .3, 'xf': .4},
+    {'track': 'music_ch2', 'a': 170.6, 'b': 198.6, 'offset': 76.9, 'fade_in': .4, 'xf': 1.5},
+    {'track': 'music_somber', 'a': 198.0, 'b': 238.2, 'offset': 13.4, 'fade_in': 1.5, 'xf': 1.5},
     {'track': 'music_drive', 'a': 237.8, 'b': 260.0, 'offset': 10, 'fade_in': 1.0, 'xf': 1.5},
     {'track': 'music_epic', 'a': 259.6, 'b': 333.6, 'offset': 0, 'fade_in': 1.0, 'xf': 1.5},
     {'track': 'music_drive', 'a': 333.2, 'b': 384.4, 'offset': 45, 'fade_in': .8, 'xf': 2.0},
@@ -953,4 +1036,7 @@ json.dump(music, open(HERE + '/music_full.json', 'w'), indent=1)
 os.makedirs(B + '/portraits', exist_ok=True)
 for f in os.listdir(HERE + '/portraits'):
     shutil.copy(HERE + '/portraits/' + f, B + '/portraits/' + f)
+os.makedirs(B + '/archive', exist_ok=True)
+for f in os.listdir(HERE + '/archive'):
+    shutil.copy(HERE + '/archive/' + f, B + '/archive/' + f)
 print('scenes', len(allsc), 'moves', len(moves), f'(+{len(added)} auto)', 'sounds', len(P['audio']['events']), 'duration', DUR)
