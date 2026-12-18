@@ -1,0 +1,77 @@
+# REDRAWN — The Country That Moved (Poland), about 10 min, 16:9
+
+Status: HOOK = full draft for approval. Chapters = outline (the full narration is written after the hook is approved).
+Facts: every number here is in `facts.md`. Presets (CAM-, TXT-, MAP-, TRN-, SFX-) are defined in `references/STYLE_GUIDE_V2.md`.
+Narration ≈ 145–150 words per minute, ≈ 1,450 words in all. English (US/UK audience).
+
+Accuracy rule for this video: the country is never shown sliding as one rigid shape (that did not happen).
+The move is shown as it happened: the east breaks off, the west is added, and the centre point shifts about 200 km.
+Historical borders are gold; today's borders, when shown for reference, are a thin dashed white line; every period map has a year tag.
+
+---
+
+## 0. HOOK (0:00 – 0:35) — draft for approval
+
+| # | Narration | Picture | Text | Sound |
+|---|---|---|---|---|
+| 1 | **In 1945, a country moved.** | Frame 0 already on the map: Europe, low oblique (CAM-3) gliding east over Germany toward Poland; Poland 1938 lit in its flag (MAP-2) | year tag 1938 (TXT-4) | low drone, music starts |
+| 2 | Not its army. Not its government. | camera keeps gliding; cities blink as points (Warsaw, Lwów, Wilno) | — | — |
+| 3 | **The country itself.** | quick push-in (CAM-6) | key slam "THE COUNTRY ITSELF" (TXT-1) | one hit |
+| 4 | Almost half of its land, in the east, was cut away… | pull out to wide (CAM-7). The east (lost lands) breaks off and turns Soviet oxblood (MAP-4); gold 1938 border stays as a ghost (MAP-5) | — | low crack/impact |
+| 5 | …new land was added in the west… | the former German lands fill in from the west edge (MAP-4, west side) | year tag 1945 replaces 1938 | soft swell |
+| 6 | **…and its centre slid about two hundred kilometres west.** | centre-point marker travels west with a measuring line (MAP-7) | counter "≈200 KM" (TXT-5) | short ticks (≤1 s) |
+| 7 | Millions of people were forced to follow it. | thin people-flows stream east→west and west-out (MAP-6), calm camera | — | quiet; music only |
+| 8 | Breslau, a German city, became Polish **Wrocław**. | orbit around Wrocław (CAM-4) | rename: BRESLAU → WROCŁAW (TXT-7) | soft paper/type |
+| 9 | And Polish Lwów went to the Soviet Union. Today it's **Lviv**, in Ukraine. | fly-to east (TRN-1) | rename: LWÓW → LVIV (TXT-7) | whoosh (soft) |
+| 10 | **How do you move an entire country?** | wide top-down (CAM-1), both borders visible: gold 1938 ghost + white 1945 | question, 2 lines white/yellow (TXT-8): HOW DO YOU MOVE / A COUNTRY? | music lift |
+| 11 | It took three of the most powerful men on Earth… and a line the British had drawn in 1919. | Curzon Line draws itself north→south (MAP-1, CAM-5 tracks its head) | — | soft swell |
+| 12 | But this wasn't the first time Poland was redrawn. | dip to period grade (TRN-2) | — | riser |
+| 13 | **For 123 years, there was no independent Poland at all.** | the map empties: no independent Poland; year counter 1795 → 1918 | counter 123 YEARS (TXT-5) | hit, then silence 0.5 s |
+
+≈ 100 words, ≈ 36 s. The question is asked at ≈ 0:14 (America asked it at ≈ 0:39).
+Open loops: "three men + a 1919 line" (paid off in chapter 6), "123 years" (chapters 2–4), "how" (whole video). The last line of the video answers line 1.
+
+---
+
+## Chapters (outline)
+
+### 1. Re-hook + THE GIANT (0:35 – 1:35)
+- Re-hook line: "To understand how a country can move, you first have to see how it disappeared."
+- Around 1600, Poland–Lithuania: about a million km², around 12 million people (MAP-3 period map 1600, year tag; CAM-1 wide → CAM-2).
+- Size anchor for US/UK viewers: true-size overlay (to be checked: compare with a US state group or the UK ×4).
+- Weakness: elected kings; one noble could block any law (liberum veto). Visual: the Sejm vote as a single red X on the map is NOT used (decoration) — instead the borders flicker weak as neighbours (Russia, Prussia, Austria) light up around it.
+
+### 2. EATEN ALIVE: 1772 / 1793 / 1795 (1:35 – 3:15)
+- Three bites (MAP-4) with year tags: 1772 (almost a third lost), 1793 (Russia and Prussia), 1795 (the rest).
+- Portraits (PORTRAIT-02, framed, side): Catherine the Great, Frederick the Great, Maria Theresa — only when named.
+- Shares on screen once: Russia ~62 %, Prussia ~20 %, Austria ~18 % (TXT-5, one counter, not three).
+- 1795: the name disappears from the map (TXT-7 reversed: POLAND fades letter by letter).
+- DATA TO BUILD: 1793 line (not in historical-basemaps). If it cannot be sourced, 1793 is told in narration over the 1783 map, not drawn.
+
+### 3. THE GHOST STATE (3:15 – 4:15)
+- Careful wording: there WERE Polish-named states on the map (Duchy of Warsaw, Congress Poland), but none was independent.
+- 1807 Napoleon's Duchy of Warsaw (Napoleon portrait), 1815 Congress Poland under the tsar, uprisings 1830–31 and 1863–64 crushed.
+- DATA TO BUILD: Duchy of Warsaw and Congress Poland outlines; otherwise Warsaw as a city point with labels only.
+
+### 4. REBORN (4:15 – 5:45)
+- 1918: all three empires collapse at once (three colours fade out together) — Poland reappears (flag flood, 11 November 1918).
+- Józef Piłsudski (PORTRAIT-01 rising from the territory).
+- 1920: Red Army front races toward Warsaw (MAP-8, CAM-5 tracks the front); 16 August counter-attack pushes it back.
+- 1921 Peace of Riga sets the eastern border; the 1938 state, about 389,000 km² (year tag).
+
+### 5. ERASED AGAIN (5:45 – 6:45)
+- August 1939 pact; 1 September from the west, 17 September from the east (two fronts, MAP-8).
+- The dividing line follows the Pisa, Narew, Bug and San rivers (MAP-1 drawn along the rivers).
+- Nazi Germany: dark grey fill, no swastika; Soviet Union: oxblood fill.
+
+### 6. THE MOVE (6:45 – 8:35)
+- Yalta, February 1945: Stalin keeps the east up to the Curzon Line (the 1919 line from the hook).
+- Potsdam: Poland gets the land east of the Oder–Neisse "pending a peace treaty".
+- East lost (≈179,000–187,000 km², almost half the pre-war land) vs west gained (≈112,000 km²): side-by-side true-size (MAP-7 + TXT-5).
+- Renames: Breslau→Wrocław, Stettin→Szczecin, Danzig→Gdańsk (TXT-7, one at a time, never back-to-back with the same camera).
+- People: around two million Poles from the east; millions of Germans fled or were expelled (no single number on screen).
+- Story beat: part of Lwów's Ossolineum library and thousands of its scholars moved to Wrocław — a city moving into another city.
+
+### 7. FINAL (8:35 – 9:45)
+- 1950, 1970, 1990: the border made final; today 312,679 km², about a fifth smaller than before the war.
+- Closing loop: "In 1945, a country moved. And it has stayed exactly where they put it." + subscribe to REDRAWN.
