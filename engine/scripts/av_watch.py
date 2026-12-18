@@ -7,7 +7,9 @@ Each page (OUT_PREFIX_01.jpg, ...) covers rows*row seconds. Every row shows:
               columns at the bottom, whooshes are rising/falling smears, speech is banded texture, silence is black;
               white ticks mark sharp sound hits (spectral flux), the yellow line is loudness
   motion      how much the picture changes per 0.1 s (red where the screen is nearly still)
-  words       each spoken word at its start time (from --words, e.g. the voice's words.json; --woff shifts them)
+  words       each spoken word at its start time (from --words, e.g. the voice's words.json; --woff shifts them),
+              or heard by Whisper with --asr base.en (pip openai-whisper; model from openaipublic.azureedge.net)
+  --log FILE  one time-ordered list of picture changes (ZOOM IN/OUT, PAN, CUT, FLASH, FADE, still), sound hits and words
 Claude cannot stream a video; this lays the stream out so picture, sound and words can be read together, second by second."""
 import sys, subprocess, argparse, json
 import numpy as np
