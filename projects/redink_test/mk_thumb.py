@@ -1,0 +1,29 @@
+"""REDRAWN Red Ink thumbnail, step 1: the map plate (no text). Usage: python3 mk_thumb.py light|dark
+Writes projects/redink_thumb_<v>/project.json; then: python3 ../../engine/scripts/make.py redink_thumb_<v> clean 1.80
+Scene: 1938 Poland left as a faint red scar, 1945 Poland as a paper cut-out with a red-ink edge, the pen finishing it."""
+import json, os, sys
+VAR = sys.argv[1] if len(sys.argv) > 1 else 'dark'
+here0 = os.path.dirname(os.path.abspath(__file__))
+srcv = here0 if VAR == 'light' else os.path.join(here0, '..', 'redink_' + VAR)
+out = os.path.join(here0, '..', 'redink_thumb_' + ('test' if VAR == 'light' else VAR))
+P = json.load(open(srcv + '/project.json'))
+C45 = [19.40, 52.08]
+D = json.load(open(os.path.join(here0, '..', 'poland_10min', 'build', 'data.json')))
+PEN = max(D['zones']['pl45'], key=len)[300:400]
+P['duration'] = 2.0
+P['audio'] = {'vo': 'vo.wav', 'vo_start': 0, 'vo_gaps': [], 'auto_sfx': False, 'events': []}
+P['mblur'] = False
+P['cam2'] = {'start': {'lon': 21.6, 'lat': 53.0, 'dist': 17.5, 'pitch': 84, 'head': 0}, 'moves': []}
+S = [
+    {'type': 'paperfx', 't': [0, 3]},
+    {'type': 'inkhatch', 't': [0, 3], 'names': ['pl38'], 'dur': .1, 'alpha': .35, 'keep': True},
+    {'type': 'paper', 't': [0, 3], 'names': ['pl45'], 'at': C45, 'off': [0, 0], 'mt': -10, 'fin': .01, 'fout': .1},
+    {'type': 'inkline', 't': [0, 3], 'names': ['pl45'], 'draw': .2, 'w': 5.2, 'nib': False},
+    # the pen finishing the new southern border (open path along the 1945 ring), nib lands near the Beskids
+    {'type': 'inkline', 't': [0, 3], 'path': PEN, 'draw': 2.0, 'w': 5.2, 'nsize': 92},
+    # the old border on top of everything as a dashed scar
+    {'type': 'inkline', 't': [0, 3], 'names': ['pl38'], 'draw': .2, 'start': .12, 'ghostAt': -5, 'w': 4.0, 'nib': False},
+]
+P['scenes'] = S
+open(out + '/project.json', 'w').write(json.dumps(P))
+print('wrote', out + '/project.json')
