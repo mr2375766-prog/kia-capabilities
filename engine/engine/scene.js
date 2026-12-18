@@ -308,20 +308,20 @@ subw(s,T){const L=s.lines.find(l=>T>=l[0]-.05&&T<l[1]);if(!L)return;const vis=L[
 question(s,T){const [a,b]=s.t;if(T<a||T>b)return;const o=1-ss((T-b+.3)/.3);fx.fillStyle=`rgba(0,0,0,${.55*ss((T-a)/.5)*o})`;fx.fillRect(0,0,1920,1080);
  s.lines.forEach((ln,i)=>{const t0=a+.2+i*.5;if(T<t0)return;cond(ln,960,s.y+i*(s.size??70)*1.05,i==s.lines.length-1&&s.big?s.size*1.2:s.size??70,{color:i==s.lines.length-1&&s.hl?'#ffd21e':'#fff',depth:'#111',alpha:o*ss((T-t0)/.3),sc:1+.15*(1-ss((T-t0)/.3)),skew:0})})},
 // REDRAWN end card: paper tears in, logo + subscribe button
-endcard(s,T){const a=s.t;if(T<a)return;const k=ss((T-a)/.7);fx.save();
+endcard(s,T){const a=s.t;if(T<a)return;const k=ss((T-a)/.7),DK=!!P.look?.dark;fx.save();
  fx.beginPath();const off=2600-4600*k;fx.moveTo(1920+off-1400,1080);for(let i=0;i<=30;i++){const yy=1080-i*36,xx=1920+off-1400+i*48+(i%2?18:-14)*Math.sin(i*7.3);fx.lineTo(xx,yy)}fx.lineTo(4000,-10);fx.lineTo(4000,1100);fx.closePath();
- if(k<1){fx.save();fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.fillStyle='#eee';fx.fill();fx.restore()}
- fx.save();fx.clip();const g=fx.createLinearGradient(0,0,1920,1080);g.addColorStop(0,'#f4f2ee');g.addColorStop(1,'#dedbd5');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
- fx.globalAlpha=.07;fx.strokeStyle='#000';for(let i=0;i<26;i++){const r=Math.sin(i*12.9898)*43758.5453%1;fx.lineWidth=1+Math.abs(r)*2;fx.beginPath();fx.moveTo(Math.abs(r)*1920,0);fx.lineTo(Math.abs(Math.sin(i*4.1))*1920,1080);fx.stroke()}fx.globalAlpha=1;
+ if(k<1){fx.save();fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.fillStyle=DK?'#25272d':'#eee';fx.fill();fx.restore()}
+ fx.save();fx.clip();const g=fx.createLinearGradient(0,0,1920,1080);g.addColorStop(0,DK?'#1c1e23':'#f4f2ee');g.addColorStop(1,DK?'#101215':'#dedbd5');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
+ fx.globalAlpha=.07;fx.strokeStyle=DK?'#fff':'#000';for(let i=0;i<26;i++){const r=Math.sin(i*12.9898)*43758.5453%1;fx.lineWidth=1+Math.abs(r)*2;fx.beginPath();fx.moveTo(Math.abs(r)*1920,0);fx.lineTo(Math.abs(Math.sin(i*4.1))*1920,1080);fx.stroke()}fx.globalAlpha=1;
  // logo: REDRAWN with a red pen stroke redrawing a border line under it
- const t1=T-a-.5;if(t1>0){const u=ss(t1/.5);fx.save();fx.globalAlpha=u;fx.font='230px B';fx.textAlign='center';fx.textBaseline='middle';fx.fillStyle='#111';fx.shadowColor='rgba(0,0,0,.25)';fx.shadowBlur=20;fx.shadowOffsetY=8;
+ const t1=T-a-.5;if(t1>0){const u=ss(t1/.5);fx.save();fx.globalAlpha=u;fx.font='230px B';fx.textAlign='center';fx.textBaseline='middle';fx.fillStyle=DK?'#f1ede4':'#111';fx.shadowColor='rgba(0,0,0,.25)';fx.shadowBlur=20;fx.shadowOffsetY=8;
   fx.translate(960,410);fx.scale(1+.25*(1-u),1+.25*(1-u));fx.fillText('REDRAWN',0,0);fx.restore();
-  const pk=ss((t1-.3)/.9);fx.save();fx.strokeStyle='#e0283c';fx.lineWidth=11;fx.lineCap='round';fx.beginPath();for(let i=0;i<=60*pk;i++){const xx=560+i*13.3,yy=545+Math.sin(i*.45)*10+Math.sin(i*1.7)*4;i?fx.lineTo(xx,yy):fx.moveTo(xx,yy)}fx.stroke();fx.restore();
-  fx.save();fx.globalAlpha=ss((t1-.9)/.4);fx.font='600 40px M';fx.textAlign='center';fx.fillStyle='#333';fx.fillText('How the world\u2019s maps were drawn\u2026 and redrawn',960,630);fx.restore()}
+  const pk=ss((t1-.3)/.9);fx.save();fx.strokeStyle=DK?'#ff3347':'#e0283c';fx.lineWidth=11;fx.lineCap='round';fx.beginPath();for(let i=0;i<=60*pk;i++){const xx=560+i*13.3,yy=545+Math.sin(i*.45)*10+Math.sin(i*1.7)*4;i?fx.lineTo(xx,yy):fx.moveTo(xx,yy)}fx.stroke();fx.restore();
+  fx.save();fx.globalAlpha=ss((t1-.9)/.4);fx.font='600 40px M';fx.textAlign='center';fx.fillStyle=DK?'#c9c5bc':'#333';fx.fillText('How the world\u2019s maps were drawn\u2026 and redrawn',960,630);fx.restore()}
  const t2=T-a-1.6;if(t2>0){const u=back(t2/.4),pr=t2>1.4?Math.max(.94,1-.06*Math.sin(Math.min(1,(t2-1.4)/.25)*Math.PI)):1,done=t2>1.55;fx.save();fx.translate(960,800);fx.scale(u*pr,u*pr);
   fx.shadowColor='rgba(0,0,0,.35)';fx.shadowBlur=24;fx.shadowOffsetY=8;fx.fillStyle=done?'#555':'#e0182c';fx.beginPath();fx.roundRect(-230,-62,460,124,62);fx.fill();fx.shadowColor='transparent';fx.fillStyle='#fff';fx.font='76px B';fx.textAlign='center';fx.textBaseline='middle';fx.fillText(done?'SUBSCRIBED':'SUBSCRIBE',0,4);fx.restore();
   // bell
-  if(t2>1.9){const bu=back((t2-1.9)/.35),sw=Math.sin((t2-1.9)*18)*Math.exp(-(t2-1.9)*3)*.5;fx.save();fx.translate(1250,800);fx.scale(bu,bu);fx.rotate(sw);fx.fillStyle='#111';fx.beginPath();fx.moveTo(-34,22);fx.quadraticCurveTo(-30,-40,0,-42);fx.quadraticCurveTo(30,-40,34,22);fx.lineTo(42,32);fx.lineTo(-42,32);fx.closePath();fx.fill();fx.beginPath();fx.arc(0,40,10,0,7);fx.fill();fx.restore()}
+  if(t2>1.9){const bu=back((t2-1.9)/.35),sw=Math.sin((t2-1.9)*18)*Math.exp(-(t2-1.9)*3)*.5;fx.save();fx.translate(1250,800);fx.scale(bu,bu);fx.rotate(sw);fx.fillStyle=DK?'#f1ede4':'#111';fx.beginPath();fx.moveTo(-34,22);fx.quadraticCurveTo(-30,-40,0,-42);fx.quadraticCurveTo(30,-40,34,22);fx.lineTo(42,32);fx.lineTo(-42,32);fx.closePath();fx.fill();fx.beginPath();fx.arc(0,40,10,0,7);fx.fill();fx.restore()}
   // hand cursor clicking
   const cu=ss((t2-.6)/.8);fx.save();fx.translate(1300-cu*220,960-cu*120);fx.fillStyle='#fff';fx.strokeStyle='#111';fx.lineWidth=4;fx.beginPath();fx.moveTo(0,0);fx.lineTo(0,62);fx.lineTo(15,48);fx.lineTo(26,74);fx.lineTo(37,69);fx.lineTo(26,44);fx.lineTo(46,44);fx.closePath();fx.fill();fx.stroke();fx.restore()}
  fx.restore();fx.restore()},
@@ -385,7 +385,7 @@ function globeCam(T){const [a,b]=GL.t,u=S5((T-a)/(b-a)),A=GL.from,B=GL.to,lon=A.
 const globeOn=T=>GL&&T>=GL.t[0]&&T<GL.t[1];
 
 // ---------- text helpers (Montserrat Black, white + gold, soft shadow; Germany / Darien style) ----------
-function mtext(str,x,y,size,o={}){fx.save();fx.translate(x,y);if(o.rot)fx.rotate(o.rot);if(o.sc!=null)fx.scale(o.sc,o.sc);fx.globalAlpha*=o.alpha??1;
+function mtext(str,x,y,size,o={}){if(o.color==='gold'&&P.look?.acc2)o={...o,color:P.look.acc2,glow:null};fx.save();fx.translate(x,y);if(o.rot)fx.rotate(o.rot);if(o.sc!=null)fx.scale(o.sc,o.sc);fx.globalAlpha*=o.alpha??1;
  fx.font=`${o.weight??900} ${size}px ${o.font??'M'}`;fx.textAlign=o.align??'center';fx.textBaseline='middle';fx.letterSpacing=(o.ls??0)+'px';
  let fill=o.color??'#fff';if(fill==='gold'){const g=fx.createLinearGradient(0,-size*.5,0,size*.5);g.addColorStop(0,'#ffe680');g.addColorStop(.5,'#ffc61a');g.addColorStop(1,'#f39a00');fill=g}
  if(o.glow){fx.shadowColor=o.glow;fx.shadowBlur=size*(o.gb??.45);fx.fillStyle=fill;fx.fillText(str,0,0);fx.fillText(str,0,0)}
@@ -451,7 +451,7 @@ pills(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),sz=s.s
  if(s.head){mtext(s.head,W/2,yy+sz*.45,sz*.78,{weight:800,alpha:clamp((T-a-.15)/.2),ls:3,shadow:'rgba(0,0,0,.4)'});yy+=sz*1.6}
  s.rows.forEach(([val,lab],i)=>{const t0=a+.25+i*(s.step??.22);if(T>=t0){const u=obk((T-t0)/.3);fx.save();fx.translate(W/2,yy+rh/2);fx.scale(u,u);
    fx.fillStyle='rgba(255,255,255,.12)';fx.beginPath();fx.roundRect(-W/2+sz*.35,-rh*.42,W-sz*.7,rh*.84,rh*.42);fx.fill();
-   mtext(val,-W/2+sz*.85,0,sz,{align:'left',color:'#ffd21e',shadow:'rgba(0,0,0,.35)'});mtext(lab,W/2-sz*.85,0,sz*.6,{align:'right',weight:700,shadow:'rgba(0,0,0,.35)',ls:2});fx.restore()}yy+=rh});
+   mtext(val,-W/2+sz*.85,0,sz,{align:'left',color:ACC2(),shadow:'rgba(0,0,0,.35)'});mtext(lab,W/2-sz*.85,0,sz*.6,{align:'right',weight:700,shadow:'rgba(0,0,0,.35)',ls:2});fx.restore()}yy+=rh});
  fx.restore()},
 // leader-line label: dot on the map, line up, label with gold underline (27 Years / Mexico style)
 leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonlat,.3),h=s.h??140,k1=S5((T-a)/.25),k2=S5((T-a-.2)/.3),col=s.color??'#fff';
@@ -459,7 +459,7 @@ leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonla
  const pr=((T-a)%1.4)/1.4;fx.globalAlpha=L.o*(1-pr);fx.strokeStyle=col;fx.lineWidth=3;fx.beginPath();fx.arc(p[0],p[1],8+pr*30,0,7);fx.stroke();fx.globalAlpha=L.o;
  const top=[p[0]+(s.dx??0)*k1,p[1]-h*k1];fx.lineWidth=3;fx.shadowBlur=8;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(...top);fx.stroke();fx.restore();
  if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
-  fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
+  fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??ACC2();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
   if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-(s.subAt??a+.5))/.25)*L.o,ls:2})}},
 // lower third: dark translucent box with accent bar (Mexico style)
 lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)/.4),x=s.x??80,y=s.y??860,sz=s.size??50,w=Math.max(mw(s.text,sz,800,'M',2),s.sub?mw(s.sub,sz*.62,700,'M',3):0)+sz*1.3,h=s.sub?sz*2.35:sz*1.5;
@@ -509,7 +509,7 @@ icon(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.3);if(!L)return;const p=s.xy??proj(
 // animated dashed route with glowing head and pulsing nodes (Darien style); camera can follow it via cam2.follow
 route2(s,T){const [a,b]=tw(s),L=life(T,a,b,.1,.4);if(!L)return;const C=curveOf(s.path),N=260,dr=s.draw??2,u=S5((T-a)/dr);if(u<=0)return;const n=Math.max(2,Math.round(N*u));
  const Q=[];for(let i=0;i<=n;i++){const v=C.getPointAt(Math.min(1,i/N*(u*N/n)));Q.push(proj(v.x,v.z,.3))}
- const col=s.color??'#ffd21e',w=s.width??8,tr=()=>{fx.beginPath();Q.forEach((q,i)=>i?fx.lineTo(...q):fx.moveTo(...q))};
+ const col=s.color??ACC2(),w=s.width??8,tr=()=>{fx.beginPath();Q.forEach((q,i)=>i?fx.lineTo(...q):fx.moveTo(...q))};
  fx.save();fx.globalAlpha=L.o;fx.lineCap='round';fx.lineJoin='round';fx.setLineDash(s.solid?[]:[w*3,w*2.1]);fx.lineDashOffset=-T*55;
  fx.strokeStyle='rgba(0,0,0,.5)';fx.lineWidth=w+6;tr();fx.stroke();fx.shadowColor=col;fx.shadowBlur=18;fx.strokeStyle=col;fx.lineWidth=w;tr();fx.stroke();fx.setLineDash([]);
  for(const nd of s.nodes??[]){const key=JSON.stringify(s.path)+nd;let tn=nodeTimes[key];if(tn==null){let bi=0,bd=1e9;for(let i=0;i<=N;i++){const v=C.getPointAt(i/N),d=Math.hypot(v.x-nd[0],v.z-nd[1]);if(d<bd){bd=d;bi=i}}
@@ -531,7 +531,7 @@ spot(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const R=s.names.fla
 iris(s,T){const [a,b]=tw(s);if(T<a||T>b+(s.mode=='in'?(s.hold??0):0))return;const u=S5((T-a)/(b-a)),[x,y]=s.xy??[960,540],r=s.mode=='in'?2300*(1-u):2300*u;
  fx.save();fx.beginPath();fx.rect(0,0,1920,1080);fx.arc(x,y,Math.max(0,r),0,7,true);fx.fillStyle=s.color??'#02040a';fx.fill('evenodd');fx.restore()},
 // measurement bracket with a counting label
-measure(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),k=S5((T-a)/(s.draw??.8)),col=s.color??'#ffd21e',m=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],an=Math.atan2(q[1]-p[1],q[0]-p[0]),nx=-Math.sin(an),ny=Math.cos(an),cp=18;
+measure(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),k=S5((T-a)/(s.draw??.8)),col=s.color??ACC2(),m=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],an=Math.atan2(q[1]-p[1],q[0]-p[0]),nx=-Math.sin(an),ny=Math.cos(an),cp=18;
  fx.save();fx.globalAlpha=L.o;fx.strokeStyle=col;fx.lineWidth=6;fx.lineCap='round';fx.shadowColor=col;fx.shadowBlur=14;fx.beginPath();fx.moveTo(p[0]+nx*cp,p[1]+ny*cp);fx.lineTo(p[0]-nx*cp,p[1]-ny*cp);fx.moveTo(...p);fx.lineTo(...m);
  if(k>.98){fx.moveTo(q[0]+nx*cp,q[1]+ny*cp);fx.lineTo(q[0]-nx*cp,q[1]-ny*cp)}fx.stroke();fx.restore();
  if(s.label){const o=s.off??-52;let r=an;if(Math.abs(r)>Math.PI/2)r+=Math.PI;mtext(cnt(s,s.label,TC),(p[0]+q[0])/2+nx*o,(p[1]+q[1])/2+ny*o,s.size??56,{color:col,alpha:L.o*clamp((T-a-.2)/.2),rot:r,ls:2})}},
@@ -563,7 +563,7 @@ const gradeFX=t=>{let sat=1,sep=0,br=1;for(const s of P.scenes){if(s.type!='grad
  return sat<.999||sep>.001||br<.999?`saturate(${sat.toFixed(3)}) sepia(${sep.toFixed(3)}) brightness(${br.toFixed(3)})`:''};
 
 // round flag badge content (clip to a circle first). 'su' = Soviet Union: plain red with a gold star (no hammer and sickle at badge size)
-function badgeFlag(c,r){if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(-r,-r,2*r,2*r);fx.fillStyle='#ffd21e';fx.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.21:r*.52;fx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}fx.closePath();fx.fill();return}
+function badgeFlag(c,r){if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(-r,-r,2*r,2*r);fx.fillStyle=ACC2();fx.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.21:r*.52;fx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}fx.closePath();fx.fill();return}
  drawFlag(c,-r*1.5,-r,r*3,r*2)}
 Object.assign(DRAW,{
 grade(s,T){},
@@ -610,7 +610,7 @@ rename(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s
   fx.beginPath();fx.moveTo(x0-6,y+so*.04);fx.lineTo(x0-6+(gw+12)*k,y+so*.04);fx.stroke();fx.restore()}
  if(s.tn&&T>s.tn){const n=Math.max(0,Math.min(s.text.length,Math.ceil((TC-s.tn)*(s.cps??16)))),str=s.text.slice(0,n),yn=y+so*.62+sn*.62;
   mtext(str,xo,yn,sn,{align:al,weight:900,alpha:L.o,ls:3});
-  if(n>=s.text.length){const wn=mw(s.text,sn,900,'M',3),k=S5((TC-s.tn-s.text.length/(s.cps??16))/.3);fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??'#ffd21e';fx.fillRect(al=='left'?xo:xo-wn,yn+sn*.58,wn*k,sn*.07);fx.restore();
+  if(n>=s.text.length){const wn=mw(s.text,sn,900,'M',3),k=S5((TC-s.tn-s.text.length/(s.cps??16))/.3);fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??ACC2();fx.fillRect(al=='left'?xo:xo-wn,yn+sn*.58,wn*k,sn*.07);fx.restore();
    if(s.sub)mtext(s.sub,xo,yn+sn*.58+sn*.6,s.ssize??40,{align:al,weight:700,color:'gold',alpha:L.o*clamp((TC-s.tn-s.text.length/(s.cps??16)-.2)/.3),ls:3})}}},
 // TXT-7 variant B (map-plane): the old name lies on the map, then its letters fade while the new name's letters rise in place; city dot; sub-line under it
 mapswap(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.lonlat,.3);
@@ -618,7 +618,7 @@ mapswap(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...
  const at2=s.at??[s.lonlat[0],s.lonlat[1]+(s.size??.2)*1.1],sz=s.size??.2;
  DRAW.maptext({t:[a+.1,s.tn+.45],lonlat:at2,text:s.old,size:sz,color:s.ocolor??'#d5d8dd',step:.05},T);
  DRAW.maptext({t:[s.tn,b],lonlat:at2,text:s.text,size:sz,step:.07},T);
- if(s.sub){const ts=s.tn+.1+s.text.length*.07+.25;DRAW.maptext({t:[ts,b],lonlat:[at2[0],s.lonlat[1]-(s.ssize??sz*.5)*1.3],text:s.sub,size:s.ssize??sz*.5,color:'#ffd21e',step:.02,weight:800},T)}},
+ if(s.sub){const ts=s.tn+.1+s.text.length*.07+.25;DRAW.maptext({t:[ts,b],lonlat:[at2[0],s.lonlat[1]-(s.ssize??sz*.5)*1.3],text:s.sub,size:s.ssize??sz*.5,color:ACC2(),step:.02,weight:800},T)}},
 // MAP-6 people flows: thin curved streams with moving dots and a small arrow head; no icons
 flow(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.5);if(!L)return;const col=s.color??'#fff',w=s.width??3.5;
  s.paths.forEach(([f,t2,bend=.25],i)=>{const t0=a+i*(s.step??.25),u=S5((T-t0)/(s.draw??1.1));if(u<=0)return;const p=proj(f[0],f[1],.3),q=proj(t2[0],t2[1],.3),mx=(p[0]+q[0])/2-(q[1]-p[1])*bend,my=(p[1]+q[1])/2+(q[0]-p[0])*bend,
@@ -629,7 +629,7 @@ flow(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.5);if(!L)return;const col=
   fx.restore()});
  if(s.label){const [lx,ly]=s.label.ll?proj(...s.label.ll,.3):s.label.xy;mtext(s.label.text,lx,ly,s.label.size??44,{weight:800,color:s.label.color??col,alpha:L.o*clamp((T-a-.4)/.4),ls:3})}},
 // MAP-7 centre shift: hollow ring at the old centre, dot travels to the new centre with a trail, distance counter above the middle (countMove N: the number follows the dot, 0..N; mdelay = start of the move after the ring)
-shift(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),col=s.color??'#ffd21e',md=s.mdelay??.35,u=S5((T-a-md)/(s.move??1.6)),m=[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+shift(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),col=s.color??ACC2(),md=s.mdelay??.35,u=S5((T-a-md)/(s.move??1.6)),m=[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
  fx.save();fx.globalAlpha=L.o;fx.lineCap='round';fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=8;fx.strokeStyle='#fff';fx.lineWidth=4;fx.beginPath();fx.arc(p[0],p[1],Math.max(.1,13*obk((T-a)/.35)),0,7);fx.stroke();
  if(u>0){fx.strokeStyle=col;fx.shadowColor=col;fx.shadowBlur=8;fx.lineWidth=5;fx.setLineDash([16,11]);fx.beginPath();fx.moveTo(...p);fx.lineTo(...m);fx.stroke();fx.setLineDash([]);
   fx.fillStyle='#fff';fx.shadowColor='rgba(0,0,0,.6)';fx.beginPath();fx.arc(m[0],m[1],11,0,7);fx.fill();fx.fillStyle=col;fx.beginPath();fx.arc(m[0],m[1],6,0,7);fx.fill();
@@ -655,7 +655,7 @@ bigyear(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const [x,y]=s.xy??[960,470],sz
  let x0=x-W/2;[...str].forEach((ch,i)=>{const ui=S5((T-a-i*st)/.42),uo=S5((T-(b-.55)-i*st*.6)/.4),dy=(1-ui)*sz*1.1-uo*sz*1.1;
   if(ui>0&&uo<1){fx.save();fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=26;fx.shadowOffsetY=6;fx.fillStyle=col;fx.fillText(ch,x0+ws[i]/2,y+dy);fx.restore()}x0+=ws[i]+ls});
  fx.restore();
- const kr=S5((T-a-.3)/.45)*(1-S5((T-b+.5)/.3));if(kr>0){fx.save();fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;const rw=W*.92*kr;fx.fillRect(x-rw/2,y+sz*.13,rw,Math.max(5,sz*.035));fx.restore()}},
+ const kr=S5((T-a-.3)/.45)*(1-S5((T-b+.5)/.3));if(kr>0){fx.save();fx.fillStyle=s.bar??ACC2();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;const rw=W*.92*kr;fx.fillRect(x-rw/2,y+sz*.13,rw,Math.max(5,sz*.035));fx.restore()}},
 // "not X" card (TXT-9): light pill with an icon disc and one word; at `strike` a red stroke crosses it out and the card dims
 xcard(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,.3);if(!L)return;const [x,y]=s.xy,sz=s.size??52,e=obk((T-a)/.42,1.6),ks=s.strike&&T>s.strike?S5((T-s.strike)/.28):0;
  fx.save();fx.font=`800 ${sz}px M`;fx.letterSpacing='3px';const tw2=fx.measureText(s.text).width,r=sz*.66,pad=sz*.42,w=r*2+pad*2.6+tw2,h=r*2+pad*.8;
@@ -720,7 +720,7 @@ citybadge(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(.
  else if(c=='habsburg')bands(['#151515','#f3c300']);                 // Habsburg black and yellow
  else if(c=='de_emp')bands(['#151515','#f2f2ee','#d4102a']);         // German Empire 1871-1918
  else if(c=='nazi'){fx.fillStyle='#3a3d42';fx.fillRect(x,y,w,h)}
- else if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(x,y,w,h);const u=Math.min(w,h),cx=x+u*.28,cy=y+u*.32;fx.fillStyle='#ffd21e';fx.strokeStyle='#ffd21e';
+ else if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(x,y,w,h);const u=Math.min(w,h),cx=x+u*.28,cy=y+u*.32;fx.fillStyle=ACC2();fx.strokeStyle=ACC2();
   fx.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?u*.035:u*.085;fx.lineTo(cx+Math.cos(an)*rr,cy-u*.12+Math.sin(an)*rr)}fx.closePath();fx.fill();
   fx.lineWidth=u*.035;fx.lineCap='round';fx.beginPath();fx.arc(cx,cy+u*.05,u*.11,Math.PI*.15,Math.PI*1.25);fx.stroke();
   fx.beginPath();fx.moveTo(cx-u*.09,cy+u*.15);fx.lineTo(cx+u*.07,cy-u*.02);fx.stroke();fx.lineWidth=u*.05;fx.beginPath();fx.moveTo(cx+u*.03,cy-u*.06);fx.lineTo(cx+u*.11,cy+u*.02);fx.stroke()}
@@ -729,7 +729,7 @@ citybadge(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(.
    fx.beginPath();fx.moveTo(cx+Math.cos(an)*u*.16+ox,cy+Math.sin(an)*u*.16+oy);fx.lineTo(cx+Math.cos(an)*l+ox,cy+Math.sin(an)*l+oy);fx.stroke()}}}
  else if(c=='danzig'){fx.fillStyle='#d4102a';fx.fillRect(x,y,w,h);const u=Math.min(w,h);fx.fillStyle='#fff';for(const yy of [.42,.72]){const cx=x+w*.3,cy=y+h*yy,s2=u*.11,t2=u*.035;
    fx.save();fx.translate(cx,cy);fx.rotate(Math.PI/4);fx.fillRect(-s2,-t2,2*s2,2*t2);fx.fillRect(-t2,-s2,2*t2,2*s2);fx.restore()}
-  fx.fillStyle='#ffd21e';fx.fillRect(x+w*.3-u*.1,y+h*.13,u*.2,u*.08)}
+  fx.fillStyle=ACC2();fx.fillRect(x+w*.3-u*.1,y+h*.13,u*.2,u*.08)}
  else if(c=='us13'){for(let i=0;i<13;i++){fx.fillStyle=i%2?'#fff':'#B22234';fx.fillRect(x,y+h*i/13,w,h/13+1)}const cw=w*.42,ch=h*7/13,cx=x+cw/2,cy=y+ch/2,rr=Math.min(cw,ch)*.33;fx.fillStyle='#3C3B6E';fx.fillRect(x,y,cw,ch);fx.fillStyle='#fff';
   for(let i=0;i<13;i++){const an=-Math.PI/2+i*2*Math.PI/13;STAR(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr,Math.min(cw,ch)*.07);fx.fill()}}   // 1777 flag: 13 stars in a ring
  else if(c=='ddr'){bands(['#151515','#dd0000','#ffce00']);const u=Math.min(w,h),cx=x+w/2,cy=y+h/2;fx.strokeStyle='#ffce00';fx.lineWidth=u*.05;fx.beginPath();fx.arc(cx,cy,u*.2,0,7);fx.stroke();
@@ -788,7 +788,7 @@ function _nib(x,y,sz){fx.save();fx.translate(x,y);fx.rotate(.62);const k=sz/50;f
  fx.beginPath();fx.moveTo(0,0);fx.lineTo(-11,-28);fx.lineTo(-9,-52);fx.lineTo(9,-52);fx.lineTo(11,-28);fx.closePath();fx.fill();
  fx.strokeStyle='#3a3b3f';fx.lineWidth=1.2;fx.beginPath();fx.moveTo(0,-1);fx.lineTo(0,-30);fx.stroke();fx.fillStyle='#3a3b3f';fx.beginPath();fx.arc(0,-31,2.6,0,7);fx.fill();
  fx.fillStyle='#b3121f';fx.beginPath();fx.arc(0,-1,2.2,0,7);fx.fill();fx.restore()}
-const _stampC={};let _PFX=null;const INKB=()=>P.look?.ink_blend??'multiply',INKC=()=>P.look?.ink??'#c1121f';
+const ACC2=()=>P.look?.acc2??'#ffd21e';const _stampC={};let _PFX=null;const INKB=()=>P.look?.ink_blend??'multiply',INKC=()=>P.look?.ink??'#c1121f';
 const polyPath=Q=>{fx.beginPath();Q.forEach((p,i)=>i?fx.lineTo(...p):fx.moveTo(...p))};
 // organic blob around c with mean radius r (periodic wobble, so no seam)
 function blobPath(c,r,sd,amp){fx.beginPath();const N=90;for(let i=0;i<=N;i++){const th=i/N*2*Math.PI,k=1+amp*(.55*Math.sin(3*th+sd)+.3*Math.sin(7*th+sd*2.1)+.15*Math.sin(13*th+sd*.7));fx.lineTo(c[0]+Math.cos(th)*r*k,c[1]+Math.sin(th)*r*k)}fx.closePath()}
@@ -832,7 +832,7 @@ ntext(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.35);if(!L)return;const sz
  ch.forEach((c,i)=>{const k=clamp((T-a-i*st)/.22);if(k>0){const e=obk(k,2.2),m=pop=='grow'?.35+.65*e:1+.9*(1-e);fx.save();fx.translate(cx+ws[i]/2,0);fx.scale(m,m);fx.globalAlpha=L.o*Math.min(1,k*2.5);
    if(s.stroke!==null){fx.lineJoin='round';fx.lineWidth=sz*.1;fx.strokeStyle='rgba(0,0,0,.55)';fx.strokeText(c,0,0)}
    fx.shadowColor=gl;fx.shadowBlur=sz*.45;fx.fillStyle=col;fx.fillText(c,0,0);fx.shadowBlur=sz*.18;fx.fillText(c,0,0);fx.restore()}cx+=ws[i]+ls});
- if(s.sub){const k=S5((T-a-ch.length*st-.1)/.35);fx.globalAlpha=L.o*k;fx.font=`800 ${s.ssize??38}px M`;fx.letterSpacing='4px';fx.shadowColor='rgba(0,0,0,.8)';fx.shadowBlur=10;fx.fillStyle=s.subColor??'#ffd21e';fx.fillText(s.sub,0,sz*.5+(s.ssize??38)*.85)}
+ if(s.sub){const k=S5((T-a-ch.length*st-.1)/.35);fx.globalAlpha=L.o*k;fx.font=`800 ${s.ssize??38}px M`;fx.letterSpacing='4px';fx.shadowColor='rgba(0,0,0,.8)';fx.shadowBlur=10;fx.fillStyle=s.subColor??ACC2();fx.fillText(s.sub,0,sz*.5+(s.ssize??38)*.85)}
  fx.restore()},
 // odometer: keys [[t,value],...]; the value rolls into each key over rd seconds ending at its t
 roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s.rd??.9;let v=K[0][1];
@@ -844,7 +844,7 @@ roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s
  let lw=0;if(pan&&s.label){fx.font=`800 ${s.lsize??36}px M`;fx.letterSpacing='5px';lw=fx.measureText(s.label).width}
  const pw=Math.max(W+90,lw+70),top=-h*.5-(s.label?62:14),bot=h*.5+48;
  if(pan){// small per-date variations (user: every date a little different): accent colour, entrance, slanted plate, label below
-  const ac=s.accent??'#ffd21e',dropIn=s.enter=='drop',lb=s.lpos=='bottom',top2=lb?-h*.5-14:top,bot2=lb?bot+48:bot;
+  const ac=s.accent??ACC2(),dropIn=s.enter=='drop',lb=s.lpos=='bottom',top2=lb?-h*.5-14:top,bot2=lb?bot+48:bot;
   fx.translate((s.right?x-pw/2:s.left?x+pw/2:x)+(dropIn?0:(1-e)*(s.left?-80:80)),y-(dropIn?(1-e)*70:0));if(s.skew)fx.transform(1,0,s.skew,1,0,0);fx.globalAlpha=L.o*clamp((T-a)/.3);
   fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=24;fx.fillStyle=s.plate??'rgba(10,12,17,.74)';fx.beginPath();fx.roundRect(-pw/2,top2,pw,bot2-top2,14);fx.fill();fx.shadowBlur=0;
   const sh=fx.createLinearGradient(0,top2,0,top2+(bot2-top2)*.5);sh.addColorStop(0,'rgba(255,255,255,.10)');sh.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=sh;fx.beginPath();fx.roundRect(-pw/2,top2,pw,(bot2-top2)*.5,[14,14,0,0]);fx.fill();
@@ -860,8 +860,8 @@ roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s
  fx.textAlign='center';fx.textBaseline='middle';fx.save();fx.beginPath();if(pan)fx.rect(-W/2-20,-h*.5,W+40,h);else fx.rect(-W/2-30,-h*.62,W+60,h*1.24);fx.clip();
  const ga=fx.globalAlpha;for(let k=0;k<nd;k++){const base=10**k,dk=Math.floor(v/base+1e-9)%10,rem=v%base,frac=k==0?v-Math.floor(v+1e-9):(rem>base-1?rem-(base-1):0),cx=W/2-dw*(k+.5);
   for(const [d,oy] of [[dk,-frac*h],[(dk+1)%10,h-frac*h]]){if(Math.abs(oy)>h*1.1)continue;const al=1-Math.min(1,Math.abs(oy)/h)*.85;fx.globalAlpha=ga*al;
-   fx.shadowColor=s.glow??(pan?hex(s.accent??'#ffd21e',.75):'rgba(255,255,255,.9)');fx.shadowBlur=sz*(pan?.22:.32);fx.fillStyle=s.color??'#ffffff';fx.fillText(String(d),cx,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.12;fx.fillText(String(d),cx,oy)}}
- fx.restore();if(s.sub){fx.globalAlpha=L.o*S5((T-a-.25)/.35);fx.font=`800 ${s.ssize??40}px M`;fx.letterSpacing='6px';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=s.subColor??'#ffd21e';fx.fillText(s.sub,0,(pan?bot+(s.lpos=='bottom'?58:10):h*.62)+(s.ssize??40)*.7)}
+   fx.shadowColor=s.glow??(pan?hex(s.accent??ACC2(),.75):'rgba(255,255,255,.9)');fx.shadowBlur=sz*(pan?.22:.32);fx.fillStyle=s.color??'#ffffff';fx.fillText(String(d),cx,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.12;fx.fillText(String(d),cx,oy)}}
+ fx.restore();if(s.sub){fx.globalAlpha=L.o*S5((T-a-.25)/.35);fx.font=`800 ${s.ssize??40}px M`;fx.letterSpacing='6px';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=s.subColor??ACC2();fx.fillText(s.sub,0,(pan?bot+(s.lpos=='bottom'?58:10):h*.62)+(s.ssize??40)*.7)}
  fx.restore()},
 // REDRAWN plate (user liked the date panel): a glass plate wipes open from its accent bar, a small label,
 // then each letter of the line rolls up odometer-style into place, with a timeline ruler sliding underneath.
@@ -970,8 +970,11 @@ paperfx(s,T){if(!_PFX){_PFX=document.createElement('canvas');_PFX.width=1920;_PF
   for(let i=0;i<2600;i++){const x=rnd()*1920,y=rnd()*1080,l=8+rnd()*40,a=(rnd()-.5)*.9;g.strokeStyle=rnd()<.5?'rgba(255,255,255,.09)':'rgba(0,0,0,.08)';g.lineWidth=.6+rnd();g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.5,y+(rnd()-.5)*6,x+l*Math.cos(a),y+l*Math.sin(a));g.stroke()}
   const bl=g.createImageData(1,1);}
  const dk=!!P.look?.dark;fx.save();fx.globalCompositeOperation='overlay';fx.globalAlpha=s.alpha??(dk?.22:.4);fx.drawImage(_PFX,0,0);
- const [lx,ly]=s.lamp??[420,140];fx.globalCompositeOperation='soft-light';fx.globalAlpha=1;let g=fx.createRadialGradient(lx,ly,40,lx,ly,1500);
- g.addColorStop(0,dk?'rgba(255,200,160,.16)':'rgba(255,242,220,.32)');g.addColorStop(.5,'rgba(255,230,200,0)');g.addColorStop(1,dk?'rgba(0,0,0,.5)':'rgba(60,42,25,.38)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);fx.restore()},
+ // desk lamp: a soft warm light from the upper left + a plain vignette (smooth, no banding rings)
+ const [lx,ly]=s.lamp??[420,140];fx.globalCompositeOperation='screen';fx.globalAlpha=1;let g=fx.createRadialGradient(lx,ly,0,lx,ly,1100);
+ g.addColorStop(0,dk?'rgba(70,52,40,.35)':'rgba(255,242,220,.25)');g.addColorStop(1,'rgba(0,0,0,0)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
+ fx.globalCompositeOperation='source-over';g=fx.createRadialGradient(960,540,420,960,540,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,dk?'rgba(0,0,0,.42)':'rgba(60,42,25,.3)');
+ fx.fillStyle=g;fx.fillRect(0,0,1920,1080);fx.restore()},
 // rcount: the REDRAWN counter - a small corner badge that ticks up every time a border is redrawn
 rcount(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let n=s.keys[0][1],tk=-9;for(const [t,v] of s.keys)if(T>=t){n=v;tk=t}const p=Math.exp(-(T-tk)*6),o=ss((T-a)/.4)*(1-ss((T-b+.4)/.4)),[x,y]=s.xy??[1860,1010];
  fx.save();fx.translate(x,y);fx.globalAlpha=o;fx.font='800 30px M';fx.letterSpacing='5px';const lw=fx.measureText('REDRAWN').width;fx.font='900 46px M';fx.letterSpacing='0px';const nw=fx.measureText('×'+n).width,W=lw+nw+60,H=62;
@@ -992,7 +995,7 @@ kb(s,T){const [a,b]=tw(s),L=life(T,a,b,s.fin??.55,s.fout??.6);if(!L)return;const
  const g=fx.createRadialGradient(960,540,300,960,540,1150);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.6,'rgba(0,0,0,.08)');g.addColorStop(1,'rgba(0,0,0,.62)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
  fx.globalAlpha=L.i*L.o*.07;fx.globalCompositeOperation='overlay';const ox=Math.floor(nz(T*7)*200+200),oy=Math.floor(nz(T*5+3)*200+200);for(let gx=-ox;gx<1920;gx+=256)for(let gy=-oy;gy<1080;gy+=256)fx.drawImage(GRAIN,gx,gy);fx.globalCompositeOperation='source-over';
  if(T<a+.3&&s.flash!==false){fx.globalAlpha=(1-(T-a)/.3)*.85;fx.fillStyle='#fff';fx.fillRect(0,0,1920,1080)}
- if(s.caption){const k=S5((T-a-.5)/.5)*L.o;fx.globalAlpha=k*L.i;const gb=fx.createLinearGradient(0,880,0,1080);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.72)');fx.fillStyle=gb;fx.fillRect(0,880,1920,200);fx.globalAlpha=k;fx.fillStyle='#ffd21e';fx.fillRect(90,958,6,64);mtext(s.caption,116,972,38,{align:'left',weight:800,ls:3});if(s.credit)mtext(s.credit,116,1012,36,{align:'left',weight:600,ls:2,color:'#d8d4c8'})}
+ if(s.caption){const k=S5((T-a-.5)/.5)*L.o;fx.globalAlpha=k*L.i;const gb=fx.createLinearGradient(0,880,0,1080);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.72)');fx.fillStyle=gb;fx.fillRect(0,880,1920,200);fx.globalAlpha=k;fx.fillStyle=ACC2();fx.fillRect(90,958,6,64);mtext(s.caption,116,972,38,{align:'left',weight:800,ls:3});if(s.credit)mtext(s.credit,116,1012,36,{align:'left',weight:600,ls:2,color:'#d8d4c8'})}
  fx.restore()},
 silo(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.45);if(!L)return;const R=s.names.flatMap(zq),img=PIMG[s.img],bb=bbox(R.flat()),c=s.at?proj(...s.at,.03):ctr(R);
  const [cx,cy,cs]=s.crop??[.5,.3,.5],side=s.size??Math.max(bb[2],bb[3])*.9,scl=side/(cs*img.width),k=S5((T-a)/(s.rise??.9)),dy=(1-k)*bb[3]*1.1;

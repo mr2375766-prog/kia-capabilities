@@ -55,7 +55,7 @@ function globeCam(T){const [a,b]=GL.t,u=S5((T-a)/(b-a)),A=GL.from,B=GL.to,lon=A.
 const globeOn=T=>GL&&T>=GL.t[0]&&T<GL.t[1];
 
 // ---------- text helpers (Montserrat Black, white + gold, soft shadow; Germany / Darien style) ----------
-function mtext(str,x,y,size,o={}){fx.save();fx.translate(x,y);if(o.rot)fx.rotate(o.rot);if(o.sc!=null)fx.scale(o.sc,o.sc);fx.globalAlpha*=o.alpha??1;
+function mtext(str,x,y,size,o={}){if(o.color==='gold'&&P.look?.acc2)o={...o,color:P.look.acc2,glow:null};fx.save();fx.translate(x,y);if(o.rot)fx.rotate(o.rot);if(o.sc!=null)fx.scale(o.sc,o.sc);fx.globalAlpha*=o.alpha??1;
  fx.font=`${o.weight??900} ${size}px ${o.font??'M'}`;fx.textAlign=o.align??'center';fx.textBaseline='middle';fx.letterSpacing=(o.ls??0)+'px';
  let fill=o.color??'#fff';if(fill==='gold'){const g=fx.createLinearGradient(0,-size*.5,0,size*.5);g.addColorStop(0,'#ffe680');g.addColorStop(.5,'#ffc61a');g.addColorStop(1,'#f39a00');fill=g}
  if(o.glow){fx.shadowColor=o.glow;fx.shadowBlur=size*(o.gb??.45);fx.fillStyle=fill;fx.fillText(str,0,0);fx.fillText(str,0,0)}
@@ -121,7 +121,7 @@ pills(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),sz=s.s
  if(s.head){mtext(s.head,W/2,yy+sz*.45,sz*.78,{weight:800,alpha:clamp((T-a-.15)/.2),ls:3,shadow:'rgba(0,0,0,.4)'});yy+=sz*1.6}
  s.rows.forEach(([val,lab],i)=>{const t0=a+.25+i*(s.step??.22);if(T>=t0){const u=obk((T-t0)/.3);fx.save();fx.translate(W/2,yy+rh/2);fx.scale(u,u);
    fx.fillStyle='rgba(255,255,255,.12)';fx.beginPath();fx.roundRect(-W/2+sz*.35,-rh*.42,W-sz*.7,rh*.84,rh*.42);fx.fill();
-   mtext(val,-W/2+sz*.85,0,sz,{align:'left',color:'#ffd21e',shadow:'rgba(0,0,0,.35)'});mtext(lab,W/2-sz*.85,0,sz*.6,{align:'right',weight:700,shadow:'rgba(0,0,0,.35)',ls:2});fx.restore()}yy+=rh});
+   mtext(val,-W/2+sz*.85,0,sz,{align:'left',color:ACC2(),shadow:'rgba(0,0,0,.35)'});mtext(lab,W/2-sz*.85,0,sz*.6,{align:'right',weight:700,shadow:'rgba(0,0,0,.35)',ls:2});fx.restore()}yy+=rh});
  fx.restore()},
 // leader-line label: dot on the map, line up, label with gold underline (27 Years / Mexico style)
 leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonlat,.3),h=s.h??140,k1=S5((T-a)/.25),k2=S5((T-a-.2)/.3),col=s.color??'#fff';
@@ -129,7 +129,7 @@ leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonla
  const pr=((T-a)%1.4)/1.4;fx.globalAlpha=L.o*(1-pr);fx.strokeStyle=col;fx.lineWidth=3;fx.beginPath();fx.arc(p[0],p[1],8+pr*30,0,7);fx.stroke();fx.globalAlpha=L.o;
  const top=[p[0]+(s.dx??0)*k1,p[1]-h*k1];fx.lineWidth=3;fx.shadowBlur=8;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(...top);fx.stroke();fx.restore();
  if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
-  fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
+  fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??ACC2();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
   if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-(s.subAt??a+.5))/.25)*L.o,ls:2})}},
 // lower third: dark translucent box with accent bar (Mexico style)
 lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)/.4),x=s.x??80,y=s.y??860,sz=s.size??50,w=Math.max(mw(s.text,sz,800,'M',2),s.sub?mw(s.sub,sz*.62,700,'M',3):0)+sz*1.3,h=s.sub?sz*2.35:sz*1.5;
@@ -179,7 +179,7 @@ icon(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.3);if(!L)return;const p=s.xy??proj(
 // animated dashed route with glowing head and pulsing nodes (Darien style); camera can follow it via cam2.follow
 route2(s,T){const [a,b]=tw(s),L=life(T,a,b,.1,.4);if(!L)return;const C=curveOf(s.path),N=260,dr=s.draw??2,u=S5((T-a)/dr);if(u<=0)return;const n=Math.max(2,Math.round(N*u));
  const Q=[];for(let i=0;i<=n;i++){const v=C.getPointAt(Math.min(1,i/N*(u*N/n)));Q.push(proj(v.x,v.z,.3))}
- const col=s.color??'#ffd21e',w=s.width??8,tr=()=>{fx.beginPath();Q.forEach((q,i)=>i?fx.lineTo(...q):fx.moveTo(...q))};
+ const col=s.color??ACC2(),w=s.width??8,tr=()=>{fx.beginPath();Q.forEach((q,i)=>i?fx.lineTo(...q):fx.moveTo(...q))};
  fx.save();fx.globalAlpha=L.o;fx.lineCap='round';fx.lineJoin='round';fx.setLineDash(s.solid?[]:[w*3,w*2.1]);fx.lineDashOffset=-T*55;
  fx.strokeStyle='rgba(0,0,0,.5)';fx.lineWidth=w+6;tr();fx.stroke();fx.shadowColor=col;fx.shadowBlur=18;fx.strokeStyle=col;fx.lineWidth=w;tr();fx.stroke();fx.setLineDash([]);
  for(const nd of s.nodes??[]){const key=JSON.stringify(s.path)+nd;let tn=nodeTimes[key];if(tn==null){let bi=0,bd=1e9;for(let i=0;i<=N;i++){const v=C.getPointAt(i/N),d=Math.hypot(v.x-nd[0],v.z-nd[1]);if(d<bd){bd=d;bi=i}}
@@ -201,7 +201,7 @@ spot(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const R=s.names.fla
 iris(s,T){const [a,b]=tw(s);if(T<a||T>b+(s.mode=='in'?(s.hold??0):0))return;const u=S5((T-a)/(b-a)),[x,y]=s.xy??[960,540],r=s.mode=='in'?2300*(1-u):2300*u;
  fx.save();fx.beginPath();fx.rect(0,0,1920,1080);fx.arc(x,y,Math.max(0,r),0,7,true);fx.fillStyle=s.color??'#02040a';fx.fill('evenodd');fx.restore()},
 // measurement bracket with a counting label
-measure(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),k=S5((T-a)/(s.draw??.8)),col=s.color??'#ffd21e',m=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],an=Math.atan2(q[1]-p[1],q[0]-p[0]),nx=-Math.sin(an),ny=Math.cos(an),cp=18;
+measure(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.from,.3),q=proj(...s.to,.3),k=S5((T-a)/(s.draw??.8)),col=s.color??ACC2(),m=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],an=Math.atan2(q[1]-p[1],q[0]-p[0]),nx=-Math.sin(an),ny=Math.cos(an),cp=18;
  fx.save();fx.globalAlpha=L.o;fx.strokeStyle=col;fx.lineWidth=6;fx.lineCap='round';fx.shadowColor=col;fx.shadowBlur=14;fx.beginPath();fx.moveTo(p[0]+nx*cp,p[1]+ny*cp);fx.lineTo(p[0]-nx*cp,p[1]-ny*cp);fx.moveTo(...p);fx.lineTo(...m);
  if(k>.98){fx.moveTo(q[0]+nx*cp,q[1]+ny*cp);fx.lineTo(q[0]-nx*cp,q[1]-ny*cp)}fx.stroke();fx.restore();
  if(s.label){const o=s.off??-52;let r=an;if(Math.abs(r)>Math.PI/2)r+=Math.PI;mtext(cnt(s,s.label,TC),(p[0]+q[0])/2+nx*o,(p[1]+q[1])/2+ny*o,s.size??56,{color:col,alpha:L.o*clamp((T-a-.2)/.2),rot:r,ls:2})}},

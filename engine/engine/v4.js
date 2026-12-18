@@ -26,7 +26,7 @@ function _nib(x,y,sz){fx.save();fx.translate(x,y);fx.rotate(.62);const k=sz/50;f
  fx.beginPath();fx.moveTo(0,0);fx.lineTo(-11,-28);fx.lineTo(-9,-52);fx.lineTo(9,-52);fx.lineTo(11,-28);fx.closePath();fx.fill();
  fx.strokeStyle='#3a3b3f';fx.lineWidth=1.2;fx.beginPath();fx.moveTo(0,-1);fx.lineTo(0,-30);fx.stroke();fx.fillStyle='#3a3b3f';fx.beginPath();fx.arc(0,-31,2.6,0,7);fx.fill();
  fx.fillStyle='#b3121f';fx.beginPath();fx.arc(0,-1,2.2,0,7);fx.fill();fx.restore()}
-const _stampC={};let _PFX=null;const INKB=()=>P.look?.ink_blend??'multiply',INKC=()=>P.look?.ink??'#c1121f';
+const ACC2=()=>P.look?.acc2??'#ffd21e';const _stampC={};let _PFX=null;const INKB=()=>P.look?.ink_blend??'multiply',INKC=()=>P.look?.ink??'#c1121f';
 const polyPath=Q=>{fx.beginPath();Q.forEach((p,i)=>i?fx.lineTo(...p):fx.moveTo(...p))};
 // organic blob around c with mean radius r (periodic wobble, so no seam)
 function blobPath(c,r,sd,amp){fx.beginPath();const N=90;for(let i=0;i<=N;i++){const th=i/N*2*Math.PI,k=1+amp*(.55*Math.sin(3*th+sd)+.3*Math.sin(7*th+sd*2.1)+.15*Math.sin(13*th+sd*.7));fx.lineTo(c[0]+Math.cos(th)*r*k,c[1]+Math.sin(th)*r*k)}fx.closePath()}
@@ -70,7 +70,7 @@ ntext(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.35);if(!L)return;const sz
  ch.forEach((c,i)=>{const k=clamp((T-a-i*st)/.22);if(k>0){const e=obk(k,2.2),m=pop=='grow'?.35+.65*e:1+.9*(1-e);fx.save();fx.translate(cx+ws[i]/2,0);fx.scale(m,m);fx.globalAlpha=L.o*Math.min(1,k*2.5);
    if(s.stroke!==null){fx.lineJoin='round';fx.lineWidth=sz*.1;fx.strokeStyle='rgba(0,0,0,.55)';fx.strokeText(c,0,0)}
    fx.shadowColor=gl;fx.shadowBlur=sz*.45;fx.fillStyle=col;fx.fillText(c,0,0);fx.shadowBlur=sz*.18;fx.fillText(c,0,0);fx.restore()}cx+=ws[i]+ls});
- if(s.sub){const k=S5((T-a-ch.length*st-.1)/.35);fx.globalAlpha=L.o*k;fx.font=`800 ${s.ssize??38}px M`;fx.letterSpacing='4px';fx.shadowColor='rgba(0,0,0,.8)';fx.shadowBlur=10;fx.fillStyle=s.subColor??'#ffd21e';fx.fillText(s.sub,0,sz*.5+(s.ssize??38)*.85)}
+ if(s.sub){const k=S5((T-a-ch.length*st-.1)/.35);fx.globalAlpha=L.o*k;fx.font=`800 ${s.ssize??38}px M`;fx.letterSpacing='4px';fx.shadowColor='rgba(0,0,0,.8)';fx.shadowBlur=10;fx.fillStyle=s.subColor??ACC2();fx.fillText(s.sub,0,sz*.5+(s.ssize??38)*.85)}
  fx.restore()},
 // odometer: keys [[t,value],...]; the value rolls into each key over rd seconds ending at its t
 roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s.rd??.9;let v=K[0][1];
@@ -82,7 +82,7 @@ roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s
  let lw=0;if(pan&&s.label){fx.font=`800 ${s.lsize??36}px M`;fx.letterSpacing='5px';lw=fx.measureText(s.label).width}
  const pw=Math.max(W+90,lw+70),top=-h*.5-(s.label?62:14),bot=h*.5+48;
  if(pan){// small per-date variations (user: every date a little different): accent colour, entrance, slanted plate, label below
-  const ac=s.accent??'#ffd21e',dropIn=s.enter=='drop',lb=s.lpos=='bottom',top2=lb?-h*.5-14:top,bot2=lb?bot+48:bot;
+  const ac=s.accent??ACC2(),dropIn=s.enter=='drop',lb=s.lpos=='bottom',top2=lb?-h*.5-14:top,bot2=lb?bot+48:bot;
   fx.translate((s.right?x-pw/2:s.left?x+pw/2:x)+(dropIn?0:(1-e)*(s.left?-80:80)),y-(dropIn?(1-e)*70:0));if(s.skew)fx.transform(1,0,s.skew,1,0,0);fx.globalAlpha=L.o*clamp((T-a)/.3);
   fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=24;fx.fillStyle=s.plate??'rgba(10,12,17,.74)';fx.beginPath();fx.roundRect(-pw/2,top2,pw,bot2-top2,14);fx.fill();fx.shadowBlur=0;
   const sh=fx.createLinearGradient(0,top2,0,top2+(bot2-top2)*.5);sh.addColorStop(0,'rgba(255,255,255,.10)');sh.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=sh;fx.beginPath();fx.roundRect(-pw/2,top2,pw,(bot2-top2)*.5,[14,14,0,0]);fx.fill();
@@ -98,8 +98,8 @@ roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s
  fx.textAlign='center';fx.textBaseline='middle';fx.save();fx.beginPath();if(pan)fx.rect(-W/2-20,-h*.5,W+40,h);else fx.rect(-W/2-30,-h*.62,W+60,h*1.24);fx.clip();
  const ga=fx.globalAlpha;for(let k=0;k<nd;k++){const base=10**k,dk=Math.floor(v/base+1e-9)%10,rem=v%base,frac=k==0?v-Math.floor(v+1e-9):(rem>base-1?rem-(base-1):0),cx=W/2-dw*(k+.5);
   for(const [d,oy] of [[dk,-frac*h],[(dk+1)%10,h-frac*h]]){if(Math.abs(oy)>h*1.1)continue;const al=1-Math.min(1,Math.abs(oy)/h)*.85;fx.globalAlpha=ga*al;
-   fx.shadowColor=s.glow??(pan?hex(s.accent??'#ffd21e',.75):'rgba(255,255,255,.9)');fx.shadowBlur=sz*(pan?.22:.32);fx.fillStyle=s.color??'#ffffff';fx.fillText(String(d),cx,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.12;fx.fillText(String(d),cx,oy)}}
- fx.restore();if(s.sub){fx.globalAlpha=L.o*S5((T-a-.25)/.35);fx.font=`800 ${s.ssize??40}px M`;fx.letterSpacing='6px';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=s.subColor??'#ffd21e';fx.fillText(s.sub,0,(pan?bot+(s.lpos=='bottom'?58:10):h*.62)+(s.ssize??40)*.7)}
+   fx.shadowColor=s.glow??(pan?hex(s.accent??ACC2(),.75):'rgba(255,255,255,.9)');fx.shadowBlur=sz*(pan?.22:.32);fx.fillStyle=s.color??'#ffffff';fx.fillText(String(d),cx,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.12;fx.fillText(String(d),cx,oy)}}
+ fx.restore();if(s.sub){fx.globalAlpha=L.o*S5((T-a-.25)/.35);fx.font=`800 ${s.ssize??40}px M`;fx.letterSpacing='6px';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=s.subColor??ACC2();fx.fillText(s.sub,0,(pan?bot+(s.lpos=='bottom'?58:10):h*.62)+(s.ssize??40)*.7)}
  fx.restore()},
 // REDRAWN plate (user liked the date panel): a glass plate wipes open from its accent bar, a small label,
 // then each letter of the line rolls up odometer-style into place, with a timeline ruler sliding underneath.
@@ -208,8 +208,11 @@ paperfx(s,T){if(!_PFX){_PFX=document.createElement('canvas');_PFX.width=1920;_PF
   for(let i=0;i<2600;i++){const x=rnd()*1920,y=rnd()*1080,l=8+rnd()*40,a=(rnd()-.5)*.9;g.strokeStyle=rnd()<.5?'rgba(255,255,255,.09)':'rgba(0,0,0,.08)';g.lineWidth=.6+rnd();g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.5,y+(rnd()-.5)*6,x+l*Math.cos(a),y+l*Math.sin(a));g.stroke()}
   const bl=g.createImageData(1,1);}
  const dk=!!P.look?.dark;fx.save();fx.globalCompositeOperation='overlay';fx.globalAlpha=s.alpha??(dk?.22:.4);fx.drawImage(_PFX,0,0);
- const [lx,ly]=s.lamp??[420,140];fx.globalCompositeOperation='soft-light';fx.globalAlpha=1;let g=fx.createRadialGradient(lx,ly,40,lx,ly,1500);
- g.addColorStop(0,dk?'rgba(255,200,160,.16)':'rgba(255,242,220,.32)');g.addColorStop(.5,'rgba(255,230,200,0)');g.addColorStop(1,dk?'rgba(0,0,0,.5)':'rgba(60,42,25,.38)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);fx.restore()},
+ // desk lamp: a soft warm light from the upper left + a plain vignette (smooth, no banding rings)
+ const [lx,ly]=s.lamp??[420,140];fx.globalCompositeOperation='screen';fx.globalAlpha=1;let g=fx.createRadialGradient(lx,ly,0,lx,ly,1100);
+ g.addColorStop(0,dk?'rgba(70,52,40,.35)':'rgba(255,242,220,.25)');g.addColorStop(1,'rgba(0,0,0,0)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
+ fx.globalCompositeOperation='source-over';g=fx.createRadialGradient(960,540,420,960,540,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,dk?'rgba(0,0,0,.42)':'rgba(60,42,25,.3)');
+ fx.fillStyle=g;fx.fillRect(0,0,1920,1080);fx.restore()},
 // rcount: the REDRAWN counter - a small corner badge that ticks up every time a border is redrawn
 rcount(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let n=s.keys[0][1],tk=-9;for(const [t,v] of s.keys)if(T>=t){n=v;tk=t}const p=Math.exp(-(T-tk)*6),o=ss((T-a)/.4)*(1-ss((T-b+.4)/.4)),[x,y]=s.xy??[1860,1010];
  fx.save();fx.translate(x,y);fx.globalAlpha=o;fx.font='800 30px M';fx.letterSpacing='5px';const lw=fx.measureText('REDRAWN').width;fx.font='900 46px M';fx.letterSpacing='0px';const nw=fx.measureText('×'+n).width,W=lw+nw+60,H=62;
@@ -230,7 +233,7 @@ kb(s,T){const [a,b]=tw(s),L=life(T,a,b,s.fin??.55,s.fout??.6);if(!L)return;const
  const g=fx.createRadialGradient(960,540,300,960,540,1150);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.6,'rgba(0,0,0,.08)');g.addColorStop(1,'rgba(0,0,0,.62)');fx.fillStyle=g;fx.fillRect(0,0,1920,1080);
  fx.globalAlpha=L.i*L.o*.07;fx.globalCompositeOperation='overlay';const ox=Math.floor(nz(T*7)*200+200),oy=Math.floor(nz(T*5+3)*200+200);for(let gx=-ox;gx<1920;gx+=256)for(let gy=-oy;gy<1080;gy+=256)fx.drawImage(GRAIN,gx,gy);fx.globalCompositeOperation='source-over';
  if(T<a+.3&&s.flash!==false){fx.globalAlpha=(1-(T-a)/.3)*.85;fx.fillStyle='#fff';fx.fillRect(0,0,1920,1080)}
- if(s.caption){const k=S5((T-a-.5)/.5)*L.o;fx.globalAlpha=k*L.i;const gb=fx.createLinearGradient(0,880,0,1080);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.72)');fx.fillStyle=gb;fx.fillRect(0,880,1920,200);fx.globalAlpha=k;fx.fillStyle='#ffd21e';fx.fillRect(90,958,6,64);mtext(s.caption,116,972,38,{align:'left',weight:800,ls:3});if(s.credit)mtext(s.credit,116,1012,36,{align:'left',weight:600,ls:2,color:'#d8d4c8'})}
+ if(s.caption){const k=S5((T-a-.5)/.5)*L.o;fx.globalAlpha=k*L.i;const gb=fx.createLinearGradient(0,880,0,1080);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.72)');fx.fillStyle=gb;fx.fillRect(0,880,1920,200);fx.globalAlpha=k;fx.fillStyle=ACC2();fx.fillRect(90,958,6,64);mtext(s.caption,116,972,38,{align:'left',weight:800,ls:3});if(s.credit)mtext(s.credit,116,1012,36,{align:'left',weight:600,ls:2,color:'#d8d4c8'})}
  fx.restore()},
 silo(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.45);if(!L)return;const R=s.names.flatMap(zq),img=PIMG[s.img],bb=bbox(R.flat()),c=s.at?proj(...s.at,.03):ctr(R);
  const [cx,cy,cs]=s.crop??[.5,.3,.5],side=s.size??Math.max(bb[2],bb[3])*.9,scl=side/(cs*img.width),k=S5((T-a)/(s.rise??.9)),dy=(1-k)*bb[3]*1.1;
