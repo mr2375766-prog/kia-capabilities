@@ -1,36 +1,85 @@
-"""'Watch' and 'listen to' a video (yours or a reference).
-usage: python3 watch.py VIDEO OUT_DIR [seconds_between_frames=0.6]
-Writes sheet_*.jpg (frames with timestamps - open them with the Read tool),
-audio.png (waveform + spectrogram - open it too) and prints loudness and the spoken-phrase timings.
-It does NOT let a model literally hear: it shows when things are loud, quiet, bassy or bright."""
-import sys, os, subprocess, re, json
-from PIL import Image, ImageDraw
-v, out = sys.argv[1], sys.argv[2]; step = float(sys.argv[3]) if len(sys.argv) > 3 else .6; os.makedirs(out, exist_ok=True)
-run = lambda *a: subprocess.run(a, capture_output=True, text=True)
-info = json.loads(run('ffprobe','-v','error','-show_format','-show_streams','-of','json',v).stdout)
-dur = float(info['format']['duration']); kinds = [s['codec_type'] for s in info['streams']]
-print(f'duration {dur:.2f}s  streams {kinds}')
-if 'video' in kinds:
-    times = [i*step for i in range(int(dur/step)+1) if i*step < dur-.02]; page = []
-    for n, t in enumerate(times):
-        subprocess.run(['ffmpeg','-y','-v','error','-ss',str(t),'-i',v,'-frames:v','1','-vf','scale=480:-2',out+'/_f.jpg'])
-        if not os.path.exists(out+'/_f.jpg'): continue
-        im = Image.open(out+'/_f.jpg').convert('RGB'); os.remove(out+'/_f.jpg')
-        d = ImageDraw.Draw(im); d.rectangle((0,0,64,18), fill='black'); d.text((5,3), f'{t:6.2f}s', fill='yellow'); page.append(im)
-        if len(page) == 16 or n == len(times)-1:
-            w, h = page[0].size; rows = (len(page)+3)//4; s = Image.new('RGB', (w*4, h*rows))
-            for i, p in enumerate(page): s.paste(p, ((i%4)*w, (i//4)*h))
-            name = f'{out}/sheet_{t:06.2f}.jpg'; s.save(name, quality=85); print('frames ->', name); page = []
-if 'audio' in kinds:
-    subprocess.run(['ffmpeg','-y','-v','error','-i',v,'-filter_complex',
-      '[0:a]asplit[a][b];[a]showwavespic=s=1600x240:colors=0x49b6ff[w];[b]showspectrumpic=s=1600x420:legend=0[s];[w][s]vstack','-frames:v','1',out+'/audio.png'])
-    print('sound picture ->', out+'/audio.png', f'(left edge 0s, right edge {dur:.1f}s)')
-    e = run('ffmpeg','-i',v,'-vn','-af','ebur128=peak=true','-f','null','-').stderr.split('Summary:')[-1]
-    print('loudness:', ' '.join(e.split()))
-    s = run('ffmpeg','-i',v,'-vn','-af','silencedetect=n=-35dB:d=0.25','-f','null','-').stderr
-    st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', s)]; en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', s)]
-    a = 0.; print('sound phrases (between quiet gaps; run on a voice-only file to time the narration):')
-    for x, y in zip(st, en + [dur]):
-        if x - a > .15: print(f'  {a:6.2f} - {x:6.2f}')
-        a = y
-    if dur - a > .15: print(f'  {a:6.2f} - {dur:6.2f}')
+"""Watch a video the way an editor would, with numbers instead of eyes.
+usage: python3 watch.py VIDEO [--start S] [--end S] [--fps F] [--sheet OUT.jpg] [--label NAME]
+
+Prints pacing metrics for the chosen section:
+  cuts/min          hard cuts / scene changes (ffmpeg scene score > 0.30)
+  change/sec        share of half-second steps where the picture visibly changes (mean abs diff of a small grey frame)
+  motion_p50/p90     how much the picture moves per second (mean abs grey diff at 10 fps, 96x54)
+  slow_seconds      share of seconds with motion < 2 (screen feels still); longest_slow_s = longest such run
+  static runs       stretches of near-frozen picture (> 1.5 s)
+Targets (measured Dec 2026 on the user's reference shorts and the America video they liked):
+  motion_p50 >= 5.5, slow_seconds <= 0.08, longest_slow_s <= 2.  Poland v2 hook measured 3.5 / 0.27 / 4 -> felt boring.
+  audio hits/min    sharp sound onsets (SFX, music hits) found by spectral flux
+  silence %         share of 100 ms windows below -45 dBFS
+With --sheet it also writes a filmstrip (frames at --fps, 6 per row, timestamped) so the motion can be read in order.
+Claude cannot stream video; this is the closest substitute: dense ordered frames + measured rhythm."""
+import sys, subprocess, argparse, json
+import numpy as np
+
+ap = argparse.ArgumentParser()
+ap.add_argument('video'); ap.add_argument('--start', type=float, default=0); ap.add_argument('--end', type=float, default=None)
+ap.add_argument('--fps', type=float, default=2); ap.add_argument('--sheet'); ap.add_argument('--label', default='')
+ap.add_argument('--json', action='store_true')
+A = ap.parse_args()
+dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A.video], capture_output=True, text=True).stdout)
+end = min(dur, A.end or dur); span = end - A.start
+cut = ['-ss', str(A.start), '-t', str(span)]
+
+# --- picture: 10 fps, 96x54 grey ---
+W, H, F = 96, 54, 10
+raw = subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', A.video, '-vf', f'fps={F},scale={W}:{H},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
+d = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))            # per 0.1 s
+# cuts: ffmpeg scene detection
+sc = subprocess.run(['ffmpeg', '-v', 'info', *cut, '-i', A.video, '-vf', "select='gt(scene,0.30)',showinfo", '-f', 'null', '-'], capture_output=True, text=True).stderr
+cuts = sc.count('pts_time:')
+# half-second change: compare frames 0.5 s apart
+step = F // 2
+h = np.abs(fr[step:] - fr[:-step]).mean(axis=(1, 2))[::step]
+changing = float((h > 2.0).mean()) if len(h) else 0
+# static runs (10 fps diff < 0.6 for > 1.5 s)
+st = d < 0.6; runs = []; i = 0
+while i < len(st):
+    if st[i]:
+        j = i
+        while j < len(st) and st[j]: j += 1
+        if (j - i) / F > 1.5: runs.append((round(A.start + i / F, 1), round((j - i) / F, 1)))
+        i = j
+    else: i += 1
+
+# --- sound ---
+SR = 16000
+au = subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', A.video, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+a = np.frombuffer(au, np.float32)
+hits = 0; sil = 0
+if len(a) > SR:
+    n = 512; frames = len(a) // n
+    X = np.abs(np.fft.rfft(a[:frames * n].reshape(frames, n) * np.hanning(n), axis=1))
+    flux = np.maximum(0, np.diff(np.log1p(X), axis=0)).sum(1)
+    thr = np.median(flux) + 2.5 * flux.std()
+    pk = np.where((flux[1:-1] > thr) & (flux[1:-1] >= flux[:-2]) & (flux[1:-1] >= flux[2:]))[0]
+    if len(pk): pk = pk[np.insert(np.diff(pk) > int(0.12 * SR / n), 0, True)]
+    hits = len(pk)
+    w = a[:len(a) // 1600 * 1600].reshape(-1, 1600)
+    sil = float((20 * np.log10(np.sqrt((w ** 2).mean(1)) + 1e-9) < -45).mean())
+
+ps = d[:len(d) // F * F].reshape(-1, F).mean(1)               # motion per second
+slow = ps < 2.0; srun = 0; best = 0
+for x in slow: srun = srun + 1 if x else 0; best = max(best, srun)
+m = dict(label=A.label or A.video.split('/')[-1][:40], section=f'{A.start:.0f}-{end:.0f}s', cuts_per_min=round(cuts / span * 60, 1),
+         change_per_halfsec=round(changing, 2), motion_p50=round(float(np.median(ps)), 2), motion_p90=round(float(np.percentile(ps, 90)), 2), slow_seconds=round(float(slow.mean()), 2), longest_slow_s=best,
+         static_runs=len(runs), static_share=round(sum(r[1] for r in runs) / span, 2), longest_static=sorted(runs, key=lambda r: -r[1])[:4],
+         audio_hits_per_min=round(hits / span * 60, 1), silence_share=round(sil, 2))
+print(json.dumps(m) if A.json else '\n'.join(f'{k:20s} {v}' for k, v in m.items()))
+
+if A.sheet:
+    from PIL import Image, ImageDraw
+    tw, th = 320, 180
+    raw = subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', A.video, '-vf', f'fps={A.fps},scale={tw}:{th}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    im = np.frombuffer(raw, np.uint8).reshape(-1, th, tw, 3)
+    cols = 6; rows = (len(im) + cols - 1) // cols
+    S = Image.new('RGB', (cols * tw, rows * th))
+    for k, f in enumerate(im):
+        p = Image.fromarray(f); ImageDraw.Draw(p).text((4, 4), f'{A.start + k / A.fps:.1f}', fill=(255, 255, 0))
+        S.paste(p, ((k % cols) * tw, (k // cols) * th))
+    S.save(A.sheet, quality=75)
