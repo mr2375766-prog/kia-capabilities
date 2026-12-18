@@ -61,12 +61,18 @@ def tag(x, y, t, fill, txt):
     im.alpha_composite(g, (x - g.width // 2, y - 36))
 
 
-tag(*((600, 262) if V in ('c', 'd') else (738, 600)), '1938', (232, 232, 236, 255), (20, 20, 24))
+tag(*((600, 262) if V in ('c', 'd') else (748, 300) if V == 'e' else (738, 600)), '1938', (232, 232, 236, 255), (20, 20, 24))
 tag(470 + DX, 540, '1945', RED + (255,), (255, 255, 255))
 
 # --- the man who moved it: big, bright, facing the map, rim light
 p = Image.open(cut).convert('RGBA')
-if V == 'd':   # sharper 1939 Kremlin photo: head and shoulders, mirrored to look at the map, a bit smaller than c
+if V == 'e':   # Potsdam 1945, face to camera: head and chest, mirrored to look at the map, modest size like variant a
+    p = p.crop((0, 0, 800, p.height)).transpose(Image.FLIP_LEFT_RIGHT)
+    p = p.crop(p.getbbox())
+    fade = Image.linear_gradient('L').rotate(90, expand=True).resize((140, p.height))   # soft left edge where the arm is cut
+    a = p.getchannel('A'); a.paste(Image.composite(a.crop((0, 0, 140, p.height)), Image.new('L', (140, p.height), 0), fade), (0, 0)); p.putalpha(a)
+    k = 450 / p.height
+elif V == 'd':   # sharper 1939 Kremlin photo: head and shoulders, mirrored to look at the map, a bit smaller than c
     p = p.crop((0, 0, p.width, 900)).transpose(Image.FLIP_LEFT_RIGHT)
     p = p.crop(p.getbbox())
     k = 600 / p.height
@@ -81,16 +87,19 @@ rgb = p.convert('RGB')
 if V == 'd':   # clean the old print: soften film grain, then sharpen, brighter and punchier black and white
     rgb = rgb.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.UnsharpMask(2.2, 90, 2))
     rgb = ImageEnhance.Contrast(rgb).enhance(1.1)
-rgb = ImageEnhance.Brightness(rgb).enhance(1.12 if V == 'd' else 1.25)
+if V == 'e':
+    rgb = rgb.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.UnsharpMask(1.2, 45, 3))
+    rgb = ImageEnhance.Contrast(rgb).enhance(.95)
+rgb = ImageEnhance.Brightness(rgb).enhance(1.12 if V == 'd' else .97 if V == 'e' else 1.25)
 rgb = ImageEnhance.Contrast(rgb).enhance(1.12)
 rgb = ImageEnhance.Color(rgb).enhance(1.15)
 p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
-px, py = (W - p.width + 10, H - p.height + 4) if V == 'd' else (W - p.width + 30, H - p.height + 8) if V == 'c' else (W - p.width + 70, H - p.height + 40)
+px, py = (W - p.width + 40, H - p.height + 2) if V == 'e' else (W - p.width + 10, H - p.height + 4) if V == 'd' else (W - p.width + 30, H - p.height + 8) if V == 'c' else (W - p.width + 70, H - p.height + 40)
 al = p.split()[3]
 glow = al.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (255, 70, 80)).split(), glow.point(lambda v: v * .55))), (px - 6, py))
-dsh = al.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * .75)
-im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (0, 0, 0)).split(), dsh)), (px - 26, py + 10))
+dsh = al.filter(ImageFilter.GaussianBlur(18)).point(lambda v: v * (.4 if V == 'e' else .75))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (0, 0, 0)).split(), dsh)), (px - (8 if V == 'e' else 26), py + 10))
 im.alpha_composite(p, (px, py))
 
 # --- headline: 3 words, huge, condensed
@@ -105,7 +114,7 @@ def big(text, size, fill, x, y, stroke=0, sfill=(0, 0, 0)):
     return g.height
 
 
-if V in ('c', 'd'):
+if V in ('c', 'd', 'e'):
     h1 = big('THEY MOVED', 84, (255, 255, 255, 255), 30, 14, stroke=3)
     big('POLAND', 132, RED + (255,), 26, 14 + h1 - 14, stroke=6, sfill=(255, 255, 255))
 elif V == 'a':
