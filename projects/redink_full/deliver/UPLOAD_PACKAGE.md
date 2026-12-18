@@ -1,8 +1,8 @@
 # REDRAWN – Poland video: upload package
 
 Files:
-- Video: `poland_redink_full.mp4` (1920×1080, 30 fps, about 10:30). The render is finishing on its own.
-- Thumbnail: `projects/redink_test/deliver/thumb_v3d.jpg` (1280×720). Backups: `thumb_v3c.jpg`, `thumb_v3a.jpg`.
+- Video: `poland_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:30, 367 MB; sent in the chat). The master `poland_redink_full.mp4` (512 MB) stays here.
+- Thumbnail: `projects/redink_test/deliver/thumb_v3e.jpg` (1280×720; Potsdam 1945 portrait, small title, the user's chosen background). Backups: `thumb_v3a.jpg`, `thumb_v3d.jpg`.
 - Captions: `poland_captions_en.srt` (English, timed to the voice). Upload it under Subtitles. It helps search and viewers who watch muted.
 
 ---
@@ -70,7 +70,7 @@ poland history, why poland moved west, poland borders, poland map history, parti
 - Category: **Education**. Video language: **English**. Caption certification: none needed.
 - Comments: on. License: Standard YouTube License.
 - End screen (last 20 s): one "Subscribe" element. Add a "Video" element once there is a second video.
-- Do not edit the title or thumbnail in the first 24 hours. After 2–3 days, if the click rate is under 4 %, try thumbnail `thumb_v3c.jpg` or title 2 (use Studio's "Test & compare" if it is offered).
+- Do not edit the title or thumbnail in the first 24 hours. After 2–3 days, if the click rate is under 4 %, try thumbnail `thumb_v3a.jpg` or title 2 (use Studio's "Test & compare" if it is offered).
 
 ## Monetisation (for later)
 - YouTube Partner Program needs 1,000 subscribers + 4,000 public watch hours in 12 months (or 10M Shorts views in 90 days).
