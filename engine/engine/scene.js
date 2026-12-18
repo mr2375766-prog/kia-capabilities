@@ -408,7 +408,7 @@ function flagLL(code,names,T,full){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n
 // real flag images (flag-icons, MIT) where available; drawn 'cover' into the flag box
 const FIMG={};for(const c of P.flagImages??[])FIMG[c]=await load('flags/'+c+'.png');
 {const _df=drawFlag;drawFlag=function(c,x,y,w,h){const im=FIMG[c];if(!im)return _df(c,x,y,w,h);const ia=im.width/im.height,ta=w/h;let sx=0,sy=0,sw=im.width,sh=im.height;if(ta>ia){sh=im.width/ta;sy=(im.height-sh)/2}else{sw=im.height*ta;sx=(im.width-sw)/2}fx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}}
-const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
+const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo'||s.type=='flapcard')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
 const OUTL={};function outlined(img,r=10){if(OUTL[img.src])return OUTL[img.src];const k=Math.min(1,1300/img.height),w=Math.round(img.width*k)+r*4,h=Math.round(img.height*k)+r*4,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  for(let i=0;i<28;i++){const an=i/28*6.283;g.drawImage(img,r*2+Math.cos(an)*r,r*2+Math.sin(an)*r,w-r*4,h-r*4)}g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.drawImage(img,r*2,r*2,w-r*4,h-r*4);return OUTL[img.src]=c}
 const STAMPS={};function stampCanvas(text,sz,col){const key=text+sz+col;if(STAMPS[key])return STAMPS[key];const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';
@@ -459,7 +459,7 @@ leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonla
  const top=[p[0]+(s.dx??0)*k1,p[1]-h*k1];fx.lineWidth=3;fx.shadowBlur=8;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(...top);fx.stroke();fx.restore();
  if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
   fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
-  if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-a-.5)/.25)*L.o,ls:2})}},
+  if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-(s.subAt??a+.5))/.25)*L.o,ls:2})}},
 // lower third: dark translucent box with accent bar (Mexico style)
 lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)/.4),x=s.x??80,y=s.y??860,sz=s.size??50,w=Math.max(mw(s.text,sz,800,'M',2),s.sub?mw(s.sub,sz*.62,700,'M',3):0)+sz*1.3,h=s.sub?sz*2.35:sz*1.5;
  fx.save();fx.globalAlpha=L.o;fx.translate(x-(1-k)*120,y);fx.fillStyle='rgba(6,10,20,.74)';fx.shadowColor='rgba(0,0,0,.4)';fx.shadowBlur=20;fx.fillRect(0,0,w*k,h);fx.shadowColor='transparent';
@@ -469,7 +469,7 @@ lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)
 maptext(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const F=frameLL(...s.lonlat),K=100,px=(s.size??2)*K,str=s.text;
  fx.save();fx.transform(F[0]/K,F[1]/K,F[2]/K,F[3]/K,F[4],F[5]);fx.rotate((s.rot??0)*Math.PI/180);fx.font=`${s.weight??900} ${px}px ${s.font??'M'}`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';
  const ls=(s.ls??.06)*px,ws=[...str].map(c=>fx.measureText(c).width),W=ws.reduce((p,q)=>p+q+ls,-ls);let x0=-W/2;
- [...str].forEach((ch,i)=>{const t0=a+i*(s.step??.03),u=S5((T-t0)/.35);if(u>0){fx.save();fx.globalAlpha=u*L.o;fx.translate(x0+ws[i]/2,(1-u)*px*.7);
+ [...str].forEach((ch,i)=>{const t0=a+i*(s.step??.03),uo=s.out!=null?1-S5((T-s.out-(s.oorder?s.oorder.indexOf(i):i)*(s.ostep??.1))/.45):1,u=S5((T-t0)/.35)*uo;if(u>0){fx.save();fx.globalAlpha=u*L.o;fx.translate(x0+ws[i]/2,(1-u)*px*(uo<1?-.5:.7));
    const dep=px*.07;fx.fillStyle=s.depth??'rgba(0,0,0,.6)';for(let j=dep;j>0;j-=px*.014)fx.fillText(ch,j*.25,j);
    fx.shadowColor=s.glow??'rgba(0,0,0,.85)';fx.shadowBlur=px*.28;fx.fillStyle=s.color??'#fff';fx.fillText(ch,0,0);if(!s.glow){fx.shadowBlur=px*.1;fx.fillText(ch,0,0)}fx.restore()}x0+=ws[i]+ls});fx.restore()},
 // rubber stamp that slams down with a small shake (Darien "FAILED" style)
@@ -561,6 +561,9 @@ const amul=(s,T)=>{let m=1;for(const [a,b,k] of s.alphaAt??[])m*=1-(1-k)*fade(T,
 const gradeFX=t=>{let sat=1,sep=0,br=1;for(const s of P.scenes){if(s.type!='grade')continue;const [a,b]=tw(s),k=fade(t,a,b,s.fade??.8);if(k<=0)continue;sat+=((s.sat??.55)-1)*k;sep+=(s.sepia??.3)*k;br+=((s.bright??.9)-1)*k}
  return sat<.999||sep>.001||br<.999?`saturate(${sat.toFixed(3)}) sepia(${sep.toFixed(3)}) brightness(${br.toFixed(3)})`:''};
 
+// round flag badge content (clip to a circle first). 'su' = Soviet Union: plain red with a gold star (no hammer and sickle at badge size)
+function badgeFlag(c,r){if(c=='su'){fx.fillStyle='#c8102e';fx.fillRect(-r,-r,2*r,2*r);fx.fillStyle='#ffd21e';fx.beginPath();for(let i=0;i<10;i++){const an=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.21:r*.52;fx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}fx.closePath();fx.fill();return}
+ drawFlag(c,-r*1.5,-r,r*3,r*2)}
 Object.assign(DRAW,{
 grade(s,T){},
 // MAP-2 flag flood: flag at ~82 % over the terrain, thin white edge, small glow. reveal 'circle' | 'wipe' (from a side) | 'fade' | 'cut' (instant).
@@ -581,7 +584,7 @@ zfill(s,T){const [a,b]=tw(s),L=life(T,a,b,s.fin??.5,s.fout??.4);if(!L)return;con
  if(al>0){zpath(R);fx.fillStyle=hex(col,al);fx.fill('evenodd')}
  if(s.edge)edgeStroke(R,s.edge,s.ew??2.5,s.glow??5,s.dash);fx.restore()},
 // MAP-1 a line draws itself (border, cut, treaty line): one thin glow layer, head dot while drawing. rev:true draws it end -> start
-pline(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.4);if(!L)return;let path=lineOf(s);if(s.rev)path=[...path].reverse();const u=S5((T-a)/(s.draw??1.5));if(u<=0)return;
+pline(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.4);if(!L)return;let path=lineOf(s);if(s.rev)path=[...path].reverse();const u=S5((T-a)/(s.draw??1.5))*(s.erase!=null&&T>s.erase?1-S5((T-s.erase)/(s.edur??1.2)):1);if(u<=0)return;
  const Q=plCut(plPts(path),u),col=s.color??'#fff',w=s.width??4;fx.save();fx.globalAlpha=L.o;fx.lineCap='round';fx.lineJoin='round';if(s.dash){fx.setLineDash(s.dash);fx.lineDashOffset=-(T-a)*(s.flowSpeed??0)}
  const tr=()=>{fx.beginPath();Q.forEach((q,i)=>i?fx.lineTo(...q):fx.moveTo(...q))};fx.strokeStyle=`rgba(0,0,0,${s.casing??.45})`;fx.lineWidth=w+(s.cw??3);tr();fx.stroke();
  fx.strokeStyle=col;fx.shadowColor=col;fx.shadowBlur=s.glow??8;fx.lineWidth=w;tr();fx.stroke();fx.setLineDash([]);
@@ -634,13 +637,78 @@ shift(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.
 // archive photo card (PORTRAIT-02 family): white frame, slight tilt, slides in; caption under it
 photo(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.img],[x,y]=s.xy??[520,470],w=s.w??640,cr=s.crop??[0,0,1,1],sw=img.width*(cr[2]-cr[0]),sh=img.height*(cr[3]-cr[1]),h=w*sh/sw,e=S5((T-a)/.6),fr=12;
  fx.save();fx.globalAlpha=clamp((T-a)/.15)*L.o;fx.translate(x+(1-e)*(s.from??-140),y+(1-e)*30);fx.rotate((s.rot??-2.5)*Math.PI/180*(1+(1-e)));const sc=(1+.04*(T-a)/(b-a))*(1+.06*(1-e));fx.scale(sc,sc);
- fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f2efe8';fx.fillRect(-w/2-fr,-h/2-fr,w+fr*2,h+fr*2+(s.caption?(s.csize??40)*1.7:0));fx.shadowColor='transparent';
+ fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f2efe8';fx.fillRect(-w/2-fr,-h/2-fr,w+fr*2,h+fr*2+(s.caption||s.names?(s.csize??40)*1.7:0));fx.shadowColor='transparent';
  fx.filter=s.filter??'grayscale(1) contrast(1.08)';fx.drawImage(img,img.width*cr[0],img.height*cr[1],sw,sh,-w/2,-h/2,w,h);fx.filter='none';
- if(s.caption)mtext(s.caption,0,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:3,alpha:clamp((T-a-.35)/.3)});fx.restore()},
+ if(s.caption)mtext(s.caption,0,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:3,alpha:clamp((T-a-.35)/.3)});
+ for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});fx.restore()},
+// TXT-4b spoken year: big digits rise one by one out of a mask, a thin gold rule grows under them, and they leave upwards.
+// Shown only while the year is spoken (no year tag that stays on screen).
+bigyear(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const [x,y]=s.xy??[960,470],sz=s.size??170,str=String(s.text),st=s.stagger??.06,col=s.color??'#fff';
+ fx.save();fx.font=`900 ${sz}px M`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='alphabetic';const ls=sz*.03,ws=[...str].map(c=>fx.measureText(c).width),W=ws.reduce((p,q)=>p+q+ls,-ls);
+ fx.beginPath();fx.rect(x-W/2-60,y-sz*1.02,W+120,sz*1.16);fx.clip();
+ let x0=x-W/2;[...str].forEach((ch,i)=>{const ui=S5((T-a-i*st)/.42),uo=S5((T-(b-.55)-i*st*.6)/.4),dy=(1-ui)*sz*1.1-uo*sz*1.1;
+  if(ui>0&&uo<1){fx.save();fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=26;fx.shadowOffsetY=6;fx.fillStyle=col;fx.fillText(ch,x0+ws[i]/2,y+dy);fx.restore()}x0+=ws[i]+ls});
+ fx.restore();
+ const kr=S5((T-a-.3)/.45)*(1-S5((T-b+.5)/.3));if(kr>0){fx.save();fx.fillStyle=s.bar??'#ffd21e';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;const rw=W*.92*kr;fx.fillRect(x-rw/2,y+sz*.13,rw,Math.max(5,sz*.035));fx.restore()}},
+// "not X" card (TXT-9): light pill with an icon disc and one word; at `strike` a red stroke crosses it out and the card dims
+xcard(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,.3);if(!L)return;const [x,y]=s.xy,sz=s.size??52,e=obk((T-a)/.42,1.6),ks=s.strike&&T>s.strike?S5((T-s.strike)/.28):0;
+ fx.save();fx.font=`800 ${sz}px M`;fx.letterSpacing='3px';const tw2=fx.measureText(s.text).width,r=sz*.66,pad=sz*.42,w=r*2+pad*2.6+tw2,h=r*2+pad*.8;
+ fx.translate(x,y+(1-clamp(e))*50+ks*8);const sc=.8+.2*e;fx.scale(sc,sc);fx.globalAlpha=L.o*clamp((T-a)/.12)*(1-.3*ks);
+ fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=26;fx.shadowOffsetY=8;fx.fillStyle='#f4f2ee';fx.beginPath();fx.roundRect(-w/2,-h/2,w,h,h/2);fx.fill();fx.shadowColor='transparent';fx.shadowOffsetY=0;
+ const cx=-w/2+pad*.4+r;fx.fillStyle=s.disc??'#1d2230';fx.beginPath();fx.arc(cx,0,r,0,7);fx.fill();fx.font=`${Math.round(r*1.2)}px I`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';fx.fillStyle='#fff';fx.fillText(s.icon,cx,r*.03);
+ fx.font=`800 ${sz}px M`;fx.letterSpacing='3px';fx.textAlign='left';fx.fillStyle='#16181c';fx.fillText(s.text,cx+r+pad,sz*.04);
+ if(ks>0){fx.globalAlpha=L.o;fx.strokeStyle='#d7141f';fx.lineCap='round';fx.lineWidth=sz*.14;fx.shadowColor='rgba(90,0,8,.45)';fx.shadowBlur=8;const x0=-w/2+pad*.3,x1=w/2-pad*.3;
+  fx.beginPath();fx.moveTo(x0,sz*.1);fx.lineTo(x0+(x1-x0)*ks,sz*.1-sz*.16*ks);fx.stroke()}
+ fx.restore()},
+// MAP-6b people streams: walking figures move along curved routes (who moved, which way), one label per group, faint dotted route under them
+crowd(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,s.fout??.5);if(!L)return;const sz=s.size??30,gap=s.gap??.24,v=s.speed??.5;
+ s.groups.forEach((g,gi)=>{const col=g.color??'#fff',ga=a+(g.delay??0);
+  g.paths.forEach(([f,t2,bend=.25],i)=>{const t0=ga+i*(s.step??.15),p=proj(f[0],f[1],.3),q=proj(t2[0],t2[1],.3),mx=(p[0]+q[0])/2-(q[1]-p[1])*bend,my=(p[1]+q[1])/2+(q[0]-p[0])*bend,
+   pt=u=>[(1-u)**2*p[0]+2*u*(1-u)*mx+u*u*q[0],(1-u)**2*p[1]+2*u*(1-u)*my+u*u*q[1]];if(T<t0)return;
+   fx.save();fx.globalAlpha=L.o*.7;fx.lineCap='round';fx.setLineDash([2,10]);const ue=clamp((T-t0)*v*1.3);const tr=()=>{fx.beginPath();for(let j=0;j<=40;j++){const d=pt(ue*j/40);j?fx.lineTo(...d):fx.moveTo(...d)}};
+   fx.strokeStyle='rgba(0,0,0,.45)';fx.lineWidth=5;tr();fx.stroke();fx.strokeStyle=col;fx.lineWidth=2.5;tr();fx.stroke();fx.setLineDash([]);fx.restore();
+   fx.save();fx.font=`${sz}px I`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';fx.lineJoin='round';
+   const n=Math.floor((T-t0)/gap)+1,life1=1/v;for(let k=Math.max(0,n-Math.ceil(life1/gap)-1);k<n;k++){const te=t0+k*gap;if(te>b-.5)break;const u=(T-te)*v;if(u<0||u>1)continue;
+    const d=pt(u),d2=pt(Math.min(1,u+.02)),dir=(d2[0]<d[0]?-1:1)*(s.facing??1),al=clamp(u/.06)*clamp((1-u)/.1),bob=Math.abs(Math.sin((T-te)*9+k))*-3;
+    fx.save();fx.translate(d[0],d[1]+bob);fx.scale(dir,1);fx.globalAlpha=L.o*al;fx.strokeStyle='rgba(0,0,0,.75)';fx.lineWidth=sz*.16;fx.strokeText(s.glyph??'directions_walk',0,0);fx.fillStyle=col;fx.fillText(s.glyph??'directions_walk',0,0);fx.restore()}
+   fx.restore()});
+  if(g.label){const [lx,ly]=g.label.ll?proj(...g.label.ll,.3):g.label.xy;mtext(g.label.text,lx,ly,g.label.size??42,{weight:800,color:col,alpha:L.o*clamp((T-ga-.35)/.35),ls:3})}})},
+// archive photo card with a split-flap name plate (TXT-7 variant C): at `tn` the letters flip one after another to the new name; a thin leader ties the card to the city
+flapcard(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.img],[x,y]=s.xy,w=s.w??420,cr=s.crop??[0,0,1,1],sw=img.width*(cr[2]-cr[0]),sh=img.height*(cr[3]-cr[1]),h=w*sh/sw,e=S5((T-a)/.6),fr=12,
+  ph=s.plate??84,ph2=s.plate2??60,from=s.from??160,rot=(s.rot??2)*Math.PI/180;
+ if(s.lonlat){const p=proj(...s.lonlat,.3),k=S5((T-a-.35)/.4),ax=x+(1-e)*from-w/2-fr,ay=y+h*.1;fx.save();fx.globalAlpha=L.o;fx.strokeStyle='#fff';fx.lineWidth=2.5;fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=6;
+  fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[0]+(ax-p[0])*k,p[1]+(ay-p[1])*k);fx.stroke();fx.fillStyle='#fff';fx.beginPath();fx.arc(p[0],p[1],Math.max(.1,8*obk((T-a)/.3)),0,7);fx.fill();
+  const pr=((T-a)%1.6)/1.6;fx.globalAlpha=L.o*(1-pr)*.8;fx.strokeStyle='#fff';fx.beginPath();fx.arc(p[0],p[1],8+pr*26,0,7);fx.stroke();fx.restore()}
+ fx.save();fx.globalAlpha=clamp((T-a)/.15)*L.o;fx.translate(x+(1-e)*from,y+(1-e)*30);fx.rotate(rot*(1+(1-e)));fx.scale(1+.06*(1-e),1+.06*(1-e));
+ const H=h+fr*2+ph+ph2+fr*2.2;fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f2efe8';fx.fillRect(-w/2-fr,-h/2-fr,w+fr*2,H);fx.shadowColor='transparent';fx.shadowOffsetY=0;
+ fx.filter=s.filter??'saturate(.8) contrast(1.04)';fx.drawImage(img,img.width*cr[0],img.height*cr[1],sw,sh,-w/2,-h/2,w,h);fx.filter='none';
+ const row=(o,n2,y0,hh,t0)=>{const N=Math.max(o.length,n2.length),cw=w/N,cs=hh*.62,mid=y0+hh/2;
+  for(let i=0;i<N;i++){const cx=-w/2+cw*(i+.5),ti=t0+i*(s.fstep??.07),u=T<ti?0:clamp((T-ti)/(s.fdur??.24)),oc=o[i]??' ',nc=n2[i]??' ';
+   fx.fillStyle='#17191e';fx.fillRect(cx-cw/2+2,y0,cw-4,hh);
+   const half=(ch,top,sy)=>{fx.save();fx.beginPath();fx.rect(cx-cw/2+2,top?y0:mid,cw-4,hh/2);fx.clip();fx.translate(cx,mid);fx.scale(1,sy);fx.font=`800 ${cs}px M`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';fx.fillStyle='#f4f1ea';fx.fillText(ch,0,cs*.04);fx.restore()};
+   half(u>0?nc:oc,true,1);half(u>=1?nc:oc,false,1);
+   if(u>0&&u<.5){fx.save();fx.fillStyle='#1f2228';const sy=1-2*u;fx.fillRect(cx-cw/2+2,mid-hh/2*sy,cw-4,hh/2*sy);fx.restore();half(oc,true,Math.max(.001,1-2*u))}
+   else if(u>=.5&&u<1){const sy=2*u-1;fx.save();fx.fillStyle='#1f2228';fx.fillRect(cx-cw/2+2,mid,cw-4,hh/2*sy);fx.restore();half(nc,false,Math.max(.001,sy))}
+   fx.fillStyle='rgba(0,0,0,.65)';fx.fillRect(cx-cw/2+2,mid-1,cw-4,2)}};
+ row(s.old,s.text,h/2+fr,ph,s.tn);row(s.old2??'',s.text2??'',h/2+fr*1.6+ph,ph2,s.tn+(s.delay2??.15));
+ fx.restore()},
+// city pin with a round flag badge that turns like a coin to each new owner (TXT-7 variant D); name and country line slide to the new text
+citybadge(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.lonlat,.3),[ox,oy]=s.off??[0,-130],bx=p[0]+ox,by=p[1]+oy,r=s.r??46,st=s.states;
+ let i=0;for(let j=0;j<st.length;j++)if(T>=st[j].t)i=j;const k=i>0?clamp((T-st[i].t)/.5):1,fl=i>0&&k<.5?st[i-1].flag:st[i].flag;
+ fx.save();fx.globalAlpha=L.o;fx.fillStyle='#fff';fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=10;fx.beginPath();fx.arc(p[0],p[1],Math.max(.1,8*obk((T-a)/.3)),0,7);fx.fill();
+ const ks=S5((T-a-.1)/.3);fx.strokeStyle='#fff';fx.lineWidth=3;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(p[0]+(bx-p[0])*ks,p[1]+(by+r+5-p[1])*ks);fx.stroke();fx.restore();
+ const e=obk((T-a-.2)/.4,1.8);if(T>a+.2){fx.save();fx.globalAlpha=L.o;fx.translate(bx,by);fx.scale(e*(i>0?Math.max(.03,Math.abs(Math.cos(k*Math.PI))):1),e);
+  fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=18;fx.shadowOffsetY=5;fx.fillStyle='#fff';fx.beginPath();fx.arc(0,0,r+5,0,7);fx.fill();fx.shadowColor='transparent';fx.shadowOffsetY=0;
+  fx.beginPath();fx.arc(0,0,r,0,7);fx.clip();badgeFlag(fl,r);fx.restore()}
+ const nx=bx+r+24,sz=s.size??58,ss=s.ssize??38,ka=clamp((T-a-.35)/.3);
+ const slide=(seq,yy,size,o)=>{let j=0;for(let q=0;q<seq.length;q++)if(T>=seq[q][0])j=q;const kk=j>0?S5((T-seq[j][0])/.35):1;
+  if(j>0&&kk<1)mtext(seq[j-1][1],nx,yy-kk*size*.6,size,{...o,align:'left',alpha:L.o*ka*(1-kk)});mtext(seq[j][1],nx,yy+(1-kk)*size*.6,size,{...o,align:'left',alpha:L.o*ka*kk})};
+ fx.save();fx.beginPath();fx.rect(nx-10,by-sz*1.05,900,sz*2.2+ss);fx.clip();
+ slide(s.names,by-ss*.45,sz,{weight:900,ls:3});slide(st.map(q=>[q.t,q.sub]),by+sz*.55,ss,{weight:800,color:'gold',ls:3});fx.restore()},
 });
 
 // ---------- motion blur: average sub-frames over a 180-degree shutter when the camera or a slam moves fast ----------
-const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo']);
+const SH=.5/(P.fps??30),FAST=new Set(['title','nslam','count','portrait','hero','stamp','rtag','year','cname','slam','photo','bigyear','xcard','flapcard','citybadge']);
 const OUTC=document.getElementById('out'),OUT=OUTC.getContext('2d'),TMPC=document.createElement('canvas');TMPC.width=1920;TMPC.height=1080;const TMP=TMPC.getContext('2d');
 function camDisp(T){if(!camAt)return 0;const A=camAt(T-SH/2),B=camAt(T+SH/2),vh=A.dist*.61,pts=[];for(const [dx,dy] of [[-.75,-.35],[0,-.35],[.75,-.35],[-.75,.4],[0,.4],[.75,.4],[0,0]])pts.push([A.lon+dx*vh*1.6/KX,A.lat+dy*vh]);
  setCam(A);const pa=pts.map(p=>proj(p[0],p[1]));setCam(B);const pb=pts.map(p=>proj(p[0],p[1]));let m=0;pa.forEach((p,i)=>{const d=Math.hypot(p[0]-pb[i][0],p[1]-pb[i][1]);if(isFinite(d))m=Math.max(m,d)});return m}

@@ -28,16 +28,17 @@ BOX = [14.0, 48.9, 28.7, 56.2]                    # one flag box for every Polan
 WROCLAW, LWOW, WARSAW, WILNO, KRAKOW = [17.03, 51.11], [24.03, 49.84], [21.01, 52.23], [25.28, 54.69], [19.94, 50.06]
 OXBLOOD, GOLD = '#7d2621', '#d4af37'
 FA = .74                                          # flag opacity: terrain stays visible
-END = 47.3                                        # the map empties after "For one hundred and twenty-three years"
+END = W('but') + 1.2                              # the 1945 map clears after "But"; the period grade takes over
 S = []
-# 1. Poland 1938 in its flag (MAP-2), year tag (TXT-4)
+# 1. pre-war Poland in its flag (MAP-2). The year is shown only while it is spoken (TXT-4b), no year tag that stays.
 S.append({'type': 'zflag2', 'names': ['pl38'], 'flag': 'pl', 'box': BOX, 'alpha': FA, 't': [W('1945') + .05, W('cut') - .001], 'reveal': 'circle', 'dur': 1.1, 'fout': .01})
-S.append({'type': 'ytag', 'text': '1938', 'to': {'t': W('added'), 'text': '1945'}, 't': [W('1945') + .4, W('But') - .1], 'yeartag': True})
-# 2. "Not its army. Not its government." - cities blink, no labels
-S.append({'type': 'network', 'points': [WARSAW, KRAKOW, LWOW, WILNO], 'hub': 0, 'lines': False, 'color': '#ffffff', 'r': 7, 'step': .35, 't': [W('not') - .1, W('the', 1) + .3]})
+S.append({'type': 'bigyear', 'text': '1945', 'xy': [700, 600], 'size': 180, 't': [W('1945') - .05, W('moved') + .45]})
+# 2. "Not its army. Not its government." - each word on a card, struck out as it is said (TXT-9)
+S.append({'type': 'xcard', 'icon': 'swords', 'text': 'ARMY', 'xy': [560, 865], 'size': 64, 'strike': W('army') + .3, 't': [W('not', 1) - .05, W('the', 1) - .05]})
+S.append({'type': 'xcard', 'icon': 'account_balance', 'text': 'GOVERNMENT', 'xy': [1260, 865], 'size': 64, 'strike': W('government') + .5, 't': [W('not', 2) - .05, W('the', 1) - .05]})
 # 3. TXT-1 key slam
 S.append({'type': 'nslam', 'text': 'THE COUNTRY ITSELF', 'size': 116, 'xy': [960, 880], 'glow': 'rgba(255,255,255,.18)', 'from': 2.2, 't': [W('the', 1), W('almost') - .2]})
-# 4. MAP-4: the cut. new eastern border draws north -> south, the 1938 piece splits, the east takes the Soviet colour, MAP-5 gold ghost stays
+# 4. MAP-4: the cut. new eastern border draws north -> south, the pre-war piece splits, the east takes the Soviet colour, MAP-5 gold ghost stays
 cut = W('cut')
 S.append({'type': 'pline', 'line': 'cut_east', 't': [W('east') - .3, W('west', 1) + .8], 'draw': .95, 'width': 4, 'color': '#ffffff', 'glow': 8, 'casing': .65, 'cw': 5})
 S.append({'type': 'zflag2', 'names': ['pl_kept'], 'flag': 'pl', 'box': BOX, 'alpha': FA, 't': [cut, END], 'reveal': 'cut', 'edge': None, 'fout': 1.0, 'alphaAt': CLOSE})
@@ -47,33 +48,42 @@ S.append({'type': 'zfill', 'names': ['pl38'], 'alpha': 0, 'edge': GOLD, 'ew': 3,
 S.append({'type': 'maptext', 'text': 'SOVIET UNION', 'lonlat': [27.3, 52.9], 'size': .44, 'color': '#f4e3e0', 't': [cut + .5, W('centre') - .3], 'step': .03})
 # 5. the west is added: former German land fills from the old border westwards
 S.append({'type': 'zflag2', 'names': ['pl_gained'], 'flag': 'pl', 'box': BOX, 'alpha': FA, 'alphaAt': CLOSE, 't': [W('new') + .1, END], 'reveal': 'wipe', 'from': 'east', 'dur': 1.5, 'edge': None, 'fout': 1.0})
-S.append({'type': 'zfill', 'names': ['pl45'], 'alpha': 0, 'edge': '#ffffff', 'ew': 2.5, 'glow': 6, 't': [W('west', 1) - .2, END], 'fin': .5, 'fout': 1.0})
+S.append({'type': 'zfill', 'names': ['pl45'], 'alpha': 0, 'edge': '#ffffff', 'ew': 2.5, 'glow': 6, 't': [W('west', 1) - .2, W('but') - .25], 'fin': .5, 'fout': .05})
 # 6. MAP-7 centre shift + counter (TXT-5 family): 230 km measured, shown as "200+ KM" to match "about two hundred kilometres"
 S.append({'type': 'shift', 'from': C38, 'to': C45, 't': [W('centre') - .2, W('millions') + .3], 'move': 1.4, 'mdelay': .2, 'label': '{n}+ KM',
           'countMove': 200, 'size': 72, 'lift': 80})
-# 7. MAP-6 people flows (no numbers on screen: estimates differ, facts.md F)
-S.append({'type': 'flow', 't': [W('millions') - .1, W('breslau') + .2], 'color': '#ffd21e', 'width': 5, 'step': .22, 'draw': 1.2,
-          'paths': [[LWOW, WROCLAW, .18], [WILNO, [18.65, 54.35], -.12], [[23.83, 53.68], [15.2, 53.35], -.1]]})
-S.append({'type': 'flow', 't': [W('millions') + .3, W('breslau') + .2], 'color': '#e8ecf2', 'width': 5, 'step': .22, 'draw': 1.2,
-          'paths': [[[17.3, 50.9], [13.6, 51.1], -.15], [[16.6, 54.1], [12.9, 53.7], .15], [[20.5, 53.8], [13.9, 52.7], .12]]})
-# 8./9. TXT-7 renames
-S.append({'type': 'rename', 'lonlat': WROCLAW, 'old': 'BRESLAU', 'strike': W('became'), 'tn': W('vrotswaf'), 'text': 'WROCŁAW',
-          't': [W('breslau') - .1, W('and', 2) + .2], 'off': [70, -190]})
-S.append({'type': 'mapswap', 'lonlat': LWOW, 'old': 'LWÓW', 'tn': W('lviv'), 'text': 'LVIV', 'sub': 'UKRAINE, TODAY', 'size': .3, 'ssize': .22,
-          't': [W('lvoof') + .1, W('how') - .1]})
+# 7. MAP-6b people: Poles from the lost east into the new west (gold), Germans out to the west (white). No numbers: estimates differ (facts.md F)
+S.append({'type': 'crowd', 't': [W('millions') - .1, W('breslau') + .1], 'size': 42, 'gap': .17, 'speed': .5, 'groups': [
+    {'color': '#ffd21e', 'label': {'text': 'POLES', 'll': [24.2, 50.75]},
+     'paths': [[LWOW, WROCLAW, .18], [WILNO, [18.65, 54.35], -.12], [[23.83, 53.68], [15.2, 53.35], -.1]]},
+    {'color': '#eef1f5', 'delay': .35, 'label': {'text': 'GERMANS', 'll': [13.4, 52.25]},
+     'paths': [[[17.3, 50.9], [13.6, 51.1], -.15], [[16.6, 54.1], [12.9, 53.7], .15], [[20.5, 53.8], [13.9, 52.7], .12]]}]})
+# 8. Breslau -> Wroclaw (TXT-7 C): the city's town hall about 1900 (public domain photochrom) with a split-flap name plate that flips to the Polish name
+S.append({'type': 'flapcard', 'img': 'breslau_1900.jpg', 'crop': [0, .05, .85, .88], 'xy': [1420, 395], 'w': 400, 'lonlat': WROCLAW, 'from': 200, 'rot': 2,
+          'old': 'BRESLAU', 'text': 'WROCŁAW', 'old2': 'GERMANY', 'text2': 'POLAND', 'tn': W('became') + .2, 't': [W('breslau') - .15, W('and', 2) + .15]})
+# 9. Lwow -> Soviet Union -> Lviv, Ukraine (TXT-7 D): flag badge turns at each owner, name slides at "Lviv"
+S.append({'type': 'citybadge', 'lonlat': LWOW, 'off': [0, -140], 'r': 46, 'size': 60, 'ssize': 38, 't': [W('lvoof') - .15, W('how') - .15],
+          'states': [{'t': W('lvoof') - .15, 'flag': 'pl', 'sub': 'POLAND'}, {'t': W('soviet'), 'flag': 'su', 'sub': 'SOVIET UNION'}, {'t': W('lviv') - .05, 'flag': 'ua', 'sub': 'UKRAINE'}],
+          'names': [[W('lvoof') - .15, 'LWÓW'], [W('lviv'), 'LVIV']]})
 # 10. TXT-8 question over the wide top-down view
 S.append({'type': 'title', 'lines': [['HOW DO YOU MOVE', 92, '#ffffff'], ['A COUNTRY?', 112, 'gold']], 'xy': [960, 190], 't': [W('how'), W('it', 2) - .1], 'from': .5, 'stagger': .2})
-# 11. Yalta photo (public domain, US Army Signal Corps) + the Curzon line along the Bug (MAP-1, camera tracks its head: CAM-5)
-S.append({'type': 'photo', 'img': 'yalta_big3.jpg', 'crop': [.15, .31, .93, .95], 'xy': [560, 500], 'w': 760, 'rot': -2.5, 'caption': 'YALTA, FEBRUARY 1945', 'csize': 40,
-          'filter': 'saturate(.75) contrast(1.05)', 't': [W('it', 2), W('line') - .1]})
+# 11. Yalta photo (public domain, US Army Signal Corps), names under the three men + the Curzon line along the Bug (MAP-1, camera tracks its head: CAM-5)
+S.append({'type': 'photo', 'img': 'yalta_big3.jpg', 'crop': [.15, .31, .93, .95], 'xy': [600, 470], 'w': 920, 'rot': -2.5, 'csize': 36,
+          'names': [['CHURCHILL', .17], ['ROOSEVELT', .5], ['STALIN', .83]], 'filter': 'saturate(.75) contrast(1.05)', 't': [W('it', 2), W('line') - .1]})
 cz0 = W('line') - .15
 S.append({'type': 'pline', 'line': 'curzon_bug', 't': [cz0, END], 'draw': 2.4, 'width': 6, 'color': '#ffd21e', 'glow': 10, 'casing': .65, 'cw': 5, 'fout': 1.0})
-S.append({'type': 'leader', 'lonlat': [23.62, 51.55], 'text': 'CURZON LINE', 'sub': '1919', 'ssize': 46, 'size': 62, 'h': 150, 'dx': -60, 't': [W('british') - .2, W('but') + .2]})
-# 12./13. TRN-2 time jump: period grade, the map empties, counter
+S.append({'type': 'leader', 'lonlat': [23.62, 51.55], 'text': 'CURZON LINE', 'sub': '1919', 'subAt': W('1919'), 'ssize': 46, 'size': 62, 'h': 150, 'dx': -60, 't': [W('british') - .2, W('but') + .2]})
+# 12. "...the first time Poland was redrawn": period grade (TRN-2); the 1945 outline is erased back along its edge
+ring45 = max(D['zones']['pl45'], key=len)
 S.append({'type': 'grade', 't': [W('but') - .3, 60], 'sat': .5, 'sepia': .3, 'bright': .8, 'fade': 1.2})
-S.append({'type': 'count', 'count': {'from': 0, 'to': 123, 't': W('one'), 'dur': 1.0}, 'raw': True, 'size': 190, 'label': 'YEARS  ·  1795 – 1918', 'lsize': 52,
-          'xy': [960, 500], 't': [W('for') - .05, 52.0]})
-LAYER = {'ytag': 2, 'nslam': 2, 'rename': 2, 'mapswap': 2, 'maptext': 2, 'title': 2, 'leader': 2, 'count': 2, 'photo': 3, 'shift': 1, 'flow': 1, 'network': 1}
+S.append({'type': 'pline', 'path': ring45, 't': [W('but') - .3, W('redrawn') + 1.6], 'draw': .01, 'erase': W('redrawn') - .15, 'edur': 1.3,
+          'width': 2.5, 'color': '#ffffff', 'glow': 6, 'casing': .35, 'cw': 2.5, 'fout': .1})
+# 13. "For 123 years, there was no independent Poland at all": counter, then the name POLAND on the map loses its letters one by one
+S.append({'type': 'count', 'count': {'from': 0, 'to': 123, 't': W('one'), 'dur': 1.0}, 'raw': True, 'size': 190, 'label': 'YEARS', 'lsize': 56,
+          'xy': [960, 330], 't': [W('for') - .05, 52.0]})
+S.append({'type': 'maptext', 'text': 'POLAND', 'lonlat': [19.4, 51.3], 'size': 1.3, 'color': '#efe9da', 'step': .06, 'out': W('at') + .05, 'ostep': .1, 'oorder': [3, 0, 5, 1, 4, 2],
+          't': [W('independent') - .1, 52.0]})
+LAYER = {'bigyear': 2, 'xcard': 2, 'nslam': 2, 'citybadge': 2, 'maptext': 2, 'title': 2, 'leader': 2, 'count': 2, 'photo': 3, 'flapcard': 3, 'shift': 1, 'crowd': 1}
 S.sort(key=lambda s: LAYER.get(s['type'], 0))          # draw order: map fills, then lines and markers, then text and photos on top
 P['scenes'] = S
 
@@ -95,11 +105,11 @@ P['cam2'] = {'start': {'lon': 14.6, 'lat': 51.0, 'dist': 12.5, 'pitch': 38, 'hea
   'follow': [{'a': cz0, 'b': cz0 + 2.9, 't0': cz0, 'dur': 2.4, 'lead': .02, 'path': D['lines']['curzon_bug'][::4]}]}
 
 # ---------- cue sheet (style guide: 15-25 sounds/min, one sound per real event, nothing for decoration) ----------
-ev = [('boom', W('1945'), -6), ('flag', W('1945') + .1, -6), ('slam', W('the', 1), -3), ('whoosh_soft', W('almost') - .3, -2),
-      ('hit', cut, -2), ('revswell', W('new'), -6), ('marker', W('centre') - .1, -6),
+ev = [('boom', W('1945'), -6), ('swipe', W('army') + .3, -8), ('swipe', W('government') + .5, -8), ('slam', W('the', 1), -3), ('whoosh_soft', W('almost') - .3, -2),
+      ('hit', cut, -2), ('revswell', W('new'), -6),
       ('tick', W('centre') + .15, -4), ('tick', W('centre') + .65, -4), ('tick', W('centre') + 1.15, -4),
-      ('whoosh_fast', W('breslau') - .2, -4), ('paper', W('became'), -4), ('typing', W('vrotswaf'), -8),
-      ('whoosh_big', W('lvoof') + .2, -6), ('paper', W('went'), -4), ('typing', W('lviv'), -8),
+      ('whoosh_fast', W('breslau') - .2, -4), ('shutter', W('breslau') + .05, -8), ('typing', W('became') + .2, -8),
+      ('whoosh_big', W('lvoof') + .2, -6), ('pop', W('soviet'), -8), ('pop', W('lviv') - .05, -8),
       ('hit', W('how'), -6), ('shutter', W('it', 2), -6), ('marker', cz0, -4), ('riser', W('but') - .2, -6), ('boom', W('at'), -1)]
 P['audio'] = {'vo': 'vo.wav', 'vo_start': 0.0, 'vo_gaps': [], 'auto_sfx': False,
               'events': [{'sfx': n, 't': round(t, 3), 'gain': g, 'align': 'peak' if n.startswith('whoosh') or n == 'riser' else 'start'} for n, t, g in ev]}

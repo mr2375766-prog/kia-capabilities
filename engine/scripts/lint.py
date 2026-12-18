@@ -43,11 +43,17 @@ def smallest(s):
     if t in ('nslam', 'bubble', 'measure'): return z or {'nslam': 150, 'bubble': 46, 'measure': 56}[t]
     if t == 'ytag': z = z or 58; return z * .66 if s.get('label') else z
     if t == 'rename': return min(s.get('osize') or 52, z or 78, (s.get('ssize') or 40) if s.get('sub') else 999)
-    if t == 'photo': return (s.get('csize') or 40) if s.get('caption') else None
+    if t == 'photo': return (s.get('csize') or 40) if s.get('caption') or s.get('names') else None
     if t == 'shift': return (z or 72) if s.get('label') else None
     if t == 'flow': return (s['label'].get('size') or 44) if s.get('label') else None
+    if t == 'bigyear': return z or 170
+    if t == 'xcard': return z or 52
+    if t == 'crowd': return min([(g['label'].get('size') or 42) for g in s.get('groups', []) if g.get('label')] or [None]) if any(g.get('label') for g in s.get('groups', [])) else None
+    if t == 'flapcard': return min((s.get('plate') or 84) * .62, (s.get('plate2') or 60) * .62 if s.get('old2') else 999)
+    if t == 'citybadge': return min(z or 58, s.get('ssize') or 38)
     return None
-TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon', 'ytag', 'rename', 'photo', 'shift', 'flow', 'mapswap')
+TEXT = ('nslam', 'maptext', 'leader', 'rtag', 'count', 'lower3', 'title', 'stamp', 'bubble', 'pills', 'measure', 'icon', 'ytag', 'rename', 'photo', 'shift', 'flow', 'mapswap',
+        'bigyear', 'xcard', 'crowd', 'flapcard', 'citybadge')
 small = [(t0(s), s['type'], round(smallest(s))) for s in SC if s['type'] in TEXT and smallest(s) and smallest(s) < 36]
 add(not small, 'all text >= 36 px', f'{len(small)} scenes under 36 px' + (': ' + ', '.join(f'{t:.0f}s {k} {z}px' for t, k, z in small[:8]) + (' ...' if len(small) > 8 else '') if small else ''))
 txt = [s for s in SC if s['type'] in TEXT and s['type'] != 'icon' and not s.get('yeartag') and s['type'] != 'ytag' and (smallest(s) is not None or s['type'] in ('nslam', 'title', 'count', 'rtag', 'maptext', 'mapswap'))]

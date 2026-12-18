@@ -14,19 +14,19 @@ Historical borders are gold; today's borders, when shown for reference, are a th
 
 | # | Narration | Picture | Text | Sound |
 |---|---|---|---|---|
-| 1 | **In 1945, a country moved.** | Frame 0 already on the map: Europe, low oblique (CAM-3) gliding east over Germany toward Poland; Poland 1938 lit in its flag (MAP-2) | year tag 1938 (TXT-4) | low drone, music starts |
-| 2 | Not its army. Not its government. | camera keeps gliding; cities blink as points (Warsaw, Lwów, Wilno) | — | — |
+| 1 | **In 1945, a country moved.** | Frame 0 already on the map: Europe, low oblique (CAM-3) gliding east over Germany toward Poland; pre-war Poland lit in its flag (MAP-2) | big "1945" only while it is spoken (TXT-4b), no year tag that stays | boom, music starts |
+| 2 | Not its army. Not its government. | camera keeps gliding | two cards (TXT-9): ARMY, then GOVERNMENT, each struck out as it is said | soft swipe on each strike |
 | 3 | **The country itself.** | quick push-in (CAM-6) | key slam "THE COUNTRY ITSELF" (TXT-1) | one hit |
 | 4 | Almost half of its land, in the east, was cut away… | pull out to wide (CAM-7). The east (lost lands) breaks off and turns Soviet oxblood (MAP-4); gold 1938 border stays as a ghost (MAP-5) | — | low crack/impact |
-| 5 | …new land was added in the west… | the former German lands fill in from the west edge (MAP-4, west side) | year tag 1945 replaces 1938 | soft swell |
+| 5 | …new land was added in the west… | the former German lands fill in from the west edge (MAP-4, west side) | — | soft swell |
 | 6 | **…and its centre slid about two hundred kilometres west.** | centre-point marker travels west with a measuring line (MAP-7) | counter "≈200 KM" (TXT-5) | short ticks (≤1 s) |
-| 7 | Millions of people were forced to follow it. | thin people-flows stream east→west and west-out (MAP-6), calm camera | — | quiet; music only |
-| 8 | Breslau, a German city, became Polish **Wrocław**. | orbit around Wrocław (CAM-4) | rename: BRESLAU → WROCŁAW (TXT-7) | soft paper/type |
-| 9 | And Polish Lwów went to the Soviet Union. Today it's **Lviv**, in Ukraine. | fly-to east (TRN-1) | rename: LWÓW → LVIV (TXT-7) | whoosh (soft) |
+| 7 | Millions of people were forced to follow it. | walking figures stream along the routes (MAP-6b): Poles from the lost east into the new west (gold), Germans out to the west (white), calm camera | labels POLES / GERMANS | quiet; music only |
+| 8 | Breslau, a German city, became Polish **Wrocław**. | orbit around Wrocław (CAM-4); card with the town hall photochrom (about 1900, public domain) tied to the city | split-flap plate BRESLAU / GERMANY → WROCŁAW / POLAND (TXT-7 C) | shutter, flap clatter |
+| 9 | And Polish Lwów went to the Soviet Union. Today it's **Lviv**, in Ukraine. | fly-to east (TRN-1); city pin with a round flag badge that turns Poland → Soviet Union → Ukraine | LWÓW → LVIV, country line POLAND → SOVIET UNION → UKRAINE (TXT-7 D) | whoosh, pop on each turn |
 | 10 | **How do you move an entire country?** | wide top-down (CAM-1), both borders visible: gold 1938 ghost + white 1945 | question, 2 lines white/yellow (TXT-8): HOW DO YOU MOVE / A COUNTRY? | music lift |
-| 11 | It took three of the most powerful men on Earth… and a line the British had drawn in 1919. | Curzon Line draws itself north→south (MAP-1, CAM-5 tracks its head) | — | soft swell |
-| 12 | But this wasn't the first time Poland was redrawn. | dip to period grade (TRN-2) | — | riser |
-| 13 | **For 123 years, there was no independent Poland at all.** | the map empties: no independent Poland; year counter 1795 → 1918 | counter 123 YEARS (TXT-5) | hit, then silence 0.5 s |
+| 11 | It took three of the most powerful men on Earth… and a line the British had drawn in 1919. | Yalta photo with the three names; Curzon Line draws itself north→south (MAP-1, CAM-5 tracks its head) | CURZON LINE label; "1919" only when it is said | shutter, marker |
+| 12 | But this wasn't the first time Poland was redrawn. | dip to period grade (TRN-2); the 1945 outline is erased back along its edge | — | riser |
+| 13 | **For 123 years, there was no independent Poland at all.** | the map stays empty; the word POLAND appears on the map at "Poland" and loses its letters at "at all" | counter 123 YEARS (TXT-5), no dates on screen | boom |
 
 ≈ 100 words, ≈ 36 s. The question is asked at ≈ 0:14 (America asked it at ≈ 0:39).
 Open loops: "three men + a 1919 line" (paid off in chapter 6), "123 years" (chapters 2–4), "how" (whole video). The last line of the video answers line 1.
