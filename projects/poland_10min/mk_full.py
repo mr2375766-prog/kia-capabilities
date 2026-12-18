@@ -1103,7 +1103,7 @@ H.update(moves=moves, punch=H.get('punch', []) + PU, shake=H.get('shake', []) + 
 LAYER = {'grade': 0, 'zflag2': 0, 'zfill': 0, 'ghost': 0, 'spot': 1, 'pline': 1, 'route2': 1, 'flow': 1, 'crowd': 1, 'shift': 1, 'maptext': 1, 'swords': 1, 'xmark': 2.2, 'clouds': 5.5,
          'carrow': 2, 'leader': 2, 'icon': 2, 'citybadge': 2, 'fchip': 2, 'rename': 2, 'mapswap': 2,
          'bigyear': 3, 'title': 3, 'nslam': 3, 'count': 3, 'pills': 3, 'lower3': 3, 'ccard': 4.5, 'stamp': 3, 'rtag': 3, 'ytag': 3, 'xcard': 3, 'ptile': 3,
-         'gfill': 0, 'crack': 1, 'silo': 1, 'kb': 2.9, 'ntext': 3, 'roll': 3, 'donut': 3,
+         'gfill': 0, 'crack': 1, 'silo': 1, 'kb': 2.9, 'ntext': 3, 'roll': 3, 'plate': 3, 'bartext': 2.5, 'donut': 3,
          'photo': 4, 'flapcard': 4, 'portrait': 4, 'scrawl': 4, 'vignette': 5, 'flash': 5, 'endcard': 6}
 allsc = hook_scenes + sc
 allsc.sort(key=lambda s: LAYER.get(s['type'], 2))

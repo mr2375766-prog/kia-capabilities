@@ -641,7 +641,11 @@ photo(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.i
  fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f2efe8';fx.fillRect(-w/2-fr,-h/2-fr,w+fr*2,h+fr*2+(s.caption||s.names?(s.csize??40)*1.7:0));fx.shadowColor='transparent';
  fx.filter=s.filter??'grayscale(1) contrast(1.08)';fx.drawImage(img,img.width*cr[0],img.height*cr[1],sw,sh,-w/2,-h/2,w,h);fx.filter='none';
  if(s.caption)mtext(s.caption,0,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:3,alpha:clamp((T-a-.35)/.3)});
- for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});fx.restore()},
+ for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});
+ if(s.xat!=null&&T>s.xat){const k0=S5((T-s.xat)/.25),k1=S5((T-s.xat)/.2),k2=S5((T-s.xat-.16)/.2),xc=s.xcolor??'#ff3341',q=.36;fx.fillStyle=`rgba(0,0,0,${(.42*k0).toFixed(3)})`;fx.fillRect(-w/2,-h/2,w,h);
+  fx.lineCap='round';fx.lineWidth=w*.045;fx.strokeStyle=xc;fx.shadowColor=xc;fx.shadowBlur=18;const r=Math.min(w,h)*q;
+  fx.beginPath();fx.moveTo(-r,-r);fx.lineTo(-r+2*r*k1,-r+2*r*k1);fx.stroke();if(k2>0){fx.beginPath();fx.moveTo(r,-r);fx.lineTo(r-2*r*k2,-r+2*r*k2);fx.stroke()}fx.shadowBlur=0}
+ fx.restore()},
 // TXT-4b spoken year: big digits rise one by one out of a mask, a thin gold rule grows under them, and they leave upwards.
 // Shown only while the year is spoken (no year tag that stays on screen).
 bigyear(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const [x,y]=s.xy??[960,470],sz=s.size??170,str=String(s.text),st=s.stagger??.06,col=s.color??'#fff';
@@ -843,6 +847,50 @@ roll(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const K=s.keys,rd=s
   for(const [d,oy] of [[dk,-frac*h],[(dk+1)%10,h-frac*h]]){if(Math.abs(oy)>h*1.1)continue;const al=1-Math.min(1,Math.abs(oy)/h)*.85;fx.globalAlpha=ga*al;
    fx.shadowColor=s.glow??(pan?hex(s.accent??'#ffd21e',.75):'rgba(255,255,255,.9)');fx.shadowBlur=sz*(pan?.22:.32);fx.fillStyle=s.color??'#ffffff';fx.fillText(String(d),cx,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.12;fx.fillText(String(d),cx,oy)}}
  fx.restore();if(s.sub){fx.globalAlpha=L.o*S5((T-a-.25)/.35);fx.font=`800 ${s.ssize??40}px M`;fx.letterSpacing='6px';fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=12;fx.fillStyle=s.subColor??'#ffd21e';fx.fillText(s.sub,0,(pan?bot+(s.lpos=='bottom'?58:10):h*.62)+(s.ssize??40)*.7)}
+ fx.restore()},
+// REDRAWN plate (user liked the date panel): a glass plate wipes open from its accent bar, a small label,
+// then each letter of the line rolls up odometer-style into place, with a timeline ruler sliding underneath.
+plate(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,s.fout??.4);if(!L)return;const [x,y]=s.xy??[960,860],sz=s.size??92,ac=s.accent??'#ff4655',st=s.stagger??.04,rd=s.rd??.42;
+ fx.save();fx.font=`900 ${sz}px M`;fx.letterSpacing='0px';const ls=sz*.05,ch=[...s.text],ws=ch.map(c=>fx.measureText(c).width),W=ws.reduce((p,q)=>p+q+ls,-ls),h=sz*1.1;
+ let lw=0;if(s.label){fx.font=`800 ${s.lsize??34}px M`;fx.letterSpacing='5px';lw=fx.measureText(s.label).width}
+ const pw=Math.max(W+120,lw+90),top=-h*.5-(s.label?60:16),bot=h*.5+50,e=obk(clamp((T-a)/.45),1.4),wo=S5((T-a)/.42);
+ fx.translate(x+(1-e)*(s.from??-70),y);if(s.skew)fx.transform(1,0,s.skew,1,0,0);fx.globalAlpha=L.o*clamp((T-a)/.25);
+ const pl=-pw/2,cw=Math.max(8,pw*wo);fx.save();fx.beginPath();fx.rect(pl-30,top-40,cw+60,bot-top+80);fx.clip();
+ fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=24;fx.fillStyle=s.plate??'rgba(10,12,17,.76)';fx.beginPath();fx.roundRect(pl,top,pw,bot-top,14);fx.fill();fx.shadowBlur=0;
+ const sh=fx.createLinearGradient(0,top,0,top+(bot-top)*.5);sh.addColorStop(0,'rgba(255,255,255,.10)');sh.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=sh;fx.beginPath();fx.roundRect(pl,top,pw,(bot-top)*.5,[14,14,0,0]);fx.fill();
+ fx.strokeStyle=hex(ac,.6);fx.lineWidth=1.5;fx.beginPath();fx.roundRect(pl,top,pw,bot-top,14);fx.stroke();
+ if(s.label){fx.font=`800 ${s.lsize??34}px M`;fx.letterSpacing='5px';fx.textAlign='center';fx.textBaseline='middle';fx.globalAlpha=L.o*S5((T-a-.2)/.3);fx.fillStyle=ac;fx.fillText(s.label,6,top+33);fx.globalAlpha=L.o}
+ const ry=h*.5+12,sp=s.tick??12,half=pw/2-24,v=(s.travel??60)*(1-Math.exp(-(T-a)*2.2));fx.save();fx.beginPath();fx.rect(-half,ry-4,2*half,34);fx.clip();
+ for(let yy=Math.floor(v)-Math.ceil(half/sp)-1;yy<=Math.floor(v)+Math.ceil(half/sp)+1;yy++){const xx=(yy-v)*sp,al=Math.max(0,1-Math.abs(xx)/half);const th=yy%10==0?24:yy%5==0?15:8;
+  fx.strokeStyle=`rgba(255,255,255,${(al*.85).toFixed(3)})`;fx.lineWidth=yy%10==0?2.5:1.5;fx.beginPath();fx.moveTo(xx,ry+28-th);fx.lineTo(xx,ry+28);fx.stroke()}
+ fx.restore();fx.fillStyle=ac;fx.beginPath();fx.moveTo(-7,ry-2);fx.lineTo(7,ry-2);fx.lineTo(0,ry+9);fx.closePath();fx.fill();fx.fillRect(-1,ry+6,2,24);fx.restore();
+ fx.fillStyle=ac;fx.shadowColor=ac;fx.shadowBlur=10;fx.beginPath();fx.roundRect(pl,top+12,6,bot-top-24,3);fx.fill();fx.shadowBlur=0;
+ fx.font=`900 ${sz}px M`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';fx.save();fx.beginPath();fx.rect(-W/2-20,-h*.5,W+40,h);fx.clip();
+ const AZ='ABCDEFGHIJKLMNOPRSTUVWYZ',ga=fx.globalAlpha,N=s.steps??4;let cx=-W/2;
+ ch.forEach((c,i)=>{const u=clamp((T-a-.25-i*st)/rd),x0=cx+ws[i]/2;cx+=ws[i]+ls;if(u<=0||c==' ')return;
+  const seq=[];for(let k=0;k<N;k++)seq.push(AZ[Math.floor(Math.abs(nz(i*7.3+k*3.1+(s.seed??1)))*AZ.length)%AZ.length]);seq.push(c);
+  const p=S5(u)*N,k0=Math.min(N,Math.floor(p)),fr=k0>=N?0:p-k0;
+  for(const [g,oy] of [[seq[k0],-fr*h],[seq[Math.min(N,k0+1)],h-fr*h]]){if(oy>h*1.05||(fr==0&&oy>0))continue;fx.globalAlpha=ga*(1-Math.min(1,Math.abs(oy)/h)*.85);
+   fx.shadowColor=s.glow??hex(ac,.7);fx.shadowBlur=sz*.2;fx.fillStyle=s.color??'#ffffff';fx.fillText(g,x0,oy);fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=sz*.1;fx.fillText(g,x0,oy)}});
+ fx.restore();fx.restore()},
+// BAR-WIPE line: an accent bar shoots across, then pulls away and leaves the line on a dark strip behind it;
+// a small label lifts in above. Optional rot (along a border) and lonlat anchor. Exit: the strip folds back the other way.
+bartext(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let x,y;if(s.lonlat){const p=proj(...s.lonlat,.05);x=p[0]+(s.off??[0,0])[0];y=p[1]+(s.off??[0,0])[1]}else [x,y]=s.xy??[960,540];
+ const sz=s.size??64,ac=s.accent??'#ff4655',pad=sz*.38;fx.save();fx.translate(x,y);if(s.rot)fx.rotate(s.rot*Math.PI/180);
+ fx.font=`900 ${sz}px M`;fx.letterSpacing=`${Math.round(sz*.06)}px`;const W=fx.measureText(s.text).width,Wb=W+pad*2,h=sz*1.32,x0=-Wb/2,y0=-h/2;
+ const g1=S5((T-a)/.26),g2=S5((T-a-.24)/.3),q=S5((T-(b-(s.fout??.35)))/(s.fout??.35)),dir=s.dir??1;
+ const vis0=x0+Wb*(dir>0?0:1-g2),vis1=dir>0?x0+Wb*g2:x0+Wb,c0=vis0,c1=dir>0?vis1-(vis1-vis0)*q:vis1;const cl=dir>0?c0+(c1-c0)*0:c0+(c1-c0)*q;
+ // revealed strip + text
+ const r0=dir>0?x0:x0+Wb*(1-g2),r1=dir>0?x0+Wb*g2*(1-q):x0+Wb-(Wb*g2)*q;
+ if(r1>r0+1){fx.save();fx.beginPath();fx.rect(r0,y0-4,r1-r0,h+8);fx.clip();
+  fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=20;fx.fillStyle=s.plate??'rgba(10,12,17,.78)';fx.fillRect(x0,y0,Wb,h);fx.shadowBlur=0;
+  fx.fillStyle=ac;fx.fillRect(x0,y0+h-5,Wb,5);
+  fx.textAlign='center';fx.textBaseline='middle';fx.font=`900 ${sz}px M`;fx.fillStyle=s.color??'#ffffff';fx.shadowColor='rgba(0,0,0,.45)';fx.shadowBlur=8;fx.fillText(s.text,0,sz*.04);fx.restore()}
+ // the bar
+ const b0=dir>0?x0+Wb*g2:x0,b1=dir>0?x0+Wb*g1:x0+Wb*(1-g2)+(Wb*(g1-g2))*0;const bl=dir>0?b0:x0+Wb*(1-g1),br=dir>0?b1:x0+Wb*(1-g2);
+ if(br>bl+.5&&g2<1){fx.fillStyle=ac;fx.shadowColor=ac;fx.shadowBlur=14;fx.fillRect(bl,y0,br-bl,h);fx.shadowBlur=0}
+ if(s.label){const k=S5((T-a-.42)/.3)*(1-q);if(k>0){fx.globalAlpha=k;fx.font=`800 ${s.lsize??30}px M`;fx.letterSpacing='5px';fx.textAlign=s.lalign??'left';fx.textBaseline='bottom';
+  fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=10;fx.fillStyle=s.lcolor??ac;fx.fillText(s.label,s.lalign=='center'?0:x0+2,y0-8+(1-k)*14);fx.globalAlpha=1}}
  fx.restore()},
 donut(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,.35);if(!L)return;let x,y;if(s.lonlat){const p=proj(...s.lonlat,.05);x=p[0]+(s.off??[0,0])[0];y=p[1]+(s.off??[0,0])[1]}else [x,y]=s.xy;
  const r=s.r??78,e=obk((T-a)/.45,1.8),k=S5((T-a-.25)/(s.dur??1.1)),pc=s.pct*k;fx.save();fx.translate(x,y);fx.scale(e,e);fx.globalAlpha=L.o;

@@ -39,8 +39,7 @@ y45 = W('1945'); mv = W('moved')
 add('clouds', 0, None, end=1.25)
 # references (France / Reisen / Aerial): muted base map, so the highlighted country is the only strong colour
 add('grade', 0, W('but') - .3, sat=.6, sepia=0, bright=.95, fade=.6)
-add('ntext', y45 - .1, W('not', 1) - .2, text='1945', xy=[250, 150], size=118, from_='big', glow='#8fd0ff', stagger=.04, fout=.3)
-S[-1]['from'] = 'big'; S[-1]['big'] = 3.4; S[-1]['hold'] = .28; del S[-1]['from_']
+add('roll', y45 - .15, W('not', 1) - .2, keys=[[y45 - .15, 1939], [y45 + .75, 1945]], rd=.8, xy=[60, 150], left=True, size=96, panel=True, label='WAR ENDS', accent='#8fd0ff')   # REDRAWN date panel (user liked it)
 add('flash', y45, None, alpha=.35)
 # 1938 Poland drops in as a flag (FILL-1)
 add('zflag2', y45 + .1, mv + 1.4, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='circle', dur=.9, fout=.5,
@@ -52,14 +51,11 @@ add('zflag2', mv + 1.25, W('almost') + .5, names=['pl45'], flag='pl', box=BOX, a
 add('zfill', mv + 1.25, W('almost') + .5, names=['pl45'], alpha=0, edge='#ffffff', ew=3, glow=16, fin=.3, fout=.5)
 # ---- B3 "Not its army. Not its government."  ICON-1 + ICON-2: huge icons slam from the lens, each gets a neon X
 na, ng = W('not', 1), W('not', 2)
-add('icon', na - .05, W('the', 1) - .05, glyph='swords', xy=[760, 520], size=120, big=True, color='#1b1d22', label='ARMY', lsize=46)
-add('xmark', W('army') + .25, W('the', 1) - .05, xy=[760, 520], size=104)
-add('icon', ng - .05, W('the', 1) - .05, glyph='account_balance', xy=[1160, 520], size=120, big=True, color='#1b1d22', label='GOVERNMENT', lsize=46)
-add('xmark', W('government') + .35, W('the', 1) - .05, xy=[1160, 520], size=104)
+add('photo', na - .05, W('the', 1) - .05, img='army_1939.jpg', crop=[0, .12, 1, 1], xy=[690, 500], w=520, rot=-3, caption='ARMY', csize=40, xat=W('army') + .2, **{'from': -170})
+add('photo', ng - .05, W('the', 1) - .05, img='gov_exile.jpg', crop=[0, .2, 1, .97], xy=[1250, 500], w=360, rot=2.5, caption='GOVERNMENT', csize=36, xat=W('government') + .3, **{'from': 170})
 add('vignette', na - .2, W('the', 1) + .2, strength=.55)
 # ---- B4 "The country itself."  TXT-A neon line from big + white pulse on the new border + flash
-add('ntext', W('the', 1) - .05, W('almost') - .25, text='THE COUNTRY ITSELF', xy=[960, 900], size=88, from_='big', glow='#ff2e45', stagger=.025, fout=.3)
-S[-1]['from'] = 'big'; S[-1]['big'] = 2.4; S[-1]['hold'] = .3; del S[-1]['from_']
+add('plate', W('the', 1) - .1, W('almost') - .2, text='THE COUNTRY ITSELF', label='WHAT MOVED', xy=[960, 880], size=84, accent='#ff4655')   # REDRAWN plate, letters roll in
 # ---- B5 "Almost half of its land, in the east, was cut away"  FILL-3 crack splits the pre-war country, the east turns Soviet
 al, cut = W('almost'), W('cut')
 add('zflag2', al - .1, cut + .02, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='fade', dur=.4, fout=.01)
@@ -67,22 +63,23 @@ add('crack', W('half') - .1, END - .6, path=D['lines']['cut_east'], draw=1.6, am
 add('zflag2', cut, END, names=['pl_kept'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH)
 add('zflag2', cut, END, names=['pl_lost'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH,
     to={'t': cut + .05, 'color': OXBLOOD, 'dur': .7, 'alpha': .85})
-add('ntext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[24.55, 51.7], rot=-83, size=50, glow='#ff6b5e', stagger=.03, fout=.3)   # written along the new border (Reisen style)
+add('bartext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[24.55, 51.7], rot=-83, size=42, accent='#c9433b')   # written along the new border (Reisen style)
 add('flash', cut, None, alpha=.25)
 # ---- B6 "new land was added in the west"  FILL-1 glossy sweep + ICON-1 plus badge
 add('zflag2', W('new') + .05, END, names=['pl_gained'], flag='pl', box=BOX, alpha=FA, reveal='wipe', **{'from': 'east'}, dur=1.0, edge=None, fout=1.0, alphaAt=QH)
 add('zfill', W('new') + .6, W('and', 1) + .4, names=['pl_gained'], alpha=0, edge='#ffffff', ew=3, glow=18, fin=.3, fout=.4)
-add('icon', W('added') - .1, W('and', 1) + .2, glyph='add', lonlat=[16.4, 52.5], size=62, big=True, color='#1f8a4c', label='ADDED', lsize=40)
+add('bartext', W('added') - .15, W('and', 1) + .3, text='ADDED', label='NEW LAND', lonlat=[16.4, 52.5], size=52, accent='#2fbf6a', dir=-1)
 add('zfill', W('west', 1) - .2, W('but') - .25, names=['pl45'], alpha=0, edge='#ffffff', ew=2.5, glow=6, fin=.5, fout=.05)
 # ---- B7 "its centre slid about two hundred kilometres west"  TXT-C fast counter riding the moving dot
-add('shift', W('centre') - .2, W('millions') + .2, **{'from': C38, 'to': C45}, move=1.3, mdelay=.25, label='{n} KM', countMove=200, size=92, lift=90, color='#7fdcff', lcolor='#ffffff', lglow='rgba(127,220,255,.4)')
+add('shift', W('centre') - .2, W('millions') + .2, **{'from': C38, 'to': C45}, move=1.3, mdelay=.25, label='', color='#7fdcff')
+add('roll', W('centre') - .25, W('millions') + .1, keys=[[W('centre') - .25, 0], [W('kilometres') + .1, 200]], rd=1.6, xy=[1860, 150], right=True, size=96, panel=True, label='KM WEST', accent='#7fdcff', enter='drop', lpos='bottom', skew=-.08)
 # ---- B8 "Millions of people were forced to follow it."  ICON-4 flows of people, TXT-A word
 add('crowd', W('millions') - .15, W('breslau') + .1, size=44, gap=.15, speed=.55, groups=[
     {'color': '#ff5a66', 'label': {'text': 'POLES', 'll': [24.2, 50.75]},
      'paths': [[LWOW, WROCLAW, .18], [WILNO, [18.65, 54.35], -.12], [[23.83, 53.68], [15.2, 53.35], -.1]]},
     {'color': '#eef1f5', 'delay': .3, 'label': {'text': 'GERMANS', 'll': [13.4, 52.25]},
      'paths': [[[17.3, 50.9], [13.6, 51.1], -.15], [[16.6, 54.1], [12.9, 53.7], .15], [[20.5, 53.8], [13.9, 52.7], .12]]}])
-add('scrawl', W('millions') - .05, W('breslau') - .4, text='millions of people', xy=[640, 190], size=84, color='#ffffff', write=.8)   # TXT handwritten note
+add('bartext', W('millions') - .05, W('breslau') - .35, text='MILLIONS OF PEOPLE', label='FORCED TO FOLLOW', xy=[960, 175], size=64, accent='#ff5a66')
 # ---- B9 Breslau -> Wroclaw: whip dive, city area glows, photo card flips its name
 add('gfill', W('breslau') - .1, W('and', 2) + .1, names=['city_wroclaw'], color='#7fdcff', alpha=.75, dur=.6, fout=.3, edge='#ffffff', glow=16)
 add('flapcard', W('breslau') - .15, W('and', 2) + .15, img='breslau_1900.jpg', crop=[0, .05, .85, .88], xy=[1420, 395], w=400, lonlat=WROCLAW, rot=2,
@@ -123,12 +120,12 @@ f0 = W('for')
 for i, (z, col, nm, ll) in enumerate((('p14_ru', '#2f6db5', 'RUSSIA', [27.6, 53.6]), ('p14_de', '#8a6bd1', 'PRUSSIA', [17.2, 53.0]), ('p14_at', '#d9a21b', 'AUSTRIA', [22.6, 49.8]))):
     add('gfill', f0 + .15 + i * .14, 52.0, names=[z], color=col, alpha=.62, dur=.7, fout=.6)
     add('maptext', f0 + .45 + i * .14, 52.0, text=nm, lonlat=ll, size=.42, color='#f2efe6', step=.03)
-add('count', f0 - .05, 52.0, count={'from': 0, 'to': 123, 't': W('one'), 'dur': 1.0}, raw=True, size=190, color='#ffffff', glow='#ff2e45', label='YEARS', lsize=56, xy=[330, 240])
+add('roll', f0 + .1, 52.0, keys=[[f0 + .1, 0], [W('one') + 1.0, 123]], rd=1.1, xy=[1860, 165], right=True, size=120, panel=True, label='YEARS WITHOUT POLAND', lsize=30, accent='#ff2e45', enter='drop', skew=.06)
 add('maptext', W('independent') - .1, 52.0, text='POLAND', lonlat=[21.6, 52.2], size=1.3, color='#efe9da', step=.06, out=W('at') + .05, ostep=.1, oorder=[3, 0, 5, 1, 4, 2])
 add('flash', W('at'), None, alpha=.3)
 
 LAYER = {'gfill': 0, 'zflag2': 0, 'zfill': 0, 'ghost': .5, 'crack': 1, 'shift': 1, 'crowd': 1, 'spot': .8, 'vignette': .9,
-         'ntext': 2, 'icon': 2, 'xmark': 2.2, 'citybadge': 2, 'maptext': 2, 'title': 2, 'leader': 2, 'count': 2, 'roll': 2.5, 'photo': 3, 'flapcard': 3, 'flash': 4, 'clouds': 5}
+         'ntext': 2, 'icon': 2, 'xmark': 2.2, 'citybadge': 2, 'maptext': 2, 'title': 2, 'leader': 2, 'count': 2, 'roll': 2.5, 'plate': 2.5, 'bartext': 2, 'photo': 3, 'flapcard': 3, 'flash': 4, 'clouds': 5}
 S.sort(key=lambda s: LAYER.get(s['type'], 0))
 P['scenes'] = S
 
@@ -159,12 +156,12 @@ P['cam2'] = {'start': {'lon': 18.6, 'lat': 52.6, 'dist': 42, 'pitch': 62, 'head'
 
 # ---------- cue sheet: one sound per change (library §0.6) ----------
 ev = [('whoosh_big', .55, -6), ('boom', y45, -4), ('rumble', mv + .2, -4), ('whoosh_soft', mv + .3, -8),
-      ('whoosh_fast', na - .1, -7), ('swords', na + .05, -8),
-      ('whoosh_fast', ng - .1, -7), ('thud', ng + .05, -6),
-      ('slam', W('the', 1), -3), ('whoosh_fast', al - .2, -6), ('crack', W('half') - .05, -4), ('hit', cut, -2),
-      ('whoosh_fast', W('new') - .1, -6), ('revswell', W('new'), -8), ('flag', W('added') - .05, -8),
+      ('whoosh_fast', na - .1, -7), ('shutter', na + .05, -9), ('swipe', W('army') + .2, -7), ('thud', W('army') + .36, -7),
+      ('whoosh_fast', ng - .1, -7), ('shutter', ng + .05, -9), ('swipe', W('government') + .3, -7), ('thud', W('government') + .46, -6),
+      ('slam', W('the', 1), -3), ('typing', W('the', 1) + .15, -11), ('whoosh_fast', al - .2, -6), ('crack', W('half') - .05, -4), ('hit', cut, -2),
+      ('whoosh_fast', W('new') - .1, -6), ('revswell', W('new'), -8), ('swipe', W('added') - .15, -8),
       ('whoosh_soft', W('and', 1) - .2, -8), ('slide', W('centre') + .1, -7), ('tick', W('kilometres'), -6),
-      ('train', W('millions') - .1, -12), ('whoosh_fast', W('breslau') - .25, -4), ('shutter', W('breslau') + .05, -8), ('typing', W('became') + .2, -8),
+      ('train', W('millions') - .1, -12), ('swipe', W('millions') - .05, -9), ('whoosh_fast', W('breslau') - .25, -4), ('shutter', W('breslau') + .05, -8), ('typing', W('became') + .2, -8),
       ('whoosh_big', W('lvoof') - .1, -6), ('pop', W('soviet'), -8), ('pop', W('lviv') - .05, -8),
       ('whoosh_fast', W('how') - .3, -6), ('hit', W('how'), -5), ('rumble', W('move') + .1, -5), ('slide', W('move') + .15, -7), ('shutter', W('it', 2), -6), ('marker', cz0, -5),
       ('riser', W('but') - .2, -7), ('revswell', b0, -8)] + \

@@ -101,7 +101,11 @@ photo(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.i
  fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=40;fx.shadowOffsetY=14;fx.fillStyle='#f2efe8';fx.fillRect(-w/2-fr,-h/2-fr,w+fr*2,h+fr*2+(s.caption||s.names?(s.csize??40)*1.7:0));fx.shadowColor='transparent';
  fx.filter=s.filter??'grayscale(1) contrast(1.08)';fx.drawImage(img,img.width*cr[0],img.height*cr[1],sw,sh,-w/2,-h/2,w,h);fx.filter='none';
  if(s.caption)mtext(s.caption,0,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:3,alpha:clamp((T-a-.35)/.3)});
- for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});fx.restore()},
+ for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});
+ if(s.xat!=null&&T>s.xat){const k0=S5((T-s.xat)/.25),k1=S5((T-s.xat)/.2),k2=S5((T-s.xat-.16)/.2),xc=s.xcolor??'#ff3341',q=.36;fx.fillStyle=`rgba(0,0,0,${(.42*k0).toFixed(3)})`;fx.fillRect(-w/2,-h/2,w,h);
+  fx.lineCap='round';fx.lineWidth=w*.045;fx.strokeStyle=xc;fx.shadowColor=xc;fx.shadowBlur=18;const r=Math.min(w,h)*q;
+  fx.beginPath();fx.moveTo(-r,-r);fx.lineTo(-r+2*r*k1,-r+2*r*k1);fx.stroke();if(k2>0){fx.beginPath();fx.moveTo(r,-r);fx.lineTo(r-2*r*k2,-r+2*r*k2);fx.stroke()}fx.shadowBlur=0}
+ fx.restore()},
 // TXT-4b spoken year: big digits rise one by one out of a mask, a thin gold rule grows under them, and they leave upwards.
 // Shown only while the year is spoken (no year tag that stays on screen).
 bigyear(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const [x,y]=s.xy??[960,470],sz=s.size??170,str=String(s.text),st=s.stagger??.06,col=s.color??'#fff';

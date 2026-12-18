@@ -46,3 +46,9 @@ Shown full screen with a slow camera move; the on-screen caption names the work 
 | warsaw1945.jpg | Destroyed Warsaw, January 1945 | "Destroyed Warsaw, capital of Poland, January 1945.jpg" | Public domain (per Commons) |
 | potsdam.jpg | Attlee, Truman and Stalin at Potsdam, July 1945 | "Potsdam conference 1945-8.jpg" | Public domain (U.S. government work, per Commons) |
 | portraits/hitler.jpg | Adolf Hitler (face crop only; no armband shown) | "Hitler portrait crop.jpg" (Bundesarchiv Bild 183-S33882) | CC BY-SA 3.0 DE (Bundesarchiv) |
+
+### Archive photos added in hook v3 (Wikimedia Commons, upload.wikimedia.org)
+| File | Work | Commons file | Licence |
+|---|---|---|---|
+| army_1939.jpg | Polish infantry marching, 1939 | "Polish infantry marching 1939.jpg" (960 px copy) | Public domain (per Commons) |
+| gov_exile.jpg | Polish Government in Exile: PM Gen. Władysław Sikorski after a meeting (IWM D 2453) | "The Polish Government in Exile during the Second World War D2453.jpg" (330 px copy) | Public domain (UK Ministry of Information photo, Crown copyright expired) |
