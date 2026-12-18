@@ -1,10 +1,11 @@
-// "IT WAS THIS SMALL" style thumbnail: map still + optional red marker outline/arrow (REDRAWN brand device) + portrait + text + colour tags. node thumb_marker.js spec.json
+// "IT WAS THIS SMALL" style thumbnail: map still + optional red marker outline/arrow (REDRAWN brand device) + portrait + text + colour tags + cinematic map titles (cfont, e.g. Cinzel). node thumb_marker.js spec.json
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{const v=JSON.parse(fs.readFileSync(process.argv[2]));const Z=JSON.parse(fs.readFileSync(v.zones));
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
 const u=f=>'file://'+f;
 const html=`<html><head><style>
 @font-face{font-family:M;src:url(${u(v.font)});font-weight:100 900}
+@font-face{font-family:C;src:url(${u(v.cfont||v.font)});font-weight:400 900}
 @font-face{font-family:PM;src:url(${u(v.marker)})}
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
 .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:translate(${v.bg.x}px,${v.bg.y}px) scale(${v.bg.s*2/3});filter:saturate(1.25) contrast(1.12)}
@@ -14,15 +15,25 @@ canvas{position:absolute;left:0;top:0}
 .t{position:absolute;font-family:M;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-1.5px;white-space:nowrap;
    paint-order:stroke fill;-webkit-text-stroke:12px rgba(0,0,0,.92);text-shadow:0 7px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.85)}
 .y{color:#ffd21e}.w{color:#fff}
-#pt{position:absolute;filter:drop-shadow(0 0 1.5px rgba(190,220,255,.8)) drop-shadow(-14px 6px 26px rgba(0,0,0,.85)) contrast(1.08) saturate(1.1)}
+#pt{position:absolute;filter:brightness(var(--b,1)) drop-shadow(0 0 1.5px rgba(190,220,255,.8)) drop-shadow(-14px 6px 26px rgba(0,0,0,.85)) contrast(1.06) saturate(var(--sat,1.1))}
 .tag{position:absolute;font-family:M;font-weight:900;color:#fff;background:#e3121f;padding:4px 14px 2px;border-radius:4px;letter-spacing:.5px;white-space:nowrap;box-shadow:0 5px 16px rgba(0,0,0,.7),0 0 0 3px #fff}
+.cw{position:absolute;transform-origin:50% 50%;white-space:nowrap}
+.cw span{display:block;font-family:C;font-weight:900;line-height:1;white-space:nowrap}
+.cw .bk{position:absolute;left:0;top:0;color:rgba(0,0,0,.9);-webkit-text-stroke:var(--st) rgba(0,0,0,.92)}
+.cw .fr{position:relative;color:transparent;-webkit-background-clip:text;background-clip:text}
+.cw .fl{position:absolute;left:50%;top:52%;height:3px;transform:translate(-50%,-50%);border-radius:3px;filter:blur(.6px)}
 .mk{position:absolute;font-family:PM;color:${v.mcol};white-space:nowrap;text-shadow:0 0 2px #000,0 3px 10px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.7)}
 </style></head><body>
 <img class="bg" src="${u(v.bg.img)}"><div id="shade"></div><div id="rshade"></div>
 <canvas id="c" width="1280" height="720"></canvas>
-<img id="pt" src="${u(v.pt.img)}" style="left:${v.pt.x}px;top:${v.pt.y}px;height:${v.pt.h}px;${v.pt.flip?'transform:scaleX(-1)':''}">
+<img id="pt" src="${u(v.pt.img)}" style="${v.pt.b?`--b:${v.pt.b};`:''}${v.pt.sat?`--sat:${v.pt.sat};`:''}left:${v.pt.x}px;top:${v.pt.y}px;height:${v.pt.h}px;${v.pt.flip?'transform:scaleX(-1)':''}">
 ${v.marks.map(m=>`<div class="mk" style="left:${m.x}px;top:${m.y}px;font-size:${m.size}px;transform:rotate(${m.rot}deg)">${m.text}</div>`).join('')}
 ${(v.tags||[]).map(g=>`<div class="tag" style="left:${g.x}px;top:${g.y}px;font-size:${g.size}px;transform:rotate(${g.rot}deg);background:${g.bg||'#e3121f'};color:${g.col||'#fff'};box-shadow:0 6px 18px rgba(0,0,0,.75),0 0 0 3px ${g.ring||'#fff'}">${g.text}</div>`).join('')}
+${(v.cine||[]).map(g=>{const G=g.grad=='gold'?['#fffbe0','#ffe27a 38%','#ffc21a 62%','#b9780c']:['#ffffff','#f4f7fb 45%','#c9d3df 70%','#ffffff'],gc=g.grad=='gold'?'255,200,40':'255,255,255';
+ return `<div class="cw" style="left:${g.x}px;top:${g.y}px;transform:translate(-50%,-50%) rotate(${g.rot||0}deg)">
+ ${g.flare?`<div class="fl" style="width:${g.flare}px;background:linear-gradient(90deg,rgba(${gc},0),rgba(${gc},.95) 50%,rgba(${gc},0));box-shadow:0 0 14px rgba(${gc},.9)"></div>`:''}
+ <span class="bk" style="font-size:${g.size}px;letter-spacing:${g.ls||0}px;--st:${g.st||10}px;text-shadow:0 0 ${g.halo||26}px rgba(0,0,0,.95),0 6px 10px rgba(0,0,0,.7),0 0 46px rgba(${gc},${g.glow??.35})">${g.text}</span>
+ <span class="fr" style="font-size:${g.size}px;letter-spacing:${g.ls||0}px;background-image:linear-gradient(180deg,${G.join(',')})">${g.text}</span></div>`}).join('')}
 ${v.lines.map(l=>`<div class="t ${l.c}" style="left:${l.x}px;top:${l.y}px;font-size:${l.size}px">${l.text}</div>`).join('')}
 <script>
 const Z=${JSON.stringify(Z)},V=${JSON.stringify(v)},c=document.getElementById('c').getContext('2d');
@@ -40,5 +51,5 @@ for(const A of V.arrows){const [p0,p1,p2]=A.pts,N=40,P=[];for(let i=0;i<=N;i++){
  for(const s of [-1,1]){marker([[e[0]-Math.cos(an+s*.55)*h,e[1]-Math.sin(an+s*.55)*h],e],A.w,false)}}
 </script></body></html>`;
 const hp=path.join(process.env.THUMB_TMP||require('os').tmpdir(),'thumb_marker.html');fs.writeFileSync(hp,html);await p.goto('file://'+hp);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
-const w=await p.evaluate(()=>[...document.querySelectorAll('.t,.mk,.tag')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)].join(':')}));console.log('boxes',w.join(' '));
+const w=await p.evaluate(()=>[...document.querySelectorAll('.t,.mk,.tag,.cw')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)].join(':')}));console.log('boxes',w.join(' '));
 await p.screenshot({path:v.out,type:'jpeg',quality:93});await b.close()})();
