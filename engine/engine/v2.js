@@ -45,7 +45,7 @@ if(GL){GS=new THREE.Scene();GS.background=new THREE.Color(0x01030a);gcam=new THR
  const et=tex(await load('earth_day_4096.jpg'));gEarth=new THREE.Mesh(new THREE.SphereGeometry(10,160,120),new THREE.MeshBasicMaterial({map:et}));GS.add(gEarth);
  GS.add(new THREE.Mesh(new THREE.SphereGeometry(10.6,96,64),new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false,
   vertexShader:'varying vec3 n,p;void main(){n=normalize(normalMatrix*normal);vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}',
-  fragmentShader:'varying vec3 n,p;void main(){float f=pow(clamp(1.-abs(dot(normalize(n),normalize(-p))),0.,1.),3.);gl_FragColor=vec4(vec3(.3,.62,1.)*f*1.8,1.);}'})));
+  fragmentShader:`varying vec3 n,p;void main(){float f=pow(clamp(1.-abs(dot(normalize(n),normalize(-p))),0.,1.),3.);gl_FragColor=vec4(vec3(${P.look?.dark?'.62,.6,.6':'.3,.62,1.'})*f*${P.look?.dark?'.9':'1.8'},1.);}`})));
  const g=new THREE.BufferGeometry(),pts=[];let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
  for(let i=0;i<5000;i++){const th=r()*6.283,ph=Math.acos(2*r()-1),R0=600;pts.push(R0*Math.sin(ph)*Math.cos(th),R0*Math.cos(ph),R0*Math.sin(ph)*Math.sin(th))}
  g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));GS.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xdde8ff,size:1.6,sizeAttenuation:false})))}
