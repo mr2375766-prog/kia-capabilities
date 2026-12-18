@@ -13,7 +13,8 @@ PEN = max(D['zones']['pl45'], key=len)[300:400]
 P['duration'] = 2.0
 P['audio'] = {'vo': 'vo.wav', 'vo_start': 0, 'vo_gaps': [], 'auto_sfx': False, 'events': []}
 P['mblur'] = False
-P['cam2'] = {'start': {'lon': 23.5, 'lat': 53.55, 'dist': 17.2, 'pitch': 84, 'head': 0}, 'moves': []}
+LON = float(sys.argv[2]) if len(sys.argv) > 2 else 23.5
+P['cam2'] = {'start': {'lon': LON, 'lat': 53.55, 'dist': 17.2, 'pitch': 84, 'head': 0}, 'moves': []}
 S = [
     {'type': 'paperfx', 't': [0, 3]},
     {'type': 'inkhatch', 't': [0, 3], 'names': ['pl38'], 'dur': .1, 'alpha': .45, 'keep': True, 'color': '#c9ced6', 'ang': 38, 'sp': 11},

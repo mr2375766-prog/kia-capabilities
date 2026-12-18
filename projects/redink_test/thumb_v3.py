@@ -1,6 +1,6 @@
 """REDRAWN thumbnail v3 (after research on breakout map-history thumbnails, 18 Dec 2026):
 huge bright subject, big face cut out and facing the map, 3 words of huge condensed text, one red hand-drawn mark.
-usage: python3 thumb_v3.py PLATE.jpg CUTOUT.png OUT.jpg [variant]   variant: a (THEY MOVED / POLAND) | b (POLAND / MOVED WEST)"""
+usage: python3 thumb_v3.py PLATE.jpg CUTOUT.png OUT.jpg [variant]   variant: c (smaller THEY MOVED / POLAND + head-and-shoulders close-up) | a (THEY MOVED / POLAND) | b (POLAND / MOVED WEST)"""
 import sys, math, random, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
@@ -30,7 +30,8 @@ def ink(d, pts, w, col, seed=5):
         d.ellipse((x1 - ww / 2, y1 - ww / 2, x1 + ww / 2, y1 + ww / 2), fill=col)
 
 
-A, B = (768, 470), (520, 445)
+DX = -190 if V == 'c' else 0   # variant c: the plate is rendered with Poland shifted left (mk_thumb.py dark 27.9)
+A, B = (768 + DX, 470), (520 + DX, 445)
 c = ((A[0] + B[0]) / 2, A[1] - 120)
 pts = [((1 - u) ** 2 * A[0] + 2 * (1 - u) * u * c[0] + u * u * B[0], (1 - u) ** 2 * A[1] + 2 * (1 - u) * u * c[1] + u * u * B[1]) for u in [i / 50 for i in range(51)]]
 lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -60,18 +61,23 @@ def tag(x, y, t, fill, txt):
     im.alpha_composite(g, (x - g.width // 2, y - 36))
 
 
-tag(738, 600, '1938', (232, 232, 236, 255), (20, 20, 24))
-tag(470, 540, '1945', RED + (255,), (255, 255, 255))
+tag(*((600, 262) if V == 'c' else (738, 600)), '1938', (232, 232, 236, 255), (20, 20, 24))
+tag(470 + DX, 540, '1945', RED + (255,), (255, 255, 255))
 
 # --- the man who moved it: big, bright, facing the map, rim light
 p = Image.open(cut).convert('RGBA')
-k = 690 / p.height
-p = p.resize((int(p.width * k), 690), Image.LANCZOS)
+if V == 'c':   # close-up: head and shoulders, mirrored so he looks at the map, filling the frame height
+    p = p.crop((60, 0, 1160, 700)).transpose(Image.FLIP_LEFT_RIGHT)
+    p = p.crop(p.getbbox())
+    k = 700 / p.height
+else:
+    k = 690 / p.height
+p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
 rgb = ImageEnhance.Brightness(p.convert('RGB')).enhance(1.25)
 rgb = ImageEnhance.Contrast(rgb).enhance(1.12)
 rgb = ImageEnhance.Color(rgb).enhance(1.15)
 p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
-px, py = W - p.width + 70, H - p.height + 40
+px, py = (W - p.width + 30, H - p.height + 8) if V == 'c' else (W - p.width + 70, H - p.height + 40)
 al = p.split()[3]
 glow = al.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (255, 70, 80)).split(), glow.point(lambda v: v * .55))), (px - 6, py))
@@ -91,7 +97,10 @@ def big(text, size, fill, x, y, stroke=0, sfill=(0, 0, 0)):
     return g.height
 
 
-if V == 'a':
+if V == 'c':
+    h1 = big('THEY MOVED', 84, (255, 255, 255, 255), 30, 14, stroke=3)
+    big('POLAND', 132, RED + (255,), 26, 14 + h1 - 14, stroke=6, sfill=(255, 255, 255))
+elif V == 'a':
     h1 = big('THEY MOVED', 112, (255, 255, 255, 255), 26, 6, stroke=4)
     big('POLAND', 176, RED + (255,), 22, 6 + h1 - 16, stroke=7, sfill=(255, 255, 255))
 else:
