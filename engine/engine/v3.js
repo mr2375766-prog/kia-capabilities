@@ -102,6 +102,7 @@ photo(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.i
  fx.filter=s.filter??'grayscale(1) contrast(1.08)';fx.drawImage(img,img.width*cr[0],img.height*cr[1],sw,sh,-w/2,-h/2,w,h);fx.filter='none';
  if(s.caption)mtext(s.caption,0,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:3,alpha:clamp((T-a-.35)/.3)});
  for(const [nm,xf] of s.names??[])mtext(nm,-w/2+w*xf,h/2+(s.csize??40)*.95,s.csize??40,{color:'#16181c',weight:800,shadow:'transparent',ls:2,alpha:clamp((T-a-.35)/.3)});
+ if(s.pin){fx.save();fx.shadowColor='rgba(0,0,0,.4)';fx.shadowBlur=8;fx.shadowOffsetX=5;fx.shadowOffsetY=6;const pg=fx.createRadialGradient(-4,-h/2-6,2,0,-h/2,15);pg.addColorStop(0,'#ff6b6b');pg.addColorStop(1,'#8d0f19');fx.fillStyle=pg;fx.beginPath();fx.arc(0,-h/2,14,0,7);fx.fill();fx.restore()}
  if(s.xat!=null&&T>s.xat){const k0=S5((T-s.xat)/.25),k1=S5((T-s.xat)/.2),k2=S5((T-s.xat-.16)/.2),xc=s.xcolor??'#ff3341',q=.36;fx.fillStyle=`rgba(0,0,0,${(.42*k0).toFixed(3)})`;fx.fillRect(-w/2,-h/2,w,h);
   fx.lineCap='round';fx.lineWidth=w*.045;fx.strokeStyle=xc;fx.shadowColor=xc;fx.shadowBlur=18;const r=Math.min(w,h)*q;
   fx.beginPath();fx.moveTo(-r,-r);fx.lineTo(-r+2*r*k1,-r+2*r*k1);fx.stroke();if(k2>0){fx.beginPath();fx.moveTo(r,-r);fx.lineTo(r-2*r*k2,-r+2*r*k2);fx.stroke()}fx.shadowBlur=0}

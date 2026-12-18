@@ -12,7 +12,7 @@ const life=(T,a,b,i=.35,o=.3)=>T<a||T>b?null:{i:clamp((T-a)/i),o:1-ss((T-b+o)/o)
 // ---------- camera v2: always moving. holds drift slowly, moves are eased bells (quintic, C1 continuous) ----------
 const setCam=c=>{const pit=Math.min(85,c.pit)*Math.PI/180,head=c.head*Math.PI/180,tg=new THREE.Vector3(X(c.lon),.4,Z(c.lat));
  cam.position.set(tg.x+Math.sin(head)*Math.cos(pit)*c.dist,tg.y+Math.sin(pit)*c.dist,tg.z+Math.cos(head)*Math.cos(pit)*c.dist);cam.lookAt(tg);cam.updateMatrixWorld();
- U.cam.value=(P.grade?.cloud??.22)*ss((c.dist-5)/20);U.glit.value=ss((c.dist-8)/22)};   // clouds fade out in close-ups (the cloud texture is low-res)
+ U.cam.value=(P.grade?.cloud??.22)*ss((c.dist-5)/20);U.glit.value=ss((c.dist-8)/22)*(P.look?.glit??1)};   // clouds fade out in close-ups (the cloud texture is low-res)
 const CRV={};const curveOf=path=>{const k=JSON.stringify(path);return CRV[k]??=new THREE.CatmullRomCurve3(path.map(([x,y])=>new THREE.Vector3(x,0,y)))};
 let camAt=null;
 // drift direction after a move that does not say it: a fixed pseudo-random sign from the move's time, so editing one beat never changes the camera elsewhere

@@ -13,6 +13,20 @@
 // Inserted after v3.js by scripts/patch_v2.py.
 const GRAIN=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
  for(let i=0;i<im.data.length;i+=4){const v=Math.floor(r()*255);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);return c})();
+const _ringLen=Q=>{const L=[0];for(let i=1;i<=Q.length;i++){const p=Q[i-1],q=Q[i%Q.length];L.push(L[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}return L};
+const _inkPath=(Q,L,from,len)=>{const tot=L[L.length-1],n=Q.length;let started=false,head=null,dir=[1,0];fx.beginPath();
+ const s0=from*tot,s1=s0+len;for(let i=0;i<n;i++){for(const off of [0,tot]){const a=L[i]+off,b=L[i+1]+off;if(b<s0||a>s1)continue;const p=Q[i],q=Q[(i+1)%n],sl=b-a||1;
+  const u0=Math.max(0,(s0-a)/sl),u1=Math.min(1,(s1-a)/sl),P0=[p[0]+(q[0]-p[0])*u0,p[1]+(q[1]-p[1])*u0],P1=[p[0]+(q[0]-p[0])*u1,p[1]+(q[1]-p[1])*u1];
+  if(!started){fx.moveTo(...P0);started=true}fx.lineTo(...P1);head=P1;dir=[q[0]-p[0],q[1]-p[1]]}}return {head,dir}};
+function _nib(x,y,sz){fx.save();fx.translate(x,y);fx.rotate(.62);const k=sz/50;fx.scale(k,k);
+ fx.shadowColor='rgba(0,0,0,.28)';fx.shadowBlur=12;fx.shadowOffsetX=16;fx.shadowOffsetY=10;
+ fx.fillStyle='#1b1d22';fx.beginPath();fx.roundRect(-13,-150,26,104,8);fx.fill();fx.shadowColor='transparent';
+ fx.fillStyle='#8d1220';fx.fillRect(-13,-62,26,8);
+ const g=fx.createLinearGradient(-11,0,11,0);g.addColorStop(0,'#8a6a2a');g.addColorStop(.5,'#e8c877');g.addColorStop(1,'#6e5320');fx.fillStyle=g;
+ fx.beginPath();fx.moveTo(0,0);fx.lineTo(-11,-28);fx.lineTo(-9,-52);fx.lineTo(9,-52);fx.lineTo(11,-28);fx.closePath();fx.fill();
+ fx.strokeStyle='#3a3b3f';fx.lineWidth=1.2;fx.beginPath();fx.moveTo(0,-1);fx.lineTo(0,-30);fx.stroke();fx.fillStyle='#3a3b3f';fx.beginPath();fx.arc(0,-31,2.6,0,7);fx.fill();
+ fx.fillStyle='#b3121f';fx.beginPath();fx.arc(0,-1,2.2,0,7);fx.fill();fx.restore()}
+const _stampC={};
 const polyPath=Q=>{fx.beginPath();Q.forEach((p,i)=>i?fx.lineTo(...p):fx.moveTo(...p))};
 // organic blob around c with mean radius r (periodic wobble, so no seam)
 function blobPath(c,r,sd,amp){fx.beginPath();const N=90;for(let i=0;i<=N;i++){const th=i/N*2*Math.PI,k=1+amp*(.55*Math.sin(3*th+sd)+.3*Math.sin(7*th+sd*2.1)+.15*Math.sin(13*th+sd*.7));fx.lineTo(c[0]+Math.cos(th)*r*k,c[1]+Math.sin(th)*r*k)}fx.closePath()}
@@ -131,6 +145,55 @@ bartext(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let x,y;if(s.lonlat){const p=p
  if(s.label){const k=S5((T-a-.42)/.3)*(1-q);if(k>0){fx.globalAlpha=k;fx.font=`800 ${s.lsize??30}px M`;fx.letterSpacing='5px';fx.textAlign=s.lalign??'left';fx.textBaseline='bottom';
   fx.shadowColor='rgba(0,0,0,.85)';fx.shadowBlur=10;fx.fillStyle=s.lcolor??ac;fx.fillText(s.label,s.lalign=='center'?0:x0+2,y0-8+(1-k)*14);fx.globalAlpha=1}}
  fx.restore()},
+// ================= RED INK identity (REDRAWN's own look): graphite paper map, red ink, paper cut-outs =================
+// shared: arc-length walk along a projected ring
+// inkline: a red pen draws a zone outline (or line path) live; ghostAt: it fades to a faint dashed scar that stays
+inkline(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.path?[s.path.map(([x,y])=>proj(x,y,.03))]:s.names.flatMap(zq);const rings=s.all?R:[R.reduce((p,q)=>q.length>p.length?q:p)];
+ const u=clamp((T-a)/(s.draw??1.6)),e=u<1?u*u*(3-2*u)*.5+u*.5:1,fo=s.fout??.4,o=1-ss((T-b+fo)/fo),gh=s.ghostAt!=null?ss((T-s.ghostAt)/.7):0,col=s.color??'#c1121f',w=s.w??4.2;
+ fx.save();fx.lineJoin='round';fx.lineCap='round';fx.globalCompositeOperation=s.blend??'multiply';
+ for(const Q of rings){const L=_ringLen(Q),tot=L[L.length-1],len=(s.path?tot-L[1]*0:tot)*e;
+  const draw=(lw,al,dash)=>{fx.setLineDash(dash||[]);fx.globalAlpha=al*o;fx.lineWidth=lw;fx.strokeStyle=col;const r=_inkPath(Q,L,s.start??0,len);fx.stroke();return r};
+  draw(w*2.6,.10*(1-gh*.6));const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:null);
+  if(u<1&&r.head&&s.nib!==false){fx.globalCompositeOperation='source-over';fx.setLineDash([]);fx.globalAlpha=o;_nib(r.head[0],r.head[1],s.nsize??46);fx.globalCompositeOperation=s.blend??'multiply'}}
+ fx.restore()},
+// inkhatch: hand-ruled red hatching sweeps across a zone, over a light red wash
+inkhatch(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),bb=bbox(R.flat()),u=ss((T-a)/(s.dur??.8)),fo=s.fout??.4,o=1-ss((T-b+fo)/fo)*(s.keep?0:1),k=(s.alphaAt?amul(s.alphaAt,T):1);
+ const col=s.color??'#c1121f',sp=s.sp??12,ang=(s.ang??-38)*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),cx=bb[0]+bb[2]/2,cy=bb[1]+bb[3]/2,rad=Math.hypot(bb[2],bb[3])/2+20,n=Math.ceil(2*rad/sp);
+ fx.save();fx.globalCompositeOperation='multiply';zpath(R);fx.clip('evenodd');fx.globalAlpha=o*k;fx.fillStyle=hex(col,(s.wash??.16)*u);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
+ fx.strokeStyle=hex(col,s.alpha??.55);fx.lineWidth=s.lw??1.7;fx.lineCap='round';
+ for(let i=0;i<n;i++){const f=i/n;if(f>u*1.02)break;const d=-rad+i*sp,x0=cx+d*sa*-1,y0=cy+d*ca,dl=rad*Math.min(1,(u*1.02-f)*8+.15);
+  fx.beginPath();for(let t=-dl;t<=dl;t+=24){const j=Math.sin(i*1.7+t*.05)*1.2;fx.lineTo(x0+ca*t-sa*j,y0+sa*t+ca*j)}fx.stroke()}
+ fx.restore()},
+// paper: the country as a paper cut-out: it lifts (shadow grows), slides by `off` [dlon,dlat] and lands; hatched in red ink, red edge
+paper(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),c0=s.at,mt=s.mt??a,mv=s.move??1.2,km=S5((T-mt)/mv);
+ const p0=proj(c0[0],c0[1],.03),p1=proj(c0[0]+(s.off?.[0]??0),c0[1]+(s.off?.[1]??0),.03),dx=(p1[0]-p0[0])*km,dy=(p1[1]-p0[1])*km;
+ const l=ss((T-(mt-.3))/.3)*(1-ss((T-(mt+mv-.05))/.35)),fi=ss((T-a)/(s.fin??.25)),fo=s.fout??.4,o=fi*(1-ss((T-b+fo)/fo)),bb=bbox(R.flat()),cx=bb[0]+bb[2]/2,cy=bb[1]+bb[3]/2;
+ fx.save();fx.translate(cx+dx,cy+dy-l*10);fx.rotate((s.tilt??-1.5)*Math.PI/180*l);fx.scale(1+.035*l,1+.035*l);fx.translate(-cx,-cy);fx.globalAlpha=o;
+ fx.shadowColor=`rgba(20,16,12,${.18+.22*l})`;fx.shadowBlur=6+30*l;fx.shadowOffsetX=3+14*l;fx.shadowOffsetY=4+22*l;zpath(R);fx.fillStyle=s.paper??'#f4f1ea';fx.fill('evenodd');fx.shadowColor='transparent';
+ zpath(R);fx.clip('evenodd');fx.globalCompositeOperation='multiply';fx.fillStyle=hex(s.color??'#c1121f',s.wash??.14);fx.fillRect(bb[0]-5,bb[1]-5,bb[2]+10,bb[3]+10);
+ const sp=s.sp??12,ang=-38*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),rad=Math.hypot(bb[2],bb[3])/2+20;fx.strokeStyle=hex(s.color??'#c1121f',.5);fx.lineWidth=1.7;
+ for(let d=-rad,i=0;d<rad;d+=sp,i++){const x0=cx-d*sa,y0=cy+d*ca;fx.beginPath();for(let t=-rad;t<=rad;t+=24){const j=Math.sin(i*1.7+t*.05)*1.2;fx.lineTo(x0+ca*t-sa*j,y0+sa*t+ca*j)}fx.stroke()}
+ fx.restore();fx.save();fx.translate(cx+dx,cy+dy-l*10);fx.rotate((s.tilt??-1.5)*Math.PI/180*l);fx.scale(1+.035*l,1+.035*l);fx.translate(-cx,-cy);fx.globalAlpha=o;
+ fx.lineJoin='round';zpath(R);fx.strokeStyle=s.color??'#c1121f';fx.lineWidth=s.w??3.6;fx.stroke();fx.restore()},
+// inkstamp: a rubber stamp slams onto the paper (date / verdict), speckled ink, printed with multiply
+inkstamp(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const key=s.text+'|'+(s.size??96)+'|'+(s.sub??'');let C=_stampC[key];
+ if(!C){C=document.createElement('canvas');const g=C.getContext('2d'),sz=s.size??96;g.font=`900 ${sz}px M`;g.letterSpacing=`${Math.round(sz*.06)}px`;const w=g.measureText(s.text).width,ssz=Math.round(sz*.3);
+  C.width=Math.ceil(w+sz*.9);C.height=Math.ceil(sz*1.45+(s.sub?ssz*1.3:0));const W=C.width,H=C.height;g.font=`900 ${sz}px M`;g.letterSpacing=`${Math.round(sz*.06)}px`;
+  g.strokeStyle='#000';g.lineWidth=sz*.07;g.strokeRect(sz*.12,sz*.12,W-sz*.24,H-sz*.24);g.lineWidth=sz*.025;g.strokeRect(sz*.24,sz*.24,W-sz*.48,H-sz*.48);
+  g.fillStyle='#000';g.textAlign='center';g.textBaseline='middle';g.fillText(s.text,W/2,sz*.74+(s.sub?0:sz*.0));
+  if(s.sub){g.font=`800 ${ssz}px M`;g.letterSpacing='6px';g.fillText(s.sub,W/2,sz*.74+sz*.62)}
+  g.globalCompositeOperation='destination-out';let r=7;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<W*H/55;i++){g.globalAlpha=.25+rnd()*.75;g.beginPath();g.arc(rnd()*W,rnd()*H,rnd()*rnd()*3.2+.4,0,7);g.fill()}
+  g.globalCompositeOperation='source-in';g.globalAlpha=1;g.fillStyle=s.color??'#c1121f';g.fillRect(0,0,W,H);_stampC[key]=C}
+ const k=clamp((T-a)/.16),sc=1+(1-k)*1.3,fo=s.fout??.35,o=Math.min(1,k*1.6)*(1-ss((T-b+fo)/fo)),[x,y]=s.xy??[200,140];
+ fx.save();fx.translate(x,y);fx.rotate((s.rot??-5)*Math.PI/180);fx.scale(sc,sc);fx.globalAlpha=o*(s.alpha??.92);fx.globalCompositeOperation='multiply';fx.drawImage(C,-C.width/2,-C.height/2);
+ if(k<1){fx.globalCompositeOperation='source-over';fx.globalAlpha=(1-k)*.25;fx.fillStyle='#000';fx.fillRect(-C.width/2,-C.height/2,C.width,C.height)}fx.restore()},
+// rcount: the REDRAWN counter - a small corner badge that ticks up every time a border is redrawn
+rcount(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let n=s.keys[0][1],tk=-9;for(const [t,v] of s.keys)if(T>=t){n=v;tk=t}const p=Math.exp(-(T-tk)*6),o=ss((T-a)/.4)*(1-ss((T-b+.4)/.4)),[x,y]=s.xy??[1860,1010];
+ fx.save();fx.translate(x,y);fx.globalAlpha=o;fx.font='800 30px M';fx.letterSpacing='5px';const lw=fx.measureText('REDRAWN').width;fx.font='900 46px M';fx.letterSpacing='0px';const nw=fx.measureText('×'+n).width,W=lw+nw+60,H=62;
+ fx.shadowColor='rgba(0,0,0,.35)';fx.shadowBlur=14;fx.fillStyle='rgba(16,17,20,.86)';fx.beginPath();fx.roundRect(-W,-H/2,W,H,10);fx.fill();fx.shadowBlur=0;
+ fx.fillStyle='#c1121f';fx.fillRect(-W,-H/2+10,5,H-20);fx.textBaseline='middle';fx.textAlign='left';fx.font='800 30px M';fx.letterSpacing='5px';fx.fillStyle='#eae6dd';fx.fillText('REDRAWN',-W+22,2);
+ fx.font='900 46px M';fx.letterSpacing='0px';fx.save();fx.translate(-nw/2-16,2);fx.scale(1+.45*p,1+.45*p);fx.fillStyle=p>.05?`rgb(255,${Math.round(255-200*p)},${Math.round(255-210*p)})`:'#ffffff';fx.textAlign='center';fx.fillText('×'+n,0,0);fx.restore();fx.restore()},
 donut(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,.35);if(!L)return;let x,y;if(s.lonlat){const p=proj(...s.lonlat,.05);x=p[0]+(s.off??[0,0])[0];y=p[1]+(s.off??[0,0])[1]}else [x,y]=s.xy;
  const r=s.r??78,e=obk((T-a)/.45,1.8),k=S5((T-a-.25)/(s.dur??1.1)),pc=s.pct*k;fx.save();fx.translate(x,y);fx.scale(e,e);fx.globalAlpha=L.o;
  fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=18;fx.fillStyle='rgba(10,12,16,.55)';fx.beginPath();fx.arc(0,0,r*.86,0,7);fx.fill();
