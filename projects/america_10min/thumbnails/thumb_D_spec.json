@@ -1,51 +1,43 @@
 {
  "font": "m.ttf",
  "marker": "pmarker.woff2",
- "zones": "v4_zones.json",
+ "zones": "v5_zones.json",
  "out": "thumb_D_this_small.jpg",
  "bg": {
   "img": "test_03.00.jpg",
-  "x": 0,
+  "x": -10,
   "y": -20,
-  "s": 1.03
+  "s": 1.12
  },
  "mcol": "#ff1f2e",
- "ow": 7,
+ "ow": 0,
  "pt": {
   "img": "cutouts/jefferson.png",
   "x": 880,
-  "y": 40,
-  "h": 800,
-  "flip": false
+  "y": 50,
+  "h": 780,
+  "flip": true
  },
  "arrows": [
   {
    "pts": [
     [
-     545,
-     212
+     652,
+     214
     ],
     [
-     575,
-     330
+     672,
+     292
     ],
     [
-     700,
-     352
+     768,
+     318
     ]
    ],
    "w": 8
   }
  ],
- "marks": [
-  {
-   "text": "TODAY",
-   "x": 170,
-   "y": 470,
-   "size": 64,
-   "rot": -7
-  }
- ],
+ "marks": [],
  "lines": [
   {
    "text": "AMERICA WAS",
@@ -64,12 +56,25 @@
  ],
  "tags": [
   {
-   "text": "13 STATES",
-   "x": 805,
-   "y": 512,
-   "size": 34,
-   "rot": -5
+   "text": "TODAY",
+   "x": 335,
+   "y": 392,
+   "size": 54,
+   "rot": -4,
+   "bg": "#ffffff",
+   "col": "#0b1220",
+   "ring": "#0b1220"
+  },
+  {
+   "text": "1776",
+   "x": 842,
+   "y": 418,
+   "size": 48,
+   "rot": -6,
+   "bg": "#ffd21e",
+   "col": "#0b1220",
+   "ring": "#0b1220"
   }
  ],
- "_how": "map still: thumb_maps.py style project with camera [-84,43.5,64,58,-4]; scenes spot(13 states, dark .62) + zone2 us48 (white .07) + zflag 13 states 'us'; render.js test 3 -> bg.img; thumb_projdump.js 3 zones.json us48 -> zones; Permanent Marker font (Google Fonts, Apache 2.0) -> marker"
+ "_how": "map still: thumb_small_map.py (camera [-84,39.8,73,74,0]) then render.js test 3 -> bg.img; thumb_projdump.js 3 zones.json us48 s13_all -> zones (only needed when ow>0); portrait flipped so Jefferson faces the map; Permanent Marker font (Google Fonts, Apache 2.0) -> marker"
 }

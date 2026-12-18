@@ -1,4 +1,4 @@
-// "IT WAS THIS SMALL" style thumbnail: map still + red marker outline/arrow (REDRAWN brand device) + portrait + text + tags. node thumb_marker.js spec.json
+// "IT WAS THIS SMALL" style thumbnail: map still + optional red marker outline/arrow (REDRAWN brand device) + portrait + text + colour tags. node thumb_marker.js spec.json
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{const v=JSON.parse(fs.readFileSync(process.argv[2]));const Z=JSON.parse(fs.readFileSync(v.zones));
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
@@ -22,7 +22,7 @@ canvas{position:absolute;left:0;top:0}
 <canvas id="c" width="1280" height="720"></canvas>
 <img id="pt" src="${u(v.pt.img)}" style="left:${v.pt.x}px;top:${v.pt.y}px;height:${v.pt.h}px;${v.pt.flip?'transform:scaleX(-1)':''}">
 ${v.marks.map(m=>`<div class="mk" style="left:${m.x}px;top:${m.y}px;font-size:${m.size}px;transform:rotate(${m.rot}deg)">${m.text}</div>`).join('')}
-${(v.tags||[]).map(g=>`<div class="tag" style="left:${g.x}px;top:${g.y}px;font-size:${g.size}px;transform:rotate(${g.rot}deg)">${g.text}</div>`).join('')}
+${(v.tags||[]).map(g=>`<div class="tag" style="left:${g.x}px;top:${g.y}px;font-size:${g.size}px;transform:rotate(${g.rot}deg);background:${g.bg||'#e3121f'};color:${g.col||'#fff'};box-shadow:0 6px 18px rgba(0,0,0,.75),0 0 0 3px ${g.ring||'#fff'}">${g.text}</div>`).join('')}
 ${v.lines.map(l=>`<div class="t ${l.c}" style="left:${l.x}px;top:${l.y}px;font-size:${l.size}px">${l.text}</div>`).join('')}
 <script>
 const Z=${JSON.stringify(Z)},V=${JSON.stringify(v)},c=document.getElementById('c').getContext('2d');
@@ -33,7 +33,7 @@ function marker(P,w,closed){ // two offset passes + slight wobble: reads as a fe
  for(const [a,dx,dy,ww] of [[.95,0,0,w],[.55,1.6,-1.2,w*.7],[.35,-1.4,1.5,w*.5]]){c.save();c.globalAlpha=a;c.strokeStyle=V.mcol;c.lineWidth=ww;c.lineCap='round';c.lineJoin='round';
   c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=a>.9?10:0;c.beginPath();P.forEach((q,i)=>{const wb=Math.sin(i*.21)*1.3+rnd()*.8;const x=q[0]+dx+wb,y=q[1]+dy+wb*.6;i?c.lineTo(x,y):c.moveTo(x,y)});if(closed)c.closePath();c.stroke();c.restore()}}
 // today's outline
-const R=Z.us48.map(r=>smooth(r.map(X).filter((q,i)=>i%2==0),2));R.forEach(r=>marker(r,V.ow,true));
+const R=Z.us48.map(r=>smooth(r.map(X).filter((q,i)=>i%2==0),2));if(V.ow>0)R.forEach(r=>marker(r,V.ow,true));
 // arrow: quadratic curve, open marker head
 for(const A of V.arrows){const [p0,p1,p2]=A.pts,N=40,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([(1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]])}
  marker(P,A.w,false);const e=P[N],e0=P[N-4],an=Math.atan2(e[1]-e0[1],e[0]-e0[0]),h=A.w*3.4;
