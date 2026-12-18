@@ -1,4 +1,4 @@
-// "IT WAS THIS SMALL" style thumbnail: map still + optional red marker outline/arrow (REDRAWN brand device) + portrait + text + colour tags + cinematic map titles (cfont, e.g. Cinzel). node thumb_marker.js spec.json
+// "IT WAS THIS SMALL" style thumbnail: map still + portrait + headline + small year tags + clean white arrows (sarrows); optional red marker outline/arrow and cinematic map titles (cine). node thumb_marker.js spec.json
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 (async()=>{const v=JSON.parse(fs.readFileSync(process.argv[2]));const Z=JSON.parse(fs.readFileSync(v.zones));
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
@@ -49,6 +49,12 @@ const R=Z.us48.map(r=>smooth(r.map(X).filter((q,i)=>i%2==0),2));if(V.ow>0)R.forE
 for(const A of V.arrows){const [p0,p1,p2]=A.pts,N=40,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([(1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]])}
  marker(P,A.w,false);const e=P[N],e0=P[N-4],an=Math.atan2(e[1]-e0[1],e[0]-e0[0]),h=A.w*3.4;
  for(const s of [-1,1]){marker([[e[0]-Math.cos(an+s*.55)*h,e[1]-Math.sin(an+s*.55)*h],e],A.w,false)}}
+// clean solid arrows: white curve, filled head, soft shadow
+for(const A of (V.sarrows||[])){const [p0,p1,p2]=A.pts,N=50,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([(1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]])}
+ const h=A.w*2.6,e=P[N],an=Math.atan2(e[1]-P[N-3][1],e[0]-P[N-3][0]),stop=Math.round(N*(1-h*.8/Math.hypot(p2[0]-p0[0],p2[1]-p0[1])));
+ for(const pass of [0,1]){c.save();c.shadowColor='rgba(0,0,0,.75)';c.shadowBlur=pass?0:12;c.shadowOffsetY=pass?0:3;c.strokeStyle=A.col||'#fff';c.fillStyle=A.col||'#fff';c.lineWidth=A.w;c.lineCap='round';
+  c.beginPath();P.slice(0,stop+1).forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();
+  c.beginPath();c.moveTo(e[0]+Math.cos(an)*h*.25,e[1]+Math.sin(an)*h*.25);c.lineTo(e[0]-Math.cos(an-.5)*h,e[1]-Math.sin(an-.5)*h);c.lineTo(e[0]-Math.cos(an+.5)*h,e[1]-Math.sin(an+.5)*h);c.closePath();c.fill();c.restore()}}
 </script></body></html>`;
 const hp=path.join(process.env.THUMB_TMP||require('os').tmpdir(),'thumb_marker.html');fs.writeFileSync(hp,html);await p.goto('file://'+hp);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
 const w=await p.evaluate(()=>[...document.querySelectorAll('.t,.mk,.tag,.cw')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)].join(':')}));console.log('boxes',w.join(' '));

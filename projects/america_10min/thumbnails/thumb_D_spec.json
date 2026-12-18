@@ -20,25 +20,7 @@
   "b": 1.2,
   "sat": 0.95
  },
- "arrows": [
-  {
-   "pts": [
-    [
-     652,
-     214
-    ],
-    [
-     672,
-     292
-    ],
-    [
-     768,
-     318
-    ]
-   ],
-   "w": 8
-  }
- ],
+ "arrows": [],
  "marks": [],
  "lines": [
   {
@@ -56,35 +38,48 @@
    "size": 112
   }
  ],
- "tags": [],
- "cfont": "cinzel.woff2",
- "cine": [
+ "tags": [
   {
+   "bg": "#f2f2f0",
+   "col": "#15181e",
+   "ring": "#15181e",
+   "rot": 0,
+   "size": 38,
    "text": "TODAY",
-   "x": 440,
-   "y": 418,
-   "size": 96,
-   "ls": 16,
-   "grad": "silver",
-   "rot": -2,
-   "flare": 700,
-   "glow": 0.3,
-   "st": 6,
-   "halo": 32
+   "x": 355,
+   "y": 392
   },
   {
+   "bg": "#f2f2f0",
+   "col": "#15181e",
+   "ring": "#15181e",
+   "rot": 0,
+   "size": 38,
    "text": "1776",
-   "x": 905,
-   "y": 452,
-   "size": 72,
-   "ls": 6,
-   "grad": "gold",
-   "rot": -4,
-   "flare": 300,
-   "glow": 0.55,
-   "st": 6,
-   "halo": 28
+   "x": 778,
+   "y": 428
   }
  ],
- "_how": "map still: thumb_small_map.py (camera [-84,39.8,73,74,0]) then render.js test 3 -> bg.img; portrait flipped so Jefferson faces the map, brightened; map titles in Cinzel (fonts/cinzel.woff2, Google Fonts, OFL); Permanent Marker (Google Fonts, Apache 2.0) -> marker; zones only needed when ow>0"
+ "cfont": "cinzel.woff2",
+ "cine": [],
+ "sarrows": [
+  {
+   "pts": [
+    [
+     768,
+     452
+    ],
+    [
+     650,
+     382
+    ],
+    [
+     536,
+     416
+    ]
+   ],
+   "w": 9
+  }
+ ],
+ "_how": "map still: thumb_small_map.py (camera [-84,39.8,73,74,0]) then render.js test 3 -> bg.img; portrait flipped so Jefferson faces the map, brightened; small TODAY / 1776 tags joined by a white arrow (kept simple: little text); zones only needed when ow>0"
 }
