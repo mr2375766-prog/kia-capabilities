@@ -30,80 +30,85 @@ OXBLOOD, GOLD, LGOLD = '#7d2621', '#d4af37', '#ffd21e'
 FA = .78
 END = W('but') + 1.2
 S = []
+QH = [[W('how') - .25, W('it', 2) + .35, 0]]   # the 1945 pieces step aside while the country slides out (B11)
 def add(type_, a, b, **k):
     d = {'type': type_, 't': [round(a, 3), round(b, 3)] if b is not None else round(a, 3)}; d.update(k); S.append(d); return d
 
 y45 = W('1945'); mv = W('moved')
 # ---- B1 0-2.4  OPEN-1: clouds part while the camera dives; TXT-A the year flies in huge and settles top-left
 add('clouds', 0, None, end=1.25)
-add('ntext', y45 - .1, W('not', 1) - .2, text='1945', xy=[250, 150], size=118, from_='big', glow=LGOLD, stagger=.04, fout=.3)
+add('ntext', y45 - .1, W('not', 1) - .2, text='1945', xy=[250, 150], size=118, from_='big', glow='#8fd0ff', stagger=.04, fout=.3)
 S[-1]['from'] = 'big'; S[-1]['big'] = 3.4; S[-1]['hold'] = .28; del S[-1]['from_']
 add('flash', y45, None, alpha=.35)
 # 1938 Poland drops in as a flag (FILL-1)
 add('zflag2', y45 + .1, mv + 1.4, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='circle', dur=.9, fout=.5,
-    alphaAt=[[mv - .1, mv + 1.4, .25]])
+    alphaAt=[[mv - .1, mv + 1.4, 0]])
 # ---- B2 "a country moved": FILL-6 the country itself slides west, then lands as the real 1945 border
 add('ghost', W('country', 1) - .2, mv + 1.45, names=['pl38'], to=C45, flag='pl', alpha=.85, delay=.45, move=1.0)
-add('zfill', mv + .3, END, names=['pl38'], alpha=0, edge=GOLD, ew=3, glow=4, dash=[13, 9], fin=.4, fout=1.0)       # where it used to be
+add('zfill', mv + .3, END, names=['pl38'], alpha=0, edge='#dfe6ee', ew=3, glow=4, dash=[13, 9], fin=.4, fout=1.0)       # where it used to be
 add('zflag2', mv + 1.25, W('almost') + .5, names=['pl45'], flag='pl', box=BOX, alpha=FA, reveal='fade', dur=.35, fout=.5)
 add('zfill', mv + 1.25, W('almost') + .5, names=['pl45'], alpha=0, edge='#ffffff', ew=3, glow=16, fin=.3, fout=.5)
 # ---- B3 "Not its army. Not its government."  ICON-1 + ICON-2: huge icons slam from the lens, each gets a neon X
 na, ng = W('not', 1), W('not', 2)
-add('icon', na - .05, W('the', 1) - .05, glyph='swords', xy=[760, 520], size=96, big=True, color='#1b1d22', label='ARMY', lsize=46)
-add('xmark', W('army') + .25, W('the', 1) - .05, xy=[760, 520], size=86)
-add('icon', ng - .05, W('the', 1) - .05, glyph='account_balance', xy=[1160, 520], size=96, big=True, color='#1b1d22', label='GOVERNMENT', lsize=46)
-add('xmark', W('government') + .35, W('the', 1) - .05, xy=[1160, 520], size=86)
+add('icon', na - .05, W('the', 1) - .05, glyph='swords', xy=[760, 520], size=120, big=True, color='#1b1d22', label='ARMY', lsize=46)
+add('xmark', W('army') + .25, W('the', 1) - .05, xy=[760, 520], size=104)
+add('icon', ng - .05, W('the', 1) - .05, glyph='account_balance', xy=[1160, 520], size=120, big=True, color='#1b1d22', label='GOVERNMENT', lsize=46)
+add('xmark', W('government') + .35, W('the', 1) - .05, xy=[1160, 520], size=104)
 add('vignette', na - .2, W('the', 1) + .2, strength=.55)
 # ---- B4 "The country itself."  TXT-A neon line from big + white pulse on the new border + flash
-add('ntext', W('the', 1) - .05, W('almost') - .25, text='THE COUNTRY ITSELF', xy=[960, 900], size=88, from_='big', glow=LGOLD, stagger=.025, fout=.3)
+add('ntext', W('the', 1) - .05, W('almost') - .25, text='THE COUNTRY ITSELF', xy=[960, 900], size=88, from_='big', glow='#ff2e45', stagger=.025, fout=.3)
 S[-1]['from'] = 'big'; S[-1]['big'] = 2.4; S[-1]['hold'] = .3; del S[-1]['from_']
 add('flash', W('itself'), None, alpha=.3)
 # ---- B5 "Almost half of its land, in the east, was cut away"  FILL-3 crack splits the pre-war country, the east turns Soviet
 al, cut = W('almost'), W('cut')
 add('zflag2', al - .1, cut + .02, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='fade', dur=.4, fout=.01)
 add('crack', W('half') - .1, END - .6, path=D['lines']['cut_east'], draw=1.6, amp=5, w=3.5, color='#bfe3ff', fout=.6)
-add('zflag2', cut, END, names=['pl_kept'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0)
-add('zflag2', cut, END, names=['pl_lost'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0,
+add('zflag2', cut, END, names=['pl_kept'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH)
+add('zflag2', cut, END, names=['pl_lost'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH,
     to={'t': cut + .05, 'color': OXBLOOD, 'dur': .7, 'alpha': .85})
-add('ntext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[27.0, 52.6], size=54, glow='#ff6b5e', stagger=.03, fout=.3)
+add('ntext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[25.7, 52.1], size=54, glow='#ff6b5e', stagger=.03, fout=.3)
 add('flash', cut, None, alpha=.25)
 # ---- B6 "new land was added in the west"  FILL-1 glossy sweep + ICON-1 plus badge
-add('zflag2', W('new') + .05, END, names=['pl_gained'], flag='pl', box=BOX, alpha=FA, reveal='wipe', **{'from': 'east'}, dur=1.0, edge=None, fout=1.0)
+add('zflag2', W('new') + .05, END, names=['pl_gained'], flag='pl', box=BOX, alpha=FA, reveal='wipe', **{'from': 'east'}, dur=1.0, edge=None, fout=1.0, alphaAt=QH)
 add('zfill', W('new') + .6, W('and', 1) + .4, names=['pl_gained'], alpha=0, edge='#ffffff', ew=3, glow=18, fin=.3, fout=.4)
 add('icon', W('added') - .1, W('and', 1) + .2, glyph='add', lonlat=[16.4, 52.5], size=62, big=True, color='#1f8a4c', label='ADDED', lsize=40)
 add('zfill', W('west', 1) - .2, W('but') - .25, names=['pl45'], alpha=0, edge='#ffffff', ew=2.5, glow=6, fin=.5, fout=.05)
 # ---- B7 "its centre slid about two hundred kilometres west"  TXT-C fast counter riding the moving dot
-add('shift', W('centre') - .2, W('millions') + .2, **{'from': C38, 'to': C45}, move=1.3, mdelay=.25, label='{n} KM', countMove=200, size=92, lift=90)
+add('shift', W('centre') - .2, W('millions') + .2, **{'from': C38, 'to': C45}, move=1.3, mdelay=.25, label='{n} KM', countMove=200, size=92, lift=90, color='#7fdcff', lcolor='#ffffff', lglow='rgba(127,220,255,.4)')
 # ---- B8 "Millions of people were forced to follow it."  ICON-4 flows of people, TXT-A word
 add('crowd', W('millions') - .15, W('breslau') + .1, size=44, gap=.15, speed=.55, groups=[
-    {'color': LGOLD, 'label': {'text': 'POLES', 'll': [24.2, 50.75]},
+    {'color': '#ff5a66', 'label': {'text': 'POLES', 'll': [24.2, 50.75]},
      'paths': [[LWOW, WROCLAW, .18], [WILNO, [18.65, 54.35], -.12], [[23.83, 53.68], [15.2, 53.35], -.1]]},
     {'color': '#eef1f5', 'delay': .3, 'label': {'text': 'GERMANS', 'll': [13.4, 52.25]},
      'paths': [[[17.3, 50.9], [13.6, 51.1], -.15], [[16.6, 54.1], [12.9, 53.7], .15], [[20.5, 53.8], [13.9, 52.7], .12]]}])
-add('ntext', W('millions') - .05, W('breslau') - .5, text='MILLIONS', xy=[960, 170], size=96, from_='big', glow='#ffffff', stagger=.04, fout=.3)
-S[-1]['from'] = 'big'; S[-1]['big'] = 2.2; S[-1]['hold'] = .2; del S[-1]['from_']
+add('scrawl', W('millions') - .05, W('breslau') - .4, text='millions of people', xy=[640, 190], size=84, color='#ffffff', write=.8)   # TXT handwritten note
 # ---- B9 Breslau -> Wroclaw: whip dive, city area glows, photo card flips its name
-add('gfill', W('breslau') - .1, W('and', 2) + .1, names=['city_wroclaw'], color=LGOLD, alpha=.75, dur=.6, fout=.3, edge='#ffffff', glow=16)
+add('gfill', W('breslau') - .1, W('and', 2) + .1, names=['city_wroclaw'], color='#7fdcff', alpha=.75, dur=.6, fout=.3, edge='#ffffff', glow=16)
 add('flapcard', W('breslau') - .15, W('and', 2) + .15, img='breslau_1900.jpg', crop=[0, .05, .85, .88], xy=[1420, 395], w=400, lonlat=WROCLAW, rot=2,
     old='BRESLAU', text='WROCŁAW', old2='GERMANY', text2='POLAND', tn=W('became') + .2, **{'from': 200})
 add('flash', W('became') + .2, None, alpha=.25)
 # ---- B10 Lwow -> Soviet Union -> Lviv, Ukraine: whip east; the land under the city changes colour with each owner (FILL-2)
-add('gfill', W('lvoof') - .1, W('how') - .2, names=['city_lviv'], color=LGOLD, alpha=.8, dur=.5, fout=.3, edge='#ffffff', glow=14)
+add('gfill', W('lvoof') - .1, W('how') - .2, names=['city_lviv'], color='#7fdcff', alpha=.8, dur=.5, fout=.3, edge='#ffffff', glow=14)
 add('gfill', W('soviet') - .1, W('today') + .2, names=['pl_lost'], color=OXBLOOD, alpha=.55, dur=.9, seed=LWOW, fout=.4, edge=None)
-add('gfill', W('today'), W('how') - .2, names=['c_ukraine'], color='#2f6fd1', alpha=.55, dur=1.1, seed=LWOW, fout=.4, to={'t': W('lviv') + .3, 'color': '#e8c21a', 'dur': 1.0, 'seed': [24.0, 48.4]})
+add('zflag2', W('today') - .05, W('how') - .2, names=['c_ukraine'], flag='ua', alpha=.72, reveal='circle', dur=1.0, centre=LWOW, edge='#ffffff', fout=.4)
 add('citybadge', W('lvoof') - .15, W('how') - .15, lonlat=LWOW, off=[0, -140], r=46, size=60, ssize=38,
     states=[{'t': W('lvoof') - .15, 'flag': 'pl', 'sub': 'POLAND'}, {'t': W('soviet'), 'flag': 'su', 'sub': 'SOVIET UNION'}, {'t': W('lviv') - .05, 'flag': 'ua', 'sub': 'UKRAINE'}],
     names=[[W('lvoof') - .15, 'LWÓW'], [W('lviv'), 'LVIV']])
-# ---- B11 "How do you move an entire country?"  FILL-4 spotlight + TXT-E two-line question
-add('spot', W('how') - .1, W('it', 2) + .1, names=['pl45'], dark=.55, color='#ffffff')
-add('title', W('how'), W('it', 2) - .1, lines=[['HOW DO YOU MOVE', 92, '#ffffff'], ['A COUNTRY?', 112, 'gold']], xy=[960, 190], **{'from': .5}, stagger=.2)
+# ---- B11 "How do you move an entire country?"  the country itself lifts out of its border and slides west (FILL-6),
+#      the question rises letter by letter out of the empty map inside the old outline (TXT-F, 3D map letters)
+hw, mvw = W('how'), W('move')
+add('spot', hw - .1, W('it', 2) + .1, names=['pl45'], dark=.5, color='#ffffff')
+add('ghost', hw - .1, W('it', 2) + .25, names=['pl45'], to=[C45[0] - 9.0, C45[1] + .3], flag='pl', alpha=.85, delay=mvw - hw + .05, move=1.1)
+add('zfill', hw - .1, W('it', 2) + .3, names=['pl45'], alpha=0, edge='#ffffff', ew=3, glow=10, dash=[14, 10], fin=.3, fout=.3)
+add('maptext', hw - .02, W('it', 2) + .1, text='HOW DO YOU MOVE', lonlat=[19.9, 52.75], size=.42, color='#ffffff', step=.035, ls=.08)
+add('maptext', W('an'), W('it', 2) + .1, text='AN ENTIRE COUNTRY?', lonlat=[19.9, 51.85], size=.6, color='#ffffff', glow='#ff2e45', step=.04, ls=.05)
 # ---- B12 three men + B13 the 1919 line (CAM-C follows its head)
 add('photo', W('it', 2), W('line') - .1, img='yalta_big3.jpg', crop=[.15, .31, .93, .95], xy=[600, 470], w=920, rot=-2.5, csize=36,
     names=[['CHURCHILL', .17], ['ROOSEVELT', .5], ['STALIN', .83]], filter='saturate(.75) contrast(1.05)')
 add('flash', W('three'), None, alpha=.2)
 cz0 = W('line') - .15
-add('pline', cz0, END, line='curzon_bug', draw=2.2, width=6, color=LGOLD, glow=10, casing=.65, cw=5, fout=1.0)
-add('leader', W('british') - .2, W('but') + .2, lonlat=[23.62, 51.55], text='CURZON LINE', sub='1919', subAt=W('1919'), ssize=46, size=62, h=150, dx=-60)
+add('pline', cz0, END, line='curzon_bug', draw=2.2, width=6, color='#7fdcff', glow=10, casing=.65, cw=5, fout=1.0)
+add('leader', W('british') - .2, W('but') + .2, lonlat=[23.62, 51.55], text='CURZON LINE', sub='1919', subAt=W('1919'), ssize=46, size=62, h=150, dx=-60, bar='#7fdcff')
 # ---- B14 "But this wasn't the first time Poland was redrawn"  montage: history rewinds through Poland's borders (one shape per 0.4 s)
 b0 = W('first') - .1
 MONT = [('pl38', 1938), ('pl1920', 1920), ('p1783', 1772), ('cw1600', 1600)]
@@ -112,13 +117,15 @@ for i, (z, yr) in enumerate(MONT):
     a = b0 + i * .42
     add('zfill', a, a + .5 if i < len(MONT) - 1 else W('for') + .1, names=[z], alpha=.35, color='#c4283b', edge='#ffffff', ew=3, glow=16, fin=.06, fout=.12)
 add('roll', b0 - .3, W('for') + .3, keys=[[b0 - .3, 1945]] + [[b0 + i * .42 + .05, yr] for i, (z, yr) in enumerate(MONT)], rd=.32, xy=[60, 150], left=True,
-    size=96, panel=True, label='REDRAWN', accent=LGOLD, enter='drop')
+    size=96, panel=True, label='REDRAWN', accent='#ff4655', enter='drop')
 # ---- B15 "For 123 years there was no independent Poland at all"  FILL-5 the three empires pop in one by one, counter, name falls apart
 f0 = W('for')
-for i, (z, col) in enumerate((('p95_ru', '#2f6db5'), ('p95_pr', '#8a6bd1'), ('p95_at', '#d9a21b'))):
+# old Commonwealth land (hb 1715) split by the 1914 empire borders (CShapes), zones_hook.py
+for i, (z, col, nm, ll) in enumerate((('p14_ru', '#2f6db5', 'RUSSIA', [27.6, 53.6]), ('p14_de', '#8a6bd1', 'PRUSSIA', [17.2, 53.0]), ('p14_at', '#d9a21b', 'AUSTRIA', [22.6, 49.8]))):
     add('gfill', f0 + .15 + i * .14, 52.0, names=[z], color=col, alpha=.62, dur=.7, fout=.6)
-add('count', f0 - .05, 52.0, count={'from': 0, 'to': 123, 't': W('one'), 'dur': 1.0}, raw=True, size=190, label='YEARS', lsize=56, xy=[960, 330])
-add('maptext', W('independent') - .1, 52.0, text='POLAND', lonlat=[19.4, 51.6], size=1.3, color='#efe9da', step=.06, out=W('at') + .05, ostep=.1, oorder=[3, 0, 5, 1, 4, 2])
+    add('maptext', f0 + .45 + i * .14, 52.0, text=nm, lonlat=ll, size=.42, color='#f2efe6', step=.03)
+add('count', f0 - .05, 52.0, count={'from': 0, 'to': 123, 't': W('one'), 'dur': 1.0}, raw=True, size=190, color='#ffffff', glow='#ff2e45', label='YEARS', lsize=56, xy=[330, 240])
+add('maptext', W('independent') - .1, 52.0, text='POLAND', lonlat=[21.6, 52.2], size=1.3, color='#efe9da', step=.06, out=W('at') + .05, ostep=.1, oorder=[3, 0, 5, 1, 4, 2])
 add('flash', W('at'), None, alpha=.3)
 
 LAYER = {'gfill': 0, 'zflag2': 0, 'zfill': 0, 'ghost': .5, 'crack': 1, 'shift': 1, 'crowd': 1, 'spot': .8, 'vignette': .9,
@@ -139,11 +146,11 @@ P['cam2'] = {'start': {'lon': 18.6, 'lat': 52.6, 'dist': 42, 'pitch': 62, 'head'
     {'t': W('breslau') - .7, 'd': .8, 'lon': WROCLAW[0], 'lat': WROCLAW[1] + .3, 'dist': 6.0, 'pitch': 52, 'head': -32},  # whip dive to Wroclaw
     {'t': W('breslau') + .25, 'd': 3.2, 'head': 30, 'pd': .004},                                                          # CAM orbit
     {'t': W('lvoof') - .5, 'd': .9, 'lon': LWOW[0], 'lat': LWOW[1] + .35, 'dist': 6.5, 'pitch': 60, 'head': 10},          # whip east
-    {'t': W('today') - .2, 'd': 1.6, 'lon': 25.5, 'lat': 49.6, 'dist': 11.0, 'pitch': 64, 'head': 2, 'zd': .07},         # pull out: Ukraine fills
-    {'t': W('how') - .5, 'd': .9, 'lon': 21.0, 'lat': 52.1, 'dist': 15.5, 'pitch': 84, 'head': 0, 'zd': .08},            # wide for the question
+    {'t': W('today') - .2, 'd': 1.6, 'lon': 25.0, 'lat': 49.8, 'dist': 9.0, 'pitch': 62, 'head': 2, 'zd': .07},         # pull out: Ukraine fills
+    {'t': W('how') - .5, 'd': .9, 'lon': 19.6, 'lat': 52.2, 'dist': 12.5, 'pitch': 82, 'head': 0, 'zd': .08},            # wide for the question
     {'t': W('it', 2) + .1, 'd': 1.5, 'lon': 23.5, 'lat': 52.0, 'dist': 8.0, 'pitch': 58, 'head': -16, 'zd': .06},        # toward the eastern border
     {'t': W('but') - .4, 'd': .9, 'lon': 23.5, 'lat': 54.0, 'dist': 27, 'pitch': 82, 'head': -4, 'zd': .07},             # wide: room for the old borders
-    {'t': W('for') - .2, 'd': 1.2, 'lon': 21.5, 'lat': 52.3, 'dist': 19, 'pitch': 76, 'head': 4, 'zd': .07},
+    {'t': W('for') - .2, 'd': 1.4, 'lon': 23.4, 'lat': 52.8, 'dist': 24, 'pitch': 78, 'head': 2, 'zd': .07},
   ],
   'punch': [[y45, .25], [na, .14], [ng, .14], [W('itself') - .05, .24], [cut, .18], [W('added'), .12], [W('kilometres'), .12],
             [W('became') + .2, .1], [W('soviet'), .1], [W('how'), .18], [W('three'), .12], [W('at'), .2]],
@@ -160,7 +167,7 @@ ev = [('whoosh_big', .55, -6), ('boom', y45, -4), ('rumble', mv + .2, -4), ('who
       ('whoosh_soft', W('and', 1) - .2, -8), ('slide', W('centre') + .1, -7), ('tick', W('kilometres'), -6),
       ('train', W('millions') - .1, -12), ('whoosh_fast', W('breslau') - .25, -4), ('shutter', W('breslau') + .05, -8), ('typing', W('became') + .2, -8),
       ('whoosh_big', W('lvoof') - .1, -6), ('pop', W('soviet'), -8), ('pop', W('lviv') - .05, -8),
-      ('whoosh_fast', W('how') - .3, -6), ('hit', W('how'), -5), ('shutter', W('it', 2), -6), ('marker', cz0, -5),
+      ('whoosh_fast', W('how') - .3, -6), ('hit', W('how'), -5), ('rumble', W('move') + .1, -5), ('slide', W('move') + .15, -7), ('shutter', W('it', 2), -6), ('marker', cz0, -5),
       ('riser', W('but') - .2, -7), ('revswell', b0, -8)] + \
      [('stamp', b0 + i * .42 + .05, -11) for i in range(len(MONT))] + \
      [('thud', f0 + .15 + i * .14, -8) for i in range(3)] + [('boom', W('at'), -1)]

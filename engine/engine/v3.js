@@ -94,7 +94,7 @@ shift(s,T){const [a,b]=tw(s),L=life(T,a,b,.3,.4);if(!L)return;const p=proj(...s.
  if(u>0){fx.strokeStyle=col;fx.shadowColor=col;fx.shadowBlur=8;fx.lineWidth=5;fx.setLineDash([16,11]);fx.beginPath();fx.moveTo(...p);fx.lineTo(...m);fx.stroke();fx.setLineDash([]);
   fx.fillStyle='#fff';fx.shadowColor='rgba(0,0,0,.6)';fx.beginPath();fx.arc(m[0],m[1],11,0,7);fx.fill();fx.fillStyle=col;fx.beginPath();fx.arc(m[0],m[1],6,0,7);fx.fill();
   if(u>.98){const pr=((T-a-md-(s.move??1.6))%1.5)/1.5;fx.globalAlpha=L.o*(1-pr);fx.strokeStyle=col;fx.lineWidth=3;fx.beginPath();fx.arc(q[0],q[1],11+pr*30,0,7);fx.stroke()}}
- fx.restore();if(s.label){const lx=(p[0]+q[0])/2,ly=Math.min(p[1],q[1])-(s.lift??70);mtext(s.countMove!=null?s.label.replace('{n}',Math.round(s.countMove*u)):cnt(s,s.label,TC),lx,ly,s.size??72,{color:'gold',alpha:L.o*clamp((T-a-.5)/.25),ls:3,glow:'rgba(255,170,0,.25)',gb:.25})}},
+ fx.restore();if(s.label){const lx=(p[0]+q[0])/2,ly=Math.min(p[1],q[1])-(s.lift??70);mtext(s.countMove!=null?s.label.replace('{n}',Math.round(s.countMove*u)):cnt(s,s.label,TC),lx,ly,s.size??72,{color:s.lcolor??'gold',alpha:L.o*clamp((T-a-.5)/.25),ls:3,glow:s.lglow??'rgba(255,170,0,.25)',gb:.25})}},
 // archive photo card (PORTRAIT-02 family): white frame, slight tilt, slides in; caption under it
 photo(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const img=PIMG[s.img],[x,y]=s.xy??[520,470],w=s.w??640,cr=s.crop??[0,0,1,1],sw=img.width*(cr[2]-cr[0]),sh=img.height*(cr[3]-cr[1]),h=w*sh/sw,e=S5((T-a)/.6),fr=12;
  fx.save();fx.globalAlpha=clamp((T-a)/.15)*L.o;fx.translate(x+(1-e)*(s.from??-140),y+(1-e)*30);fx.rotate((s.rot??-2.5)*Math.PI/180*(1+(1-e)));const sc=(1+.04*(T-a)/(b-a))*(1+.06*(1-e));fx.scale(sc,sc);

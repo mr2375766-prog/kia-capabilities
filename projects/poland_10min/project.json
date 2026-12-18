@@ -111,7 +111,7 @@
 [
 3.0829999999999997,
 4.583,
-0.25
+0
 ]
 ]
 },
@@ -125,7 +125,7 @@
 "pl38"
 ],
 "alpha": 0,
-"edge": "#d4af37",
+"edge": "#dfe6ee",
 "ew": 3,
 "glow": 4,
 "dash": [
@@ -212,7 +212,14 @@
 "alpha": 0.78,
 "reveal": "cut",
 "edge": null,
-"fout": 1.0
+"fout": 1.0,
+"alphaAt": [
+[
+32.597,
+36.043,
+0
+]
+]
 },
 {
 "type": "zflag2",
@@ -234,6 +241,13 @@
 "reveal": "cut",
 "edge": null,
 "fout": 1.0,
+"alphaAt": [
+[
+32.597,
+36.043,
+0
+]
+],
 "to": {
 "t": 12.637,
 "color": "#7d2621",
@@ -262,7 +276,14 @@
 "from": "east",
 "dur": 1.0,
 "edge": null,
-"fout": 1.0
+"fout": 1.0,
+"alphaAt": [
+[
+32.597,
+36.043,
+0
+]
+]
 },
 {
 "type": "zfill",
@@ -305,7 +326,7 @@
 "names": [
 "city_wroclaw"
 ],
-"color": "#ffd21e",
+"color": "#7fdcff",
 "alpha": 0.75,
 "dur": 0.6,
 "fout": 0.3,
@@ -321,7 +342,7 @@
 "names": [
 "city_lviv"
 ],
-"color": "#ffd21e",
+"color": "#7fdcff",
 "alpha": 0.8,
 "dur": 0.5,
 "fout": 0.3,
@@ -348,31 +369,44 @@
 "edge": null
 },
 {
-"type": "gfill",
+"type": "zflag2",
 "t": [
-30.083,
+30.033,
 32.647
 ],
 "names": [
 "c_ukraine"
 ],
-"color": "#2f6fd1",
-"alpha": 0.55,
-"dur": 1.1,
-"seed": [
+"flag": "ua",
+"alpha": 0.72,
+"reveal": "circle",
+"dur": 1.0,
+"centre": [
 24.03,
 49.84
 ],
-"fout": 0.4,
-"to": {
-"t": 31.05,
-"color": "#e8c21a",
-"dur": 1.0,
-"seed": [
-24.0,
-48.4
-]
-}
+"edge": "#ffffff",
+"fout": 0.4
+},
+{
+"type": "zfill",
+"t": [
+32.747,
+35.993
+],
+"names": [
+"pl45"
+],
+"alpha": 0,
+"edge": "#ffffff",
+"ew": 3,
+"glow": 10,
+"dash": [
+14,
+10
+],
+"fin": 0.3,
+"fout": 0.3
 },
 {
 "type": "grade",
@@ -460,7 +494,7 @@
 51.85
 ],
 "names": [
-"p95_ru"
+"p14_ru"
 ],
 "color": "#2f6db5",
 "alpha": 0.62,
@@ -474,7 +508,7 @@
 51.85
 ],
 "names": [
-"p95_pr"
+"p14_de"
 ],
 "color": "#8a6bd1",
 "alpha": 0.62,
@@ -488,7 +522,7 @@
 51.85
 ],
 "names": [
-"p95_at"
+"p14_at"
 ],
 "color": "#d9a21b",
 "alpha": 0.62,
@@ -512,6 +546,24 @@
 "alpha": 0.85,
 "delay": 0.45,
 "move": 1.0
+},
+{
+"type": "ghost",
+"t": [
+32.747,
+35.943
+],
+"names": [
+"pl45"
+],
+"to": [
+10.399999999999999,
+52.379999999999995
+],
+"flag": "pl",
+"alpha": 0.85,
+"delay": 0.55,
+"move": 1.1
 },
 {
 "names": [
@@ -2121,7 +2173,7 @@
 "line": "curzon_bug",
 "draw": 2.2,
 "width": 6,
-"color": "#ffd21e",
+"color": "#7fdcff",
 "glow": 10,
 "casing": 0.65,
 "cw": 5,
@@ -2136,7 +2188,7 @@
 "names": [
 "pl45"
 ],
-"dark": 0.55,
+"dark": 0.5,
 "color": "#ffffff"
 },
 {
@@ -3108,7 +3160,10 @@
 "label": "{n} KM",
 "countMove": 200,
 "size": 92,
-"lift": 90
+"lift": 90,
+"color": "#7fdcff",
+"lcolor": "#ffffff",
+"lglow": "rgba(127,220,255,.4)"
 },
 {
 "type": "crowd",
@@ -3121,7 +3176,7 @@
 "speed": 0.55,
 "groups": [
 {
-"color": "#ffd21e",
+"color": "#ff5a66",
 "label": {
 "text": "POLES",
 "ll": [
@@ -3216,13 +3271,91 @@
 {
 "type": "maptext",
 "t": [
+32.827,
+35.793
+],
+"text": "HOW DO YOU MOVE",
+"lonlat": [
+19.9,
+52.75
+],
+"size": 0.42,
+"color": "#ffffff",
+"step": 0.035,
+"ls": 0.08
+},
+{
+"type": "maptext",
+"t": [
+33.763,
+35.793
+],
+"text": "AN ENTIRE COUNTRY?",
+"lonlat": [
+19.9,
+51.85
+],
+"size": 0.6,
+"color": "#ffffff",
+"glow": "#ff2e45",
+"step": 0.04,
+"ls": 0.05
+},
+{
+"type": "maptext",
+"t": [
+46.842,
+51.85
+],
+"text": "RUSSIA",
+"lonlat": [
+27.6,
+53.6
+],
+"size": 0.42,
+"color": "#f2efe6",
+"step": 0.03
+},
+{
+"type": "maptext",
+"t": [
+46.982,
+51.85
+],
+"text": "PRUSSIA",
+"lonlat": [
+17.2,
+53.0
+],
+"size": 0.42,
+"color": "#f2efe6",
+"step": 0.03
+},
+{
+"type": "maptext",
+"t": [
+47.122,
+51.85
+],
+"text": "AUSTRIA",
+"lonlat": [
+22.6,
+49.8
+],
+"size": 0.42,
+"color": "#f2efe6",
+"step": 0.03
+},
+{
+"type": "maptext",
+"t": [
 49.167,
 51.85
 ],
 "text": "POLAND",
 "lonlat": [
-19.4,
-51.6
+21.6,
+52.2
 ],
 "size": 1.3,
 "color": "#efe9da",
@@ -5302,7 +5435,7 @@
 760,
 520
 ],
-"size": 96,
+"size": 120,
 "big": true,
 "color": "#1b1d22",
 "label": "ARMY",
@@ -5319,7 +5452,7 @@
 1160,
 520
 ],
-"size": 96,
+"size": 120,
 "big": true,
 "color": "#1b1d22",
 "label": "GOVERNMENT",
@@ -5403,7 +5536,8 @@
 "ssize": 46,
 "size": 62,
 "h": 150,
-"dx": -60
+"dx": -60,
+"bar": "#7fdcff"
 },
 {
 "flag": "pl",
@@ -6695,7 +6829,7 @@
 760,
 520
 ],
-"size": 86
+"size": 104
 },
 {
 "type": "xmark",
@@ -6707,7 +6841,7 @@
 1160,
 520
 ],
-"size": 86
+"size": 104
 },
 {
 "lonlat": [
@@ -7175,7 +7309,7 @@
 150
 ],
 "size": 118,
-"glow": "#ffd21e",
+"glow": "#8fd0ff",
 "stagger": 0.04,
 "fout": 0.3,
 "from": "big",
@@ -7194,7 +7328,7 @@
 900
 ],
 "size": 88,
-"glow": "#ffd21e",
+"glow": "#ff2e45",
 "stagger": 0.025,
 "fout": 0.3,
 "from": "big",
@@ -7209,57 +7343,13 @@
 ],
 "text": "SOVIET UNION",
 "lonlat": [
-27.0,
-52.6
+25.7,
+52.1
 ],
 "size": 54,
 "glow": "#ff6b5e",
 "stagger": 0.03,
 "fout": 0.3
-},
-{
-"type": "ntext",
-"t": [
-20.077,
-22.515
-],
-"text": "MILLIONS",
-"xy": [
-960,
-170
-],
-"size": 96,
-"glow": "#ffffff",
-"stagger": 0.04,
-"fout": 0.3,
-"from": "big",
-"big": 2.2,
-"hold": 0.2
-},
-{
-"type": "title",
-"t": [
-32.847,
-35.593
-],
-"lines": [
-[
-"HOW DO YOU MOVE",
-92,
-"#ffffff"
-],
-[
-"A COUNTRY?",
-112,
-"gold"
-]
-],
-"xy": [
-960,
-190
-],
-"from": 0.5,
-"stagger": 0.2
 },
 {
 "type": "count",
@@ -7275,11 +7365,13 @@
 },
 "raw": true,
 "size": 190,
+"color": "#ffffff",
+"glow": "#ff2e45",
 "label": "YEARS",
 "lsize": 56,
 "xy": [
-960,
-330
+330,
+240
 ]
 },
 {
@@ -7319,7 +7411,7 @@
 "size": 96,
 "panel": true,
 "label": "REDRAWN",
-"accent": "#ffd21e",
+"accent": "#ff4655",
 "enter": "drop"
 },
 {
@@ -8986,6 +9078,21 @@
 ]
 },
 {
+"type": "scrawl",
+"t": [
+20.077,
+22.615
+],
+"text": "millions of people",
+"xy": [
+640,
+190
+],
+"size": 84,
+"color": "#ffffff",
+"write": 0.8
+},
+{
 "type": "flapcard",
 "t": [
 22.865,
@@ -9671,6 +9778,18 @@
 "sfx": "hit",
 "t": 32.847,
 "gain": -5,
+"align": "start"
+},
+{
+"sfx": "rumble",
+"t": 33.447,
+"gain": -5,
+"align": "start"
+},
+{
+"sfx": "slide",
+"t": 33.497,
+"gain": -7,
 "align": "start"
 },
 {
@@ -11329,20 +11448,20 @@
 {
 "t": 29.883,
 "d": 1.6,
-"lon": 25.5,
-"lat": 49.6,
-"dist": 11.0,
-"pitch": 64,
+"lon": 25.0,
+"lat": 49.8,
+"dist": 9.0,
+"pitch": 62,
 "head": 2,
 "zd": 0.07
 },
 {
 "t": 32.347,
 "d": 0.9,
-"lon": 21.0,
-"lat": 52.1,
-"dist": 15.5,
-"pitch": 84,
+"lon": 19.6,
+"lat": 52.2,
+"dist": 12.5,
+"pitch": 82,
 "head": 0,
 "zd": 0.08
 },
@@ -11368,12 +11487,12 @@
 },
 {
 "t": 46.192,
-"d": 1.2,
-"lon": 21.5,
-"lat": 52.3,
-"dist": 19,
-"pitch": 76,
-"head": 4,
+"d": 1.4,
+"lon": 23.4,
+"lat": 52.8,
+"dist": 24,
+"pitch": 78,
+"head": 2,
 "zd": 0.07
 },
 {
