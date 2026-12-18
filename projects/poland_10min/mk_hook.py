@@ -44,7 +44,7 @@ add('flash', y45, None, alpha=.35)
 add('zflag2', y45 + .1, mv + 1.4, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='circle', dur=.9, fout=.5,
     alphaAt=[[mv - .1, mv + 1.4, 0]])
 # ---- B2 "a country moved": FILL-6 the country itself slides west, then lands as the real 1945 border
-add('ghost', W('country', 1) - .2, mv + 1.45, names=['pl38'], to=C45, flag='pl', alpha=.85, delay=.45, move=1.0)
+add('ghost', W('country', 1) - .2, mv + 1.3, names=['pl38'], to=C45, flag='pl', alpha=.9, delay=mv - W('country', 1) + .2, move=.85)
 add('zfill', mv + .3, END, names=['pl38'], alpha=0, edge='#dfe6ee', ew=3, glow=4, dash=[13, 9], fin=.4, fout=1.0)       # where it used to be
 add('zflag2', mv + 1.25, W('almost') + .5, names=['pl45'], flag='pl', box=BOX, alpha=FA, reveal='fade', dur=.35, fout=.5)
 add('zfill', mv + 1.25, W('almost') + .5, names=['pl45'], alpha=0, edge='#ffffff', ew=3, glow=16, fin=.3, fout=.5)
@@ -137,7 +137,7 @@ P['scenes'] = S
 P['cam2'] = {'start': {'lon': 18.6, 'lat': 52.6, 'dist': 42, 'pitch': 62, 'head': -18},
   'moves': [
     {'t': 0.0, 'd': 1.6, 'lon': 20.6, 'lat': 51.8, 'dist': 15.5, 'pitch': 52, 'head': -16, 'zd': .07},                   # OPEN-1 dive through the clouds
-    {'t': mv - .35, 'd': 1.3, 'lon': 19.8, 'lat': 52.0, 'dist': 17.5, 'pitch': 66, 'head': -6, 'zd': .06},               # pull out: watch it slide
+    {'t': mv - .45, 'd': 1.3, 'lon': 20.9, 'lat': 52.0, 'dist': 12.0, 'pitch': 72, 'head': -4, 'zd': .06},               # push in: the slide fills the frame
     {'t': na - .3, 'd': .9, 'lon': 19.6, 'lat': 52.0, 'dist': 13.5, 'pitch': 60, 'head': 6, 'zd': .08},                  # push in for the icons
     {'t': al - .55, 'd': .8, 'lon': 22.4, 'lat': 52.3, 'dist': 13.0, 'pitch': 80, 'head': 0, 'zd': .06},                 # CAM-B whip to top-down
     {'t': W('new') - .35, 'd': .8, 'lon': 17.6, 'lat': 52.4, 'dist': 11.5, 'pitch': 64, 'head': -12, 'zd': .08},         # CAM-B whip west

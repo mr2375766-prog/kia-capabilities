@@ -86,7 +86,7 @@ X = np.abs(np.fft.rfft(au[idx] * np.hanning(n), axis=1)) if nf else np.zeros((0,
 fr_hz = np.fft.rfftfreq(n, 1 / SR)
 edges = np.geomspace(40, 8000, SPH + 1)               # log frequency rows
 bands = np.stack([X[:, (fr_hz >= lo) & (fr_hz < hi)].mean(1) if ((fr_hz >= lo) & (fr_hz < hi)).any() else np.zeros(len(X)) for lo, hi in zip(edges[:-1], edges[1:])], 1)
-S = 20 * np.log10(bands + 1e-7); S = np.clip((S - (S.max() - 70)) / 70, 0, 1) if len(S) else S
+S = 20 * np.log10(bands + 1e-7); S = np.clip((S - max(S.max() - 70, -95)) / 70, 0, 1) if len(S) else S   # floor: a silent track stays black
 flux = np.r_[0, np.maximum(0, np.diff(np.log1p(X), axis=0)).sum(1)] if len(X) else np.zeros(0)
 hits = []
 if len(flux) > 2:
