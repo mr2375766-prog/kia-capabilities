@@ -88,6 +88,17 @@
 ],
 "scenes": [
 {
+"type": "grade",
+"t": [
+0,
+53.0
+],
+"sat": 0.6,
+"sepia": 0,
+"bright": 0.95,
+"fade": 0.6
+},
+{
 "type": "zflag2",
 "t": [
 0.95,
@@ -7343,10 +7354,11 @@
 ],
 "text": "SOVIET UNION",
 "lonlat": [
-25.7,
-52.1
+24.55,
+51.7
 ],
-"size": 54,
+"rot": -83,
+"size": 50,
 "glow": "#ff6b5e",
 "stagger": 0.03,
 "fout": 0.3
@@ -9528,23 +9540,8 @@
 },
 {
 "type": "flash",
-"t": 8.123,
-"alpha": 0.3
-},
-{
-"type": "flash",
 "t": 12.587,
 "alpha": 0.25
-},
-{
-"type": "flash",
-"t": 25.09,
-"alpha": 0.25
-},
-{
-"type": "flash",
-"t": 36.11,
-"alpha": 0.2
 },
 {
 "type": "flash",
@@ -9699,12 +9696,6 @@
 "align": "start"
 },
 {
-"sfx": "glitch",
-"t": 5.18,
-"gain": -10,
-"align": "start"
-},
-{
 "sfx": "whoosh_fast",
 "t": 5.843,
 "gain": -7,
@@ -9714,12 +9705,6 @@
 "sfx": "thud",
 "t": 5.993,
 "gain": -6,
-"align": "start"
-},
-{
-"sfx": "glitch",
-"t": 6.627,
-"gain": -10,
 "align": "start"
 },
 {
@@ -13111,15 +13096,7 @@
 ],
 "shake": [
 [
-3.633,
-0.03
-],
-[
 12.587,
-0.04
-],
-[
-50.433,
 0.035
 ],
 [

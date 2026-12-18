@@ -37,6 +37,8 @@ def add(type_, a, b, **k):
 y45 = W('1945'); mv = W('moved')
 # ---- B1 0-2.4  OPEN-1: clouds part while the camera dives; TXT-A the year flies in huge and settles top-left
 add('clouds', 0, None, end=1.25)
+# references (France / Reisen / Aerial): muted base map, so the highlighted country is the only strong colour
+add('grade', 0, W('but') - .3, sat=.6, sepia=0, bright=.95, fade=.6)
 add('ntext', y45 - .1, W('not', 1) - .2, text='1945', xy=[250, 150], size=118, from_='big', glow='#8fd0ff', stagger=.04, fout=.3)
 S[-1]['from'] = 'big'; S[-1]['big'] = 3.4; S[-1]['hold'] = .28; del S[-1]['from_']
 add('flash', y45, None, alpha=.35)
@@ -58,7 +60,6 @@ add('vignette', na - .2, W('the', 1) + .2, strength=.55)
 # ---- B4 "The country itself."  TXT-A neon line from big + white pulse on the new border + flash
 add('ntext', W('the', 1) - .05, W('almost') - .25, text='THE COUNTRY ITSELF', xy=[960, 900], size=88, from_='big', glow='#ff2e45', stagger=.025, fout=.3)
 S[-1]['from'] = 'big'; S[-1]['big'] = 2.4; S[-1]['hold'] = .3; del S[-1]['from_']
-add('flash', W('itself'), None, alpha=.3)
 # ---- B5 "Almost half of its land, in the east, was cut away"  FILL-3 crack splits the pre-war country, the east turns Soviet
 al, cut = W('almost'), W('cut')
 add('zflag2', al - .1, cut + .02, names=['pl38'], flag='pl', box=BOX, alpha=FA, reveal='fade', dur=.4, fout=.01)
@@ -66,7 +67,7 @@ add('crack', W('half') - .1, END - .6, path=D['lines']['cut_east'], draw=1.6, am
 add('zflag2', cut, END, names=['pl_kept'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH)
 add('zflag2', cut, END, names=['pl_lost'], flag='pl', box=BOX, alpha=FA, reveal='cut', edge=None, fout=1.0, alphaAt=QH,
     to={'t': cut + .05, 'color': OXBLOOD, 'dur': .7, 'alpha': .85})
-add('ntext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[25.7, 52.1], size=54, glow='#ff6b5e', stagger=.03, fout=.3)
+add('ntext', cut + .25, W('new') + .1, text='SOVIET UNION', lonlat=[24.55, 51.7], rot=-83, size=50, glow='#ff6b5e', stagger=.03, fout=.3)   # written along the new border (Reisen style)
 add('flash', cut, None, alpha=.25)
 # ---- B6 "new land was added in the west"  FILL-1 glossy sweep + ICON-1 plus badge
 add('zflag2', W('new') + .05, END, names=['pl_gained'], flag='pl', box=BOX, alpha=FA, reveal='wipe', **{'from': 'east'}, dur=1.0, edge=None, fout=1.0, alphaAt=QH)
@@ -86,7 +87,6 @@ add('scrawl', W('millions') - .05, W('breslau') - .4, text='millions of people',
 add('gfill', W('breslau') - .1, W('and', 2) + .1, names=['city_wroclaw'], color='#7fdcff', alpha=.75, dur=.6, fout=.3, edge='#ffffff', glow=16)
 add('flapcard', W('breslau') - .15, W('and', 2) + .15, img='breslau_1900.jpg', crop=[0, .05, .85, .88], xy=[1420, 395], w=400, lonlat=WROCLAW, rot=2,
     old='BRESLAU', text='WROCŁAW', old2='GERMANY', text2='POLAND', tn=W('became') + .2, **{'from': 200})
-add('flash', W('became') + .2, None, alpha=.25)
 # ---- B10 Lwow -> Soviet Union -> Lviv, Ukraine: whip east; the land under the city changes colour with each owner (FILL-2)
 add('gfill', W('lvoof') - .1, W('how') - .2, names=['city_lviv'], color='#7fdcff', alpha=.8, dur=.5, fout=.3, edge='#ffffff', glow=14)
 add('gfill', W('soviet') - .1, W('today') + .2, names=['pl_lost'], color=OXBLOOD, alpha=.55, dur=.9, seed=LWOW, fout=.4, edge=None)
@@ -105,7 +105,6 @@ add('maptext', W('an'), W('it', 2) + .1, text='AN ENTIRE COUNTRY?', lonlat=[19.9
 # ---- B12 three men + B13 the 1919 line (CAM-C follows its head)
 add('photo', W('it', 2), W('line') - .1, img='yalta_big3.jpg', crop=[.15, .31, .93, .95], xy=[600, 470], w=920, rot=-2.5, csize=36,
     names=[['CHURCHILL', .17], ['ROOSEVELT', .5], ['STALIN', .83]], filter='saturate(.75) contrast(1.05)')
-add('flash', W('three'), None, alpha=.2)
 cz0 = W('line') - .15
 add('pline', cz0, END, line='curzon_bug', draw=2.2, width=6, color='#7fdcff', glow=10, casing=.65, cw=5, fout=1.0)
 add('leader', W('british') - .2, W('but') + .2, lonlat=[23.62, 51.55], text='CURZON LINE', sub='1919', subAt=W('1919'), ssize=46, size=62, h=150, dx=-60, bar='#7fdcff')
@@ -154,14 +153,14 @@ P['cam2'] = {'start': {'lon': 18.6, 'lat': 52.6, 'dist': 42, 'pitch': 62, 'head'
   ],
   'punch': [[y45, .25], [na, .14], [ng, .14], [W('itself') - .05, .24], [cut, .18], [W('added'), .12], [W('kilometres'), .12],
             [W('became') + .2, .1], [W('soviet'), .1], [W('how'), .18], [W('three'), .12], [W('at'), .2]],
-  'shake': [[mv + .45, .03], [cut, .04], [W('at'), .035]],
+  'shake': [[cut, .035]],
   'follow': [{'a': W('half') - .1, 'b': cut + .5, 't0': W('half') - .1, 'dur': 1.6, 'lead': .02, 'path': D['lines']['cut_east'][::2]},
              {'a': cz0, 'b': cz0 + 2.9, 't0': cz0, 'dur': 2.2, 'lead': .02, 'path': D['lines']['curzon_bug'][::4]}]}
 
 # ---------- cue sheet: one sound per change (library §0.6) ----------
 ev = [('whoosh_big', .55, -6), ('boom', y45, -4), ('rumble', mv + .2, -4), ('whoosh_soft', mv + .3, -8),
-      ('whoosh_fast', na - .1, -7), ('swords', na + .05, -8), ('glitch', W('army') + .25, -10),
-      ('whoosh_fast', ng - .1, -7), ('thud', ng + .05, -6), ('glitch', W('government') + .35, -10),
+      ('whoosh_fast', na - .1, -7), ('swords', na + .05, -8),
+      ('whoosh_fast', ng - .1, -7), ('thud', ng + .05, -6),
       ('slam', W('the', 1), -3), ('whoosh_fast', al - .2, -6), ('crack', W('half') - .05, -4), ('hit', cut, -2),
       ('whoosh_fast', W('new') - .1, -6), ('revswell', W('new'), -8), ('flag', W('added') - .05, -8),
       ('whoosh_soft', W('and', 1) - .2, -8), ('slide', W('centre') + .1, -7), ('tick', W('kilometres'), -6),
