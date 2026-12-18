@@ -8623,7 +8623,7 @@
 "type": "fchip",
 "t": [
 119.69,
-125.59
+123.89
 ]
 },
 {
@@ -12254,7 +12254,9 @@
 "part": "PART TWO",
 "text": "THE PARTITIONS",
 "sub": "1772 – 1795",
-"fout": 0.5,
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 123.74,
@@ -12265,6 +12267,9 @@
 "part": "PART THREE",
 "text": "THE GHOST STATE",
 "sub": "1795 – 1918",
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 229.53,
@@ -12275,6 +12280,9 @@
 "part": "PART FOUR",
 "text": "REBORN",
 "sub": "1918 – 1939",
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 291.13,
@@ -12285,6 +12293,9 @@
 "part": "PART FIVE",
 "text": "ERASED AGAIN",
 "sub": "1939 – 1945",
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 375.63,
@@ -12295,6 +12306,9 @@
 "part": "PART SIX",
 "text": "THE MOVE",
 "sub": "1945",
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 451.94,
@@ -12305,6 +12319,9 @@
 "part": "PART SEVEN",
 "text": "THE NEW MAP",
 "sub": "1945 – TODAY",
+"corner": true,
+"fin": 0.5,
+"fout": 0.6,
 "type": "ccard",
 "t": [
 554.44,

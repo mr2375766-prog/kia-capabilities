@@ -113,6 +113,22 @@ silo(s,T){const [a,b]=tw(s),L=life(T,a,b,.01,s.fout??.45);if(!L)return;const R=s
  fx.save();fx.globalAlpha=L.o*S5((T-a-.2)/.5);if(dr>1){fx.save();fx.beginPath();fx.rect(-400,-400,2720,1880);fx.arc(c[0],c[1],dr,0,7);fx.clip('evenodd')}edgeStroke(R,'#ffffff',2.8,14,null);if(dr>1)fx.restore();if(dr>1){fx.strokeStyle='#ffffff';fx.lineWidth=3;fx.shadowColor='#ffffff';fx.shadowBlur=14;fx.beginPath();fx.arc(c[0],c[1],dr,0,7);fx.stroke()}fx.restore()},
 // ccard: calm documentary chapter card - light wide-tracked title, small gold part line, thin rule, slow tracking drift
 ccard(s,T){const [a,b]=tw(s),L=life(T,a,b,s.fin??.9,s.fout??.8);if(!L)return;const u=clamp((T-a)/(b-a)),y=s.y??540,o=L.i*L.o;
+ // corner: chapter tag in the lower-left glass plate, styled like the date panel (user: full card only at the start)
+ if(s.corner){const x0=s.x??60,yb=s.yb??1010,ps=s.psize??36,ts=s.size??66,ss=s.ssize??36,e=obk((T-a)/.6,1.2),ac=s.accent??'#d8b765';
+  const ls=(s.ls0??16)+((s.ls1??6)-(s.ls0??16))*S5(u*1.3);
+  fx.save();fx.font=`300 ${ts}px M`;fx.letterSpacing=ls+'px';const w1=fx.measureText(s.text).width;fx.font=`600 ${ps}px M`;fx.letterSpacing='10px';const w2=fx.measureText(s.part).width;
+  let w3=0;if(s.sub){fx.font=`500 ${ss}px M`;fx.letterSpacing='5px';w3=fx.measureText(s.sub).width}fx.restore();
+  const pw=Math.max(w1,w2,w3)+86,ph=ps+ts+(s.sub?ss+30:0)+78,top=yb-ph;
+  fx.save();fx.translate((1-e)*-90,0);fx.globalAlpha=o;fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=24;fx.fillStyle=s.plate??'rgba(10,12,17,.74)';fx.beginPath();fx.roundRect(x0,top,pw,ph,14);fx.fill();fx.shadowBlur=0;
+  const sh=fx.createLinearGradient(0,top,0,top+ph*.5);sh.addColorStop(0,'rgba(255,255,255,.10)');sh.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=sh;fx.beginPath();fx.roundRect(x0,top,pw,ph*.5,[14,14,0,0]);fx.fill();
+  fx.strokeStyle=hex(ac,.6);fx.lineWidth=1.5;fx.beginPath();fx.roundRect(x0,top,pw,ph,14);fx.stroke();
+  fx.fillStyle=ac;fx.shadowColor=ac;fx.shadowBlur=8;fx.beginPath();fx.roundRect(x0,top+12,6,ph-24,3);fx.fill();fx.shadowBlur=0;
+  const tx=x0+40;let yy=top+30+ps*.5;fx.textAlign='left';fx.textBaseline='middle';
+  fx.globalAlpha=o*S5((T-a-.15)/.6);fx.font=`600 ${ps}px M`;fx.letterSpacing='10px';fx.fillStyle=ac;fx.fillText(s.part,tx,yy);
+  yy+=ps*.5+14+ts*.5;fx.globalAlpha=o*S5((T-a-.3)/.8);fx.font=`300 ${ts}px M`;fx.letterSpacing=ls+'px';fx.fillStyle='#ffffff';fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=10;fx.fillText(s.text,tx,yy);fx.shadowBlur=0;
+  if(s.sub){yy+=ts*.5+14;const kl=S5((T-a-.5)/.9),lg=fx.createLinearGradient(tx,0,tx+pw-80,0);lg.addColorStop(0,hex(ac,1));lg.addColorStop(1,hex(ac,0));fx.globalAlpha=o*.9;fx.fillStyle=lg;fx.fillRect(tx,yy,(pw-80)*kl,2);
+   yy+=16+ss*.5;fx.globalAlpha=o*S5((T-a-.8)/.8);fx.font=`500 ${ss}px M`;fx.letterSpacing='5px';fx.fillStyle='#d6d3cc';fx.fillText(s.sub,tx,yy)}
+  fx.restore();return}
  fx.save();fx.globalAlpha=o*(s.dim??.55);const g=fx.createLinearGradient(0,y-260,0,y+260);g.addColorStop(0,'rgba(6,7,10,0)');g.addColorStop(.5,'rgba(6,7,10,.85)');g.addColorStop(1,'rgba(6,7,10,0)');fx.fillStyle=g;fx.fillRect(0,y-260,1920,520);fx.restore();
  const ts=s.size??88,ls=(s.ls0??26)+((s.ls1??14)-(s.ls0??26))*S5(u*1.15),rise=(1-S5((T-a)/1.2))*14;
  fx.save();fx.font=`300 ${ts}px M`;fx.letterSpacing=ls+'px';const tw2=fx.measureText(s.text).width;fx.restore();

@@ -279,7 +279,7 @@ for zone, key, tt, cam, nm, ll in (('ru1715', 'ru', ru0, (30.5, 54.0, 15.5, 66, 
     M(tt - .35, *cam, d=1.1)
     own(zone, key, tt - .05, 119.2, alpha=.6, wipe={'from': {'ru': 'east', 'prussia': 'west', 'habsburg': 'south'}[key], 'dur': .9}, fout=.8, alphaAt=[[tt + 2.2, 119.2, .75]])
     zfill(zone, tt - .05, tt + 1.4, alpha=0, edge='#ffffff', ew=3, glow=14, fin=.15, fout=.6)
-    chip(key, ll, tt + .05, 117.4, text=nm, grp='neighbours')
+    chip(key, ll, tt + .05, 117.4 if key != 'habsburg' else 115.7, text=nm, grp='neighbours')
     punch(tt + .05, .1)
     E('whoosh_fast', tt - .15, -8); E('flag', tt + .05, -9)
 # all three were watching
@@ -323,7 +323,7 @@ def border_runs(za, zb, tol=.03):
 S('grade', 116.0, 198.4, sat=.3, sepia=.12, bright=.84, fade=1.2)           # grey base: only Poland and its eaters carry colour
 END2 = 198.6
 # title: neon from big (Telangana clip) instead of the lower third used for every other part
-S('ccard', 115.55, 118.5, part='PART TWO', text='THE PARTITIONS', sub='1772 – 1795', fout=.5)
+S('ccard', 115.55, 118.5, part='PART TWO', text='THE PARTITIONS', sub='1772 – 1795', corner=True, fin=.5, fout=.6)
 E('whoosh_soft', 115.6, -9); E('drone', 115.7, -12)
 
 # 1772, "their first bite": the Cake of Kings print, with the year rolling on top of it
@@ -484,7 +484,7 @@ E('drone', 193.1, -8); E('thud', 197.3, -8)
 # =====================================================================================
 # CHAPTER 3 - THE GHOST STATE (198-259.6)
 # =====================================================================================
-S('ccard', 198.00, 202.00, part='PART THREE', text='THE GHOST STATE', sub='1795 – 1918')
+S('ccard', 198.00, 202.00, part='PART THREE', text='THE GHOST STATE', sub='1795 – 1918', corner=True, fin=.5, fout=.6)
 E('swipe', 198.4, -8)
 t = 200.54
 M(200.3, 20.5, 52.3, 12.0, 74, -10, d=2.0)
@@ -573,7 +573,7 @@ E('ding', w('table', t), -10)
 # =====================================================================================
 # CHAPTER 4 - REBORN (259.6-333)
 # =====================================================================================
-S('ccard', 259.60, 263.60, part='PART FOUR', text='REBORN', sub='1918 – 1939')
+S('ccard', 259.60, 263.60, part='PART FOUR', text='REBORN', sub='1918 – 1939', corner=True, fin=.5, fout=.6)
 E('swipe', 260.0, -8)
 t = 262.06
 y = w('1918', t)
@@ -687,7 +687,7 @@ S('title', w('last', 330.57) - .1, 333.2, lines=[['LESS THAN', 60, '#ffffff'], [
 # =====================================================================================
 # CHAPTER 5 - ERASED AGAIN (333-396)
 # =====================================================================================
-S('ccard', 333.00, 337.00, part='PART FIVE', text='ERASED AGAIN', sub='1939 – 1945')
+S('ccard', 333.00, 337.00, part='PART FIVE', text='ERASED AGAIN', sub='1939 – 1945', corner=True, fin=.5, fout=.6)
 E('swipe', 333.4, -8)
 t = 335.48
 y = w('1939', t)
@@ -773,7 +773,7 @@ S('title', w('half', 392.51) - .3, 397.0, lines=[['ABOUT HALF', 92, '#ffffff'], 
 # =====================================================================================
 # CHAPTER 6 - THE MOVE (396-489.2)
 # =====================================================================================
-S('ccard', 396.80, 400.80, part='PART SIX', text='THE MOVE', sub='1945')
+S('ccard', 396.80, 400.80, part='PART SIX', text='THE MOVE', sub='1945', corner=True, fin=.5, fout=.6)
 E('swipe', 397.2, -8)
 t = 398.48
 y = w('1945', t)
@@ -920,7 +920,7 @@ E('whoosh_soft', w('one', t) + .4, -8)
 # =====================================================================================
 # CHAPTER 7 - FINAL (489.2-564.5)
 # =====================================================================================
-S('ccard', 489.20, 493.20, part='PART SEVEN', text='THE NEW MAP', sub='1945 – TODAY')
+S('ccard', 489.20, 493.20, part='PART SEVEN', text='THE NEW MAP', sub='1945 – TODAY', corner=True, fin=.5, fout=.6)
 E('swipe', 489.6, -8)
 zf('pl45', 'pl', 489.5, 563.0, reveal='cut', box=BOX, fout=1.5, alphaAt=[[542.6, 546.3, .55]])
 t = 491.75
