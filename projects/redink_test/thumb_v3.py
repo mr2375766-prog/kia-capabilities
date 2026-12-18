@@ -30,7 +30,7 @@ def ink(d, pts, w, col, seed=5):
         d.ellipse((x1 - ww / 2, y1 - ww / 2, x1 + ww / 2, y1 + ww / 2), fill=col)
 
 
-DX = -190 if V == 'c' else 0   # variant c: the plate is rendered with Poland shifted left (mk_thumb.py dark 27.9)
+DX = -190 if V in ('c', 'd') else 0   # variant c: the plate is rendered with Poland shifted left (mk_thumb.py dark 27.9)
 A, B = (768 + DX, 470), (520 + DX, 445)
 c = ((A[0] + B[0]) / 2, A[1] - 120)
 pts = [((1 - u) ** 2 * A[0] + 2 * (1 - u) * u * c[0] + u * u * B[0], (1 - u) ** 2 * A[1] + 2 * (1 - u) * u * c[1] + u * u * B[1]) for u in [i / 50 for i in range(51)]]
@@ -61,23 +61,31 @@ def tag(x, y, t, fill, txt):
     im.alpha_composite(g, (x - g.width // 2, y - 36))
 
 
-tag(*((600, 262) if V == 'c' else (738, 600)), '1938', (232, 232, 236, 255), (20, 20, 24))
+tag(*((600, 262) if V in ('c', 'd') else (738, 600)), '1938', (232, 232, 236, 255), (20, 20, 24))
 tag(470 + DX, 540, '1945', RED + (255,), (255, 255, 255))
 
 # --- the man who moved it: big, bright, facing the map, rim light
 p = Image.open(cut).convert('RGBA')
-if V == 'c':   # close-up: head and shoulders, mirrored so he looks at the map, filling the frame height
+if V == 'd':   # sharper 1939 Kremlin photo: head and shoulders, mirrored to look at the map, a bit smaller than c
+    p = p.crop((0, 0, p.width, 900)).transpose(Image.FLIP_LEFT_RIGHT)
+    p = p.crop(p.getbbox())
+    k = 600 / p.height
+elif V == 'c':   # close-up: head and shoulders, mirrored so he looks at the map, filling the frame height
     p = p.crop((60, 0, 1160, 700)).transpose(Image.FLIP_LEFT_RIGHT)
     p = p.crop(p.getbbox())
     k = 700 / p.height
 else:
     k = 690 / p.height
 p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
-rgb = ImageEnhance.Brightness(p.convert('RGB')).enhance(1.25)
+rgb = p.convert('RGB')
+if V == 'd':   # clean the old print: soften film grain, then sharpen, brighter and punchier black and white
+    rgb = rgb.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.UnsharpMask(2.2, 90, 2))
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.1)
+rgb = ImageEnhance.Brightness(rgb).enhance(1.12 if V == 'd' else 1.25)
 rgb = ImageEnhance.Contrast(rgb).enhance(1.12)
 rgb = ImageEnhance.Color(rgb).enhance(1.15)
 p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
-px, py = (W - p.width + 30, H - p.height + 8) if V == 'c' else (W - p.width + 70, H - p.height + 40)
+px, py = (W - p.width + 10, H - p.height + 4) if V == 'd' else (W - p.width + 30, H - p.height + 8) if V == 'c' else (W - p.width + 70, H - p.height + 40)
 al = p.split()[3]
 glow = al.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(10))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (255, 70, 80)).split(), glow.point(lambda v: v * .55))), (px - 6, py))
@@ -97,7 +105,7 @@ def big(text, size, fill, x, y, stroke=0, sfill=(0, 0, 0)):
     return g.height
 
 
-if V == 'c':
+if V in ('c', 'd'):
     h1 = big('THEY MOVED', 84, (255, 255, 255, 255), 30, 14, stroke=3)
     big('POLAND', 132, RED + (255,), 26, 14 + h1 - 14, stroke=6, sfill=(255, 255, 255))
 elif V == 'a':
