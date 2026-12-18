@@ -7,10 +7,18 @@
   {
    "track": "music_somber",
    "a": 0.0,
-   "b": 10.4,
+   "b": 33.247,
    "offset": 3,
    "fade_in": 0.2,
    "xf": 1.0
+  },
+  {
+   "track": "music_epic",
+   "a": 32.347,
+   "b": 52.6,
+   "offset": 8,
+   "fade_in": 0.5,
+   "xf": 0.25
   }
  ]
 }

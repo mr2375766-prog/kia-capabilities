@@ -775,9 +775,9 @@ ptile(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const [x,y]=at(s)
 // Inserted after v3.js by scripts/patch_v2.py.
 const GRAIN=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
  for(let i=0;i<im.data.length;i+=4){const v=Math.floor(r()*255);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);return c})();
-const _ringLen=Q=>{const L=[0];for(let i=1;i<=Q.length;i++){const p=Q[i-1],q=Q[i%Q.length];L.push(L[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}return L};
-const _inkPath=(Q,L,from,len)=>{const tot=L[L.length-1],n=Q.length;let started=false,head=null,dir=[1,0];fx.beginPath();
- const s0=from*tot,s1=s0+len;for(let i=0;i<n;i++){for(const off of [0,tot]){const a=L[i]+off,b=L[i+1]+off;if(b<s0||a>s1)continue;const p=Q[i],q=Q[(i+1)%n],sl=b-a||1;
+const _ringLen=(Q,open)=>{const L=[0];for(let i=1;i<=Q.length-(open?1:0);i++){const p=Q[i-1],q=Q[i%Q.length];L.push(L[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]))}return L};
+const _inkPath=(Q,L,from,len)=>{const tot=L[L.length-1],n=L.length-1;let started=false,head=null,dir=[1,0];fx.beginPath();
+ const s0=from*tot,s1=s0+len;for(let i=0;i<n;i++){for(const off of [0,tot]){const a=L[i]+off,b=L[i+1]+off;if(b<s0||a>s1)continue;const p=Q[i],q=Q[(i+1)%Q.length],sl=b-a||1;
   const u0=Math.max(0,(s0-a)/sl),u1=Math.min(1,(s1-a)/sl),P0=[p[0]+(q[0]-p[0])*u0,p[1]+(q[1]-p[1])*u0],P1=[p[0]+(q[0]-p[0])*u1,p[1]+(q[1]-p[1])*u1];
   if(!started){fx.moveTo(...P0);started=true}fx.lineTo(...P1);head=P1;dir=[q[0]-p[0],q[1]-p[1]]}}return {head,dir}};
 function _nib(x,y,sz){fx.save();fx.translate(x,y);fx.rotate(.62);const k=sz/50;fx.scale(k,k);
@@ -913,7 +913,7 @@ bartext(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let x,y;if(s.lonlat){const p=p
 inkline(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.path?[s.path.map(([x,y])=>proj(x,y,.03))]:s.names.flatMap(zq);const rings=s.all?R:[R.reduce((p,q)=>q.length>p.length?q:p)];
  const u=clamp((T-a)/(s.draw??1.6)),e=u<1?u*u*(3-2*u)*.5+u*.5:1,fo=s.fout??.4,o=1-ss((T-b+fo)/fo),gh=s.ghostAt!=null?ss((T-s.ghostAt)/.7):0,col=s.color??INKC(),w=s.w??4.2;
  fx.save();fx.lineJoin='round';fx.lineCap='round';fx.globalCompositeOperation=s.blend??INKB();
- for(const Q of rings){const L=_ringLen(Q),tot=L[L.length-1],len=(s.path?tot-L[1]*0:tot)*e;
+ for(const Q of rings){const L=_ringLen(Q,!!s.path),tot=L[L.length-1],len=(s.path?tot-L[1]*0:tot)*e;
   const draw=(lw,al,dash)=>{fx.setLineDash(dash||[]);fx.globalAlpha=al*o;fx.lineWidth=lw;fx.strokeStyle=col;const r=_inkPath(Q,L,s.start??0,len);fx.stroke();return r};
   draw(w*2.6,.10*(1-gh*.6));if(P.look?.ink_glow){fx.shadowColor=INKC();fx.shadowBlur=P.look.ink_glow*(1-gh)}const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:null);fx.shadowBlur=0;
   if(u<1&&r.head&&s.nib!==false){fx.globalCompositeOperation='source-over';fx.setLineDash([]);fx.globalAlpha=o;_nib(r.head[0],r.head[1],s.nsize??46);fx.globalCompositeOperation=s.blend??INKB()}}
@@ -926,6 +926,20 @@ inkhatch(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),b
  for(let i=0;i<n;i++){const f=i/n;if(f>u*1.02)break;const d=-rad+i*sp,x0=cx+d*sa*-1,y0=cy+d*ca,dl=rad*Math.min(1,(u*1.02-f)*8+.15);
   fx.beginPath();for(let t=-dl;t<=dl;t+=24){const j=Math.sin(i*1.7+t*.05)*1.2;fx.lineTo(x0+ca*t-sa*j,y0+sa*t+ca*j)}fx.stroke()}
  fx.restore()},
+// ruler: a clear drafting ruler is laid along A->B, then a red ink arrow is drawn along its edge (distances)
+ruler(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const A=proj(...s.from,.03),B=proj(...s.to,.03),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+ const ri=S5((T-a)/.35),u=S5((T-a-(s.delay??.4))/(s.dur??1.2)),fo=s.fout??.35,o=1-ss((T-b+fo)/fo),dk=!!P.look?.dark,w=s.w??58,m=s.margin??70;
+ fx.save();fx.globalAlpha=o;fx.translate(A[0],A[1]);fx.rotate(ang);fx.translate(0,-w*.5-14);fx.translate(0,(1-ri)*-40);fx.globalAlpha=o*ri;
+ fx.shadowColor='rgba(0,0,0,.25)';fx.shadowBlur=10;fx.shadowOffsetY=6;fx.fillStyle=dk?'rgba(200,210,220,.14)':'rgba(255,255,255,.45)';fx.beginPath();fx.roundRect(-m,-w/2,L+2*m,w,6);fx.fill();fx.shadowColor='transparent';
+ fx.strokeStyle=dk?'rgba(220,230,240,.5)':'rgba(40,44,50,.45)';fx.lineWidth=1.2;fx.stroke();const sp=s.tick??(L/20);
+ for(let i=0,x=0;x<=L+.1;i++,x+=sp){const th=i%10==0?w*.55:i%5==0?w*.38:w*.22;fx.beginPath();fx.moveTo(x,w/2);fx.lineTo(x,w/2-th);fx.stroke()}
+ fx.restore();if(u>0){fx.save();fx.globalAlpha=o;fx.globalCompositeOperation=INKB();fx.strokeStyle=INKC();fx.fillStyle=INKC();fx.lineCap='round';fx.lineWidth=s.lw??5;
+  if(P.look?.ink_glow){fx.shadowColor=INKC();fx.shadowBlur=P.look.ink_glow}const ex=A[0]+dx*u,ey=A[1]+dy*u;fx.beginPath();fx.moveTo(A[0],A[1]);fx.lineTo(ex,ey);fx.stroke();
+  fx.beginPath();fx.arc(A[0],A[1],8,0,7);fx.fill();fx.translate(ex,ey);fx.rotate(ang);fx.beginPath();fx.moveTo(6,0);fx.lineTo(-18,-11);fx.lineTo(-18,11);fx.closePath();fx.fill();fx.restore()}},
+// inkcircle: a quick hand-drawn red loop around a place (1.15 turns, wobbly), like circling it on the map with a pen
+inkcircle(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const c=proj(...s.lonlat,.03),r=s.r??70,u=clamp((T-a)/(s.draw??.55)),fo=s.fout??.3,o=1-ss((T-b+fo)/fo),sd=s.seed??1;
+ fx.save();fx.globalAlpha=o;fx.globalCompositeOperation=INKB();fx.strokeStyle=INKC();fx.lineCap='round';fx.lineWidth=s.lw??4.5;if(P.look?.ink_glow){fx.shadowColor=INKC();fx.shadowBlur=P.look.ink_glow}
+ fx.beginPath();const N=80,tot=1.15*u;for(let i=0;i<=N*tot;i++){const t=i/N,th=-2.2+t*2*Math.PI,k=1+.06*Math.sin(3*th+sd)+.05*t,rx=r*1.25*k,ry=r*.85*k;i?fx.lineTo(c[0]+Math.cos(th)*rx,c[1]+Math.sin(th)*ry):fx.moveTo(c[0]+Math.cos(th)*rx,c[1]+Math.sin(th)*ry)}fx.stroke();fx.restore()},
 // paper: the country as a paper cut-out: it lifts (shadow grows), slides by `off` [dlon,dlat] and lands; hatched in red ink, red edge
 paper(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.names.flatMap(zq),c0=s.at,mt=s.mt??a,mv=s.move??1.2,km=S5((T-mt)/mv);
  const p0=proj(c0[0],c0[1],.03),p1=proj(c0[0]+(s.off?.[0]??0),c0[1]+(s.off?.[1]??0),.03),dx=(p1[0]-p0[0])*km,dy=(p1[1]-p0[1])*km;
