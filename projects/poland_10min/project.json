@@ -8825,6 +8825,7 @@
 620
 ],
 "size": 120,
+"plate": "#f2ead9",
 "type": "stamp",
 "t": [
 102.08,
@@ -8927,6 +8928,7 @@
 640
 ],
 "size": 110,
+"plate": "#f2ead9",
 "type": "stamp",
 "t": [
 170.54,
@@ -9308,6 +9310,7 @@
 620
 ],
 "size": 120,
+"plate": "#f2ead9",
 "type": "stamp",
 "t": [
 342.11,
@@ -9488,7 +9491,8 @@
 640
 ],
 "size": 96,
-"color": "#e0a100",
+"color": "#b86e00",
+"plate": "#f2ead9",
 "type": "stamp",
 "t": [
 433.51,
@@ -9562,7 +9566,8 @@
 640
 ],
 "size": 120,
-"color": "#1f9d4a",
+"color": "#1a8a40",
+"plate": "#f2ead9",
 "type": "stamp",
 "t": [
 505.63,

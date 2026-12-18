@@ -225,7 +225,7 @@ E('whoosh_in', el - .1, -8)
 t = 99.38
 bl = w('block', t)
 M(99.1, 21.4, 52.2, 7.5, 54, -4, d=1.2)
-S('stamp', bl - .05, 103.6, text='VETO', xy=[1310, 620], size=120)
+S('stamp', bl - .05, 103.6, text='VETO', xy=[1310, 620], size=120, plate='#f2ead9')
 punch(bl, .18); shake(bl + .1, .012)
 E('stamp', bl, -4)
 # the neighbours grow strong: one at a time, each with its own push-in and flag (America BOUGHT/WON move)
@@ -334,7 +334,7 @@ E('pop', w('west', t), -9)
 M(ko - .3, 21.4, 51.2, 13.0, 68, -2, d=1.6)
 t = 169.50
 cr = w('crushed', t)
-S('stamp', cr - .05, 171.6, text='CRUSHED', xy=[600, 640], size=110)
+S('stamp', cr - .05, 171.6, text='CRUSHED', xy=[600, 640], size=110, plate='#f2ead9')
 shake(cr + .05, .02); punch(cr, .14); E('stamp', cr, -5)
 t = 171.69
 S('rtag', w('wounded', t) - .05, 174.5, tag='WOUNDED', text='TAKEN PRISONER', xy=[150, 150], size=60)
@@ -596,7 +596,7 @@ M(pa - .3, 21.2, 52.2, 14.5, 78, 0, d=1.1)
 E('whoosh_fast', nz - .15, -8); E('flag', nz, -9); E('whoosh_fast', so - .15, -8); E('flag', so, -9); E('hit', pa, -6)
 t = 340.72
 se = w('secret', t)
-S('stamp', se - .05, 344.8, text='SECRET', xy=[1320, 620], size=120)
+S('stamp', se - .05, 344.8, text='SECRET', xy=[1320, 620], size=120, plate='#f2ead9')
 punch(se, .14); E('stamp', se, -5)
 # 1 and 17 September
 t = 345.02
@@ -722,7 +722,7 @@ ct = w('control', t)
 punch(ct + .1, .18); E('flag', ct, -6); E('hit', ct + .1, -8)
 M(ct - .4, 16.8, 52.5, 11.5, 70, 8, d=1.2)
 t = 433.56
-S('stamp', w('officially', t) - .05, 436.8, text='PROVISIONAL', xy=[1330, 640], size=96, color='#e0a100')
+S('stamp', w('officially', t) - .05, 436.8, text='PROVISIONAL', xy=[1330, 640], size=96, color='#b86e00', plate='#f2ead9')
 E('stamp', w('officially', t), -6)
 # Szczecin, west of the Oder
 t = 436.98
@@ -833,7 +833,7 @@ un = w('united', t)
 M(un - .4, 14.2, 52.0, 12.0, 70, 0, d=1.3)
 zf('de_today', 'de', un - .05, 522.0, reveal='fade', dur=.7, fout=.8, alphaAt=[[507.0, 522.0, .7]])
 fi = w('final', t)
-S('stamp', fi - .05, 506.8, text='FINAL', xy=[1320, 640], size=120, color='#1f9d4a')
+S('stamp', fi - .05, 506.8, text='FINAL', xy=[1320, 640], size=120, color='#1a8a40', plate='#f2ead9')
 S('flash', fi, None, alpha=.35)
 punch(fi, .18); shake(fi + .05, .012); E('stamp', fi, -4); E('boom', fi, -8)
 # 2004 EU, 2007 Schengen

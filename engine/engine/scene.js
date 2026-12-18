@@ -411,10 +411,11 @@ const FIMG={};for(const c of P.flagImages??[])FIMG[c]=await load('flags/'+c+'.pn
 const PIMG={};for(const s of P.scenes)if((s.type=='portrait'||s.type=='hero'||s.type=='photo'||s.type=='flapcard')&&!PIMG[s.img])PIMG[s.img]=await load(s.img);
 const OUTL={};function outlined(img,r=10){if(OUTL[img.src])return OUTL[img.src];const k=Math.min(1,1300/img.height),w=Math.round(img.width*k)+r*4,h=Math.round(img.height*k)+r*4,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  for(let i=0;i<28;i++){const an=i/28*6.283;g.drawImage(img,r*2+Math.cos(an)*r,r*2+Math.sin(an)*r,w-r*4,h-r*4)}g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.drawImage(img,r*2,r*2,w-r*4,h-r*4);return OUTL[img.src]=c}
-const STAMPS={};function stampCanvas(text,sz,col){const key=text+sz+col;if(STAMPS[key])return STAMPS[key];const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';
+const STAMPS={};function stampCanvas(text,sz,col,plate){const key=text+sz+col+(plate||'');if(STAMPS[key])return STAMPS[key];const c=document.createElement('canvas'),g=c.getContext('2d');g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';
  const w=Math.ceil(g.measureText(text).width+sz*1.1),h=Math.ceil(sz*1.55);c.width=w+20;c.height=h+20;g.translate(10,10);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=sz*.1;g.beginPath();g.roundRect(sz*.05,sz*.05,w-sz*.1,h-sz*.1,sz*.18);g.stroke();
  g.lineWidth=sz*.035;g.beginPath();g.roundRect(sz*.18,sz*.18,w-sz*.36,h-sz*.36,sz*.1);g.stroke();g.font=`900 ${sz}px M`;g.letterSpacing=sz*.06+'px';g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2+sz*.03,h/2+sz*.06);
  g.globalCompositeOperation='destination-out';let sd=3;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<900;i++){g.globalAlpha=.3+r()*.7;g.beginPath();g.arc(r()*w,r()*h,r()*sz*.05+.5,0,7);g.fill()}
+ if(plate){g.globalCompositeOperation='destination-over';g.globalAlpha=1;g.fillStyle=plate;g.beginPath();g.roundRect(0,0,w,h,sz*.2);g.fill()}
  return STAMPS[key]=c}
 const nodeTimes={};
 
@@ -473,7 +474,7 @@ maptext(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const F=frameLL(
    const dep=px*.07;fx.fillStyle=s.depth??'rgba(0,0,0,.6)';for(let j=dep;j>0;j-=px*.014)fx.fillText(ch,j*.25,j);
    fx.shadowColor=s.glow??'rgba(0,0,0,.85)';fx.shadowBlur=px*.28;fx.fillStyle=s.color??'#fff';fx.fillText(ch,0,0);if(!s.glow){fx.shadowBlur=px*.1;fx.fillText(ch,0,0)}fx.restore()}x0+=ws[i]+ls});fx.restore()},
 // rubber stamp that slams down with a small shake (Darien "FAILED" style)
-stamp(s,T){const [a,b]=tw(s),L=life(T,a,b,.2,.3);if(!L)return;const [x,y]=at(s),c=stampCanvas(s.text,s.size??90,s.color??'#e3182d'),e=clamp((T-a)/.16),sc=(1+1.8*(1-S5(e)))*(s.scale??1),x2=T-a-.16,sh=x2>0&&x2<.4?nz(x2*70)*7*(1-x2/.4):0;
+stamp(s,T){const [a,b]=tw(s),L=life(T,a,b,.2,.3);if(!L)return;const [x,y]=at(s),c=stampCanvas(s.text,s.size??90,s.color??'#e3182d',s.plate),e=clamp((T-a)/.16),sc=(1+1.8*(1-S5(e)))*(s.scale??1),x2=T-a-.16,sh=x2>0&&x2<.4?nz(x2*70)*7*(1-x2/.4):0;
  fx.save();fx.globalAlpha=Math.min(1,e*3)*L.o*(s.alpha??.93);fx.translate(x+sh,y+sh*.5);fx.rotate((s.rot??-12)*Math.PI/180);fx.scale(sc,sc);fx.drawImage(c,-c.width/2,-c.height/2);fx.restore()},
 // person card: photo in a white hexagon/circle flies in from the camera, name ribbon, then shrinks onto the map as an avatar pin (27 Years style)
 portrait(s,T){const [a,b]=tw(s),L=life(T,a,b,.55,.35);if(!L)return;const img=PIMG[s.img],R0=s.size??170,shape=s.shape??'hex',[x1,y1]=s.xy??[1480,430],e=S5((T-a)/.6);
