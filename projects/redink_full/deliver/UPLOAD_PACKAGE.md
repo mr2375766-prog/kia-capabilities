@@ -66,7 +66,7 @@ poland history, why poland moved west, poland borders, poland map history, parti
 
 ## Upload time
 - **Saturday 19 Dec 2026, 18:00 UTC = 11:00 PM Pakistan = 1:00 PM New York = 6:00 PM London.**
-- Uploaded through vidIQ as a scheduled post (vidIQ post b46495b2-8465-4aee-bacd-f7f41e9dbe59).
+- Uploaded through vidIQ on 19 Dec 2026 (post b46495b2-8465-4aee-bacd-f7f41e9dbe59): https://www.youtube.com/watch?v=c6EJr0NNZOo
 - Upload it as **Private** 2–3 hours earlier and set **Schedule** for that time, so YouTube has time to make the HD version.
 
 ## Upload settings (YouTube Studio)
