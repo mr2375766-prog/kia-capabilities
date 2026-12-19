@@ -21,6 +21,7 @@ ap.add_argument('build')
 ap.add_argument('--ppd', type=int, default=120)
 ap.add_argument('--style', default='light', choices=['light', 'dark'])
 ap.add_argument('--out', default='real.jpg')
+ap.add_argument('--countries', action='store_true', help='every modern country its own dark shade, with thin light borders')
 a = ap.parse_args()
 P = json.load(open(os.path.join(a.build, 'project.json')))
 (L0, L1), (B0, B1) = P['region']['lon'], P['region']['lat']
@@ -50,6 +51,16 @@ for f in gj['features']:
             if len(pts) > 2:
                 d.polygon(pts, fill=255 if k == 0 else 0)
 land = np.asarray(lm, np.float32) / 255.0
+if a.countries:   # country id raster (0 = sea)
+    lab_im = Image.new('I', (W, H), 0)
+    dl = ImageDraw.Draw(lab_im)
+    for i, f in enumerate(gj['features']):
+        g = f['geometry']
+        for poly in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]):
+            pts = [px(x, y) for x, y in poly[0]]
+            if len(pts) > 2: dl.polygon(pts, fill=i + 1)
+    lab = np.asarray(lab_im, np.int32)
+    del lab_im
 lm_soft = lm.filter(ImageFilter.GaussianBlur(.8))
 land_s = np.asarray(lm_soft, np.float32) / 255.0
 
@@ -73,6 +84,21 @@ else:
     tone = .54 + .46 * sh
     land_rgb = paper[None, None, :] * tone[..., None]
     land_rgb[..., 2] += (1 - sh) * 8
+if a.countries and DARK:   # greedy colouring: neighbours never share a shade
+    pairs = set()
+    for A_, B_ in ((lab[:, 1:], lab[:, :-1]), (lab[1:, :], lab[:-1, :])):
+        m = (A_ != B_) & (A_ > 0) & (B_ > 0)
+        for x_, y_ in set(zip(A_[m].tolist(), B_[m].tolist())): pairs.add((x_, y_)); pairs.add((y_, x_))
+    nb = {}
+    for x_, y_ in pairs: nb.setdefault(x_, set()).add(y_)
+    TINT = np.array([[0, 0, 0], [13, 10, 4], [-3, 2, 13], [9, 14, 6], [16, 6, 6], [-2, 9, 15], [20, 18, 16]], np.float32)
+    col = {}
+    for c in sorted(nb, key=lambda c: -len(nb[c])) + [c for c in range(1, len(gj['features']) + 1) if c not in nb]:
+        used = {col.get(n) for n in nb.get(c, ())}
+        col[c] = next(k for k in range(len(TINT)) if k not in used) if len(used) < len(TINT) else c % len(TINT)
+    lut = np.zeros((len(gj['features']) + 1, 3), np.float32)
+    for c, k in col.items(): lut[c] = TINT[k]
+    land_rgb += lut[lab]
 # hatching: fine diagonal pencil strokes where the relief is dark
 wob = ndimage.gaussian_filter(rng.standard_normal((H // 8, W // 8)).astype(np.float32), 2)
 wob = np.asarray(Image.fromarray(wob).resize((W, H), Image.BILINEAR))
@@ -107,6 +133,15 @@ ink = np.array([150, 156, 164] if DARK else [52, 54, 58], np.float32)
 img = img * (1 - .85 * edge[..., None]) + ink * (.85 * edge[..., None])
 del edge
 
+if a.countries:   # thin light country borders
+    bd = ((lab[:, 1:] != lab[:, :-1]) & (lab[:, 1:] > 0) & (lab[:, :-1] > 0))
+    bmask = np.zeros((H, W), bool); bmask[:, 1:] |= bd
+    bd2 = ((lab[1:, :] != lab[:-1, :]) & (lab[1:, :] > 0) & (lab[:-1, :] > 0)); bmask[1:, :] |= bd2
+    bmask = ndimage.binary_dilation(bmask, iterations=1)
+    bm = ndimage.gaussian_filter(bmask.astype(np.float32), .7)
+    bc = np.array([96, 102, 112] if DARK else [90, 90, 90], np.float32)
+    img = img * (1 - .7 * bm[..., None]) + bc * (.7 * bm[..., None])
+    del bd, bd2, bmask, bm
 # ---- rivers (thin graphite) ----
 im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 del img
