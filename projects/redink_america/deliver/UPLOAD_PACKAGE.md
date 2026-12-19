@@ -1,7 +1,7 @@
 # REDRAWN – America video: upload package
 
 Files:
-- Video: `america_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:13; sent in the chat). The master `america_redink_full.mp4` stays here.
+- Video: `america_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:13, 337 MB; sent in the chat). The master `america_redink_full.mp4` (398 MB) stays here. QA: no black frames, the only still stretch is the end card, loudness −14.2 LUFS.
 - Thumbnail: `thumb_america.jpg` (1280×720), in this folder: BOUGHT. WON. TAKEN., the 1783 U.S. in red ink vs today's U.S. in graphite, Thomas Jefferson facing the map. Built by `projects/redink_test/mk_thumb_america.py` (map) + `thumb_america.py` (text and portrait).
 - Captions: `america_captions_en.srt` (English, timed to the voice). Upload it under Subtitles.
 
