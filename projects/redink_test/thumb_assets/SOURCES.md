@@ -5,3 +5,4 @@
 - stalin_ai_portrait.png: AI-made colour portrait (vidIQ image generation, GPT Image 2.6, 19 Dec 2026), drawn from stalin_yalta_cut.png as reference; transparent background. Used in thumb_v5.jpg.
 - relief_eu.png: Natural Earth SR_HR shaded relief (public domain), crop lon 0..45, lat 62..40.
 - fonts/montserrat.ttf: Montserrat (Google Fonts, SIL OFL 1.1, licence in fonts/montserrat_OFL.txt).
+- stalin_painted.jpg: AI-made painted portrait (ElevenLabs image generation, Recraft v4.1 Flash, 19 Dec 2026). stalin_painted_cut.png: the same, background removed locally (rembg isnet-general-use). Used in thumb_v7.jpg.

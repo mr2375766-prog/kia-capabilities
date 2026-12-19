@@ -1,7 +1,8 @@
 """REDRAWN thumbnail v6 (19 Dec 2026, user's reference: a breakout WW1-on-a-map thumbnail):
 the map fills the frame in bright colours on real shaded relief, the portrait takes only a slice at the
 right edge, a short two-line headline sits clean at the bottom-left (white + yellow), white arrows show the move.
-usage: PC=470 PK=0.96 PX=50 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (RELIEF: Natural Earth SR_HR crop, lon 0..45, lat 62..40)"""
+usage: LON0=10.6 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (painted portrait, v7)
+       PORT=photo PC=470 PK=0.96 PX=50 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (photo portrait, v6)   (RELIEF: Natural Earth SR_HR crop, lon 0..45, lat 62..40)"""
 import sys, json, os, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
@@ -143,29 +144,56 @@ ash = arr.split()[3].filter(ImageFilter.GaussianBlur(6 * SS)).point(lambda v: v 
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), ash)), (3 * SS, 7 * SS))
 im.alpha_composite(arr)
 
-# ---------- portrait: only a slice at the right edge, fading into the map
-p = Image.open(HERE + '/thumb_assets/stalin_ai_portrait.png').convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
-p = p.crop((int(E('PC', 430)), 0, 1536, 1536))
-k = H * float(E('PK', 1.0)) / 1536
-p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
-px, py = W - p.width + int(float(E('PX', 20)) * SS), H - p.height
-fw = int(90 * SS)   # soft left edge only where the crop cuts the shoulder (below the face)
-hz = Image.linear_gradient('L').rotate(90, expand=True).resize((fw, p.height))
-vt = Image.linear_gradient('L').resize((fw, p.height)).point(lambda v: 255 if v < 150 else max(0, 255 - (v - 150) * 6))
-fade = ImageChops.lighter(hz, vt)
-a = p.getchannel('A'); a.paste(ImageChops.multiply(a.crop((0, 0, fw, p.height)), fade), (0, 0)); p.putalpha(a)
-x0 = px - 260 * SS     # smooth darkening toward the right edge so the face pops (no visible box)
-gl = Image.linear_gradient('L').rotate(90, expand=True).resize((W - x0, H))
-gl = gl.point(lambda v: int(120 * (v / 255) ** 1.4))
-dark = Image.new('L', (W, H), 0); dark.paste(gl, (x0, 0))
-im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (8, 10, 16)).split(), dark)))
-pad = 80 * SS
-al = Image.new('L', (p.width + 2 * pad, p.height + 2 * pad), 0); al.paste(p.split()[3], (pad, pad))
-ds = al.filter(ImageFilter.GaussianBlur(20 * SS)).point(lambda v: v * .75)
-sh_l = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-sh_l.paste(Image.merge('RGBA', (*Image.new('RGB', al.size, (0, 0, 0)).split(), ds)), (px - 18 * SS - pad, py + 6 * SS - pad))
-im.alpha_composite(sh_l)
-im.alpha_composite(p, (px, py))
+# ---------- portrait
+if E('PORT', 'paint') == 'paint':
+    # painted portrait (ElevenLabs, Recraft): its smoky ember backdrop fades in toward the right edge,
+    # then the cut-out figure sits on top, fully opaque, head in the upper right
+    k = float(E('PK', .78)) * SS
+    src = Image.open(HERE + '/thumb_assets/stalin_painted.jpg').convert('RGB')
+    src = src.resize((int(src.width * k), int(src.height * k)), Image.LANCZOS)
+    cut = Image.open(HERE + '/thumb_assets/stalin_painted_cut.png').convert('RGBA').resize(src.size, Image.LANCZOS)
+    px = int(float(E('PX', 512)) * SS); py = int(float(E('PY', -12)) * SS)   # cap's flat top goes past the frame top
+    yb0, yb1 = py + src.height - int(150 * SS), py + src.height   # the painting's bottom fades into dark smoke
+    vf = Image.new('L', src.size, 255)
+    vf.paste(Image.linear_gradient('L').transpose(Image.FLIP_TOP_BOTTOM).resize((src.width, yb1 - yb0)), (0, src.height - (yb1 - yb0)))
+    cut.putalpha(ImageChops.multiply(cut.split()[3], vf))
+    # backdrop: the painting's own smoke, only on the right, soft edge
+    bx0, bx1 = int(float(E('B0', 700)) * SS), int(float(E('B1', 1000)) * SS)
+    back = Image.new('RGBA', (W, H), (34, 30, 30, 255))
+    sp = src.convert('RGBA'); sp.putalpha(vf)
+    back.alpha_composite(sp, (max(px, 0), py) if py >= 0 else (px, 0), (0, 0 if py >= 0 else -py))
+    ramp = Image.linear_gradient('L').rotate(90, expand=True).resize((bx1 - bx0, H)).point(lambda v: int(235 * (v / 255) ** 1.2))
+    m = Image.new('L', (W, H), 0); m.paste(ramp, (bx0, 0)); m.paste(235, (bx1, 0, W, H))
+    back.putalpha(ImageChops.multiply(back.split()[3], m))
+    im.alpha_composite(back)
+    fig = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fig.paste(cut, (px, py))
+    pad = fig.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: v * .6)
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), pad)), (-14 * SS, 6 * SS))
+    im.alpha_composite(fig)
+else:
+    p = Image.open(HERE + '/thumb_assets/stalin_ai_portrait.png').convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
+    p = p.crop((int(E('PC', 430)), 0, 1536, 1536))
+    k = H * float(E('PK', 1.0)) / 1536
+    p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
+    px, py = W - p.width + int(float(E('PX', 20)) * SS), H - p.height
+    fw = int(90 * SS)   # soft left edge only where the crop cuts the shoulder (below the face)
+    hz = Image.linear_gradient('L').rotate(90, expand=True).resize((fw, p.height))
+    vt = Image.linear_gradient('L').resize((fw, p.height)).point(lambda v: 255 if v < 150 else max(0, 255 - (v - 150) * 6))
+    fade = ImageChops.lighter(hz, vt)
+    a = p.getchannel('A'); a.paste(ImageChops.multiply(a.crop((0, 0, fw, p.height)), fade), (0, 0)); p.putalpha(a)
+    x0 = px - 260 * SS     # smooth darkening toward the right edge so the face pops (no visible box)
+    gl = Image.linear_gradient('L').rotate(90, expand=True).resize((W - x0, H))
+    gl = gl.point(lambda v: int(120 * (v / 255) ** 1.4))
+    dark = Image.new('L', (W, H), 0); dark.paste(gl, (x0, 0))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (8, 10, 16)).split(), dark)))
+    pad = 80 * SS
+    al = Image.new('L', (p.width + 2 * pad, p.height + 2 * pad), 0); al.paste(p.split()[3], (pad, pad))
+    ds = al.filter(ImageFilter.GaussianBlur(20 * SS)).point(lambda v: v * .75)
+    sh_l = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    sh_l.paste(Image.merge('RGBA', (*Image.new('RGB', al.size, (0, 0, 0)).split(), ds)), (px - 18 * SS - pad, py + 6 * SS - pad))
+    im.alpha_composite(sh_l)
+    im.alpha_composite(p, (px, py))
+
 
 # ---------- headline: clean, bottom-left, white + yellow
 bot = Image.new('L', (W, H), 0); bd2 = ImageDraw.Draw(bot)
