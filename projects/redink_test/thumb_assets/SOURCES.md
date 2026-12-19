@@ -3,3 +3,5 @@
 - stalin_1939_cut.png: Joseph Stalin, cut out from "Bundesarchiv Bild 183-H27337, Moskau, Stalin und Ribbentrop im Kreml.jpg" (Wikimedia Commons; projects/poland_10min/archive/pact1939.jpg), Bundesarchiv, Bild 183-H27337, CC BY-SA 3.0 DE. Background and the wall shadow removed locally (rembg u2net_human_seg + a hand-drawn mask). Credit it in the video description.
 - stalin_potsdam_cut.png: Joseph Stalin at the Potsdam Conference, July 1945, cut out from "Potsdam conference 1945-8.jpg" (Wikimedia Commons, 3840 px copy), U.S. government photo, public domain. Background removed locally (rembg isnet-general-use + a hand-drawn head mask).
 - stalin_ai_portrait.png: AI-made colour portrait (vidIQ image generation, GPT Image 2.6, 19 Dec 2026), drawn from stalin_yalta_cut.png as reference; transparent background. Used in thumb_v5.jpg.
+- relief_eu.png: Natural Earth SR_HR shaded relief (public domain), crop lon 0..45, lat 62..40.
+- fonts/montserrat.ttf: Montserrat (Google Fonts, SIL OFL 1.1, licence in fonts/montserrat_OFL.txt).
