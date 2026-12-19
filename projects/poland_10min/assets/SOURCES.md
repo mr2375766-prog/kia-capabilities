@@ -52,3 +52,5 @@ Shown full screen with a slow camera move; the on-screen caption names the work 
 |---|---|---|---|
 | army_1939.jpg | Polish infantry marching, 1939 | "Polish infantry marching 1939.jpg" (960 px copy) | Public domain (per Commons) |
 | gov_exile.jpg | Polish Government in Exile: PM Gen. Władysław Sikorski after a meeting (IWM D 2453) | "The Polish Government in Exile during the Second World War D2453.jpg" (330 px copy) | Public domain (UK Ministry of Information photo, Crown copyright expired) |
+| archive/soviet1939.jpg | Soviet soldiers with local people in eastern Poland, 1939 (1280 px copy) | Wikimedia Commons, "The German-soviet Invasion of Poland, 1939 HU106238.jpg"; Imperial War Museum HU 106238 | Public domain |
+| archive/refugees1945.jpg | German refugees on the road, 1945 | Wikimedia Commons, "Bundesarchiv Bild 146-1985-021-09, Flüchtlinge.jpg" | CC BY-SA 3.0 DE (credit: Bundesarchiv, Bild 146-1985-021-09) |

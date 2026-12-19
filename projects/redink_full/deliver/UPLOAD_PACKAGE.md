@@ -41,10 +41,10 @@ Sources
 
 Image credits
 - Yalta Conference 1945, Potsdam Conference 1945: U.S. National Archives / U.S. Army Signal Corps (public domain)
-- Bundesarchiv, Bild 183-H27337 (Stalin and Ribbentrop, Moscow 1939), Bild 146-1979-056-18A (Polish border, 1 Sept 1939), Bild 183-S33882: CC BY-SA 3.0 DE
+- Bundesarchiv, Bild 183-H27337 (Stalin and Ribbentrop, Moscow 1939), Bild 146-1979-056-18A (Polish border, 1 Sept 1939), Bild 183-S33882, Bild 146-1985-021-09 (German refugees, 1945): CC BY-SA 3.0 DE
 - Breslau town hall c. 1900: Library of Congress, Photochrom Prints
 - Paintings by Jan Matejko, Józef Grassi, Johann Baptist Lampi, Anton Graff, Jacques-Louis David, Jan Bogumił Plersch; "Le Gâteau des Rois" (Bibliothèque nationale de France): public domain, via Wikimedia Commons
-- Photographs of Józef Piłsudski and Marie Skłodowska-Curie; destroyed Warsaw 1945; Polish infantry 1939; Polish Government in Exile (IWM D 2453): public domain, via Wikimedia Commons
+- Photographs of Józef Piłsudski and Marie Skłodowska-Curie; destroyed Warsaw 1945; Polish infantry 1939; Polish Government in Exile (IWM D 2453); Soviet soldiers in eastern Poland, 1939 (IWM HU 106238): public domain, via Wikimedia Commons
 
 Music and sound effects were made for this video. Narration: AI voice reading our own script.
 

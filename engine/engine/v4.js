@@ -147,6 +147,25 @@ bartext(s,T){const [a,b]=tw(s);if(T<a||T>b)return;let x,y;if(s.lonlat){const p=p
  fx.restore()},
 // ================= RED INK identity (REDRAWN's own look): graphite paper map, red ink, paper cut-outs =================
 // shared: arc-length walk along a projected ring
+// folk: people panel - groups of figures pop in on their spoken word, each with a greeting in its own language;
+// ev:[{t,g,i0,i1,style:'hollow'|'color',color}] turns figures hollow (the dead) or recolours them; notes:[{t,text,color}] lines under the grid
+folk(s,T){const [a,b]=tw(s),L=life(T,a,b,.45,s.fout??.5);if(!L)return;const o=L.i*L.o,W=s.w??1640,H=s.h??600,cx=960,cy=s.y??560,x0=cx-W/2,y0=cy-H/2;
+ fx.save();fx.globalAlpha=o*.86;fx.fillStyle='#15171b';fx.strokeStyle='rgba(230,225,214,.22)';fx.lineWidth=2;fx.beginPath();fx.roundRect(x0,y0,W,H,18);fx.fill();fx.stroke();fx.restore();
+ if(s.title)mtext(s.title,cx,y0+62,s.tsize??54,{weight:900,ls:4,alpha:o*clamp((T-a-.15)/.35)});
+ const G=s.groups,ng=G.length,colW=W/ng;
+ G.forEach((g,gi)=>{const fs=g.fs??s.fsize??64,gx=x0+colW*(gi+.5),n=g.n,c=g.cols??Math.min(n,5),rows=Math.ceil(n/c),gw=c*fs*.72,gy=cy+(s.gy??10)-rows*fs*.5,t0=g.t??a;
+  for(let i=0;i<n;i++){const r=Math.floor(i/c),k=i%c,x=gx-gw/2+fs*.72*(k+.5),y=gy+fs*(r+.5),u=clamp((T-t0-i*(g.step??.05))/.35);if(u<=0)continue;
+   let col=g.color??'#ff3347',hol=0;for(const e of s.ev??[])if(e.g==gi&&i>=e.i0&&i<=e.i1){const v=clamp((T-e.t-(i-e.i0)*.08)/.5);if(v<=0)continue;if(e.style=='hollow')hol=v;else col=v<.5?col:e.color;if(e.style=='hollow'&&e.color&&v>=1)col=e.color}
+   const sc=.6+.4*Math.min(1,u*1.25)-(u>.8?(u-.8)*.0:0);fx.save();fx.translate(x,y);fx.scale(sc,sc);fx.globalAlpha=o*u;fx.font=`${fs}px I`;fx.textAlign='center';fx.textBaseline='middle';
+   const gl=(g.glyphs??['person','woman','man','elderly_woman','person'])[i%(g.glyphs?.length??5)];
+   if(hol<1){fx.globalAlpha=o*u*(1-hol);fx.fillStyle=col;fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=8;fx.fillText(gl,0,0)}
+   if(hol>0){fx.globalAlpha=o*u*hol;fx.shadowBlur=0;fx.lineWidth=2;fx.strokeStyle=col==g.color||!col?'rgba(230,225,214,.55)':col;fx.strokeText(gl,0,0)}
+   fx.restore()}
+  const ly=gy+rows*fs+34,la=clamp((T-t0-.2)/.4);if(g.label)mtext(g.label,gx,ly,g.lsize??38,{weight:800,ls:3,color:g.lcolor??'#ffffff',alpha:o*la});
+  if(g.say){const sa=clamp((T-t0-.35)/.4),by=gy-48,sz=g.ssize??42;fx.save();fx.globalAlpha=o*sa;fx.font=`700 ${sz}px H`;const tw2=fx.measureText(g.say).width+36;
+   fx.fillStyle='rgba(230,225,214,.95)';fx.beginPath();fx.roundRect(gx-tw2/2,by-sz*.72,tw2,sz*1.35,sz*.6);fx.fill();fx.beginPath();fx.moveTo(gx-10,by+sz*.6);fx.lineTo(gx+12,by+sz*.6);fx.lineTo(gx-4,by+sz*1.05);fx.fill();
+   fx.fillStyle='#15171b';fx.textAlign='center';fx.textBaseline='middle';fx.fillText(g.say,gx,by+2);fx.restore()}});
+ (s.notes??[]).forEach((nn,j)=>{const na=clamp((T-nn.t)/.4);if(na>0)mtext(nn.text,cx,y0+H-(s.notes.length-j)*52+8,nn.size??38,{weight:800,ls:2,color:nn.color??'#e6e1d6',alpha:o*na})})},
 // inkline: a red pen draws a zone outline (or line path) live; ghostAt: it fades to a faint dashed scar that stays
 inkline(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.path?[s.path.map(([x,y])=>proj(x,y,.03))]:s.names.flatMap(zq);const rings=s.all?R:[R.reduce((p,q)=>q.length>p.length?q:p)];
  const u=clamp((T-a)/(s.draw??1.6)),e=u<1?u*u*(3-2*u)*.5+u*.5:1,fo=s.fout??.4,o=1-ss((T-b+fo)/fo),gh=s.ghostAt!=null?ss((T-s.ghostAt)/.7):0,col=s.color??INKC(),w=s.w??4.2;
