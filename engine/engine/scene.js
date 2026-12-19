@@ -915,7 +915,7 @@ inkline(s,T){const [a,b]=tw(s);if(T<a||T>b)return;const R=s.path?[s.path.map(([x
  fx.save();fx.lineJoin='round';fx.lineCap='round';fx.globalCompositeOperation=s.blend??INKB();
  for(const Q of rings){const L=_ringLen(Q,!!s.path),tot=L[L.length-1],len=(s.path?tot-L[1]*0:tot)*e;
   const draw=(lw,al,dash)=>{fx.setLineDash(dash||[]);fx.globalAlpha=al*o;fx.lineWidth=lw;fx.strokeStyle=col;const r=_inkPath(Q,L,s.start??0,len);fx.stroke();return r};
-  draw(w*2.6,.10*(1-gh*.6));if(P.look?.ink_glow){fx.shadowColor=INKC();fx.shadowBlur=P.look.ink_glow*(1-gh)}const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:null);fx.shadowBlur=0;
+  draw(w*2.6,.10*(1-gh*.6));if(P.look?.ink_glow){fx.shadowColor=s.color??INKC();fx.shadowBlur=P.look.ink_glow*(1-gh)}const r=draw(w*(1-gh*.45),(.95-.6*gh),gh>.5?[w*3,w*2.4]:(s.dash??null));fx.shadowBlur=0;
   if(u<1&&r.head&&s.nib!==false){fx.globalCompositeOperation='source-over';fx.setLineDash([]);fx.globalAlpha=o;_nib(r.head[0],r.head[1],s.nsize??46);fx.globalCompositeOperation=s.blend??INKB()}}
  fx.restore()},
 // inkhatch: hand-ruled red hatching sweeps across a zone, over a light red wash

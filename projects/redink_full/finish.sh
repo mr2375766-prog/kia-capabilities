@@ -3,7 +3,7 @@
 # (restarts it if it was stopped), then joins the chunks with build/mix.wav into deliver/poland_redink_full.mp4.
 # Run from the repo root:  nohup setsid bash projects/redink_full/finish.sh > LOG 2>&1 &
 cd "$(dirname "$0")/../.." || exit 1
-B=projects/redink_full/build; N=18893; C=120; DUR=629.778
+B=projects/redink_full/build; N=18547; C=120; DUR=618.222
 OUT=projects/redink_full/deliver/poland_redink_full.mp4
 mkdir -p projects/redink_full/deliver
 want=$(( (N + C - 1) / C ))
@@ -17,6 +17,7 @@ while true; do
   fi
   sleep 120
 done
+[ -f $B/mix.wav ] || python3 engine/scripts/mix2.py $B projects/redink_full/sfx projects/redink_full/music.json $B/mix.wav
 ls $B/seg_?????.mp4 | sort | sed "s|^$B/|file '|; s|\$|'|" > $B/list_full.txt
 ffmpeg -y -v error -f concat -safe 0 -i $B/list_full.txt -i $B/mix.wav -map 0:v -map 1:a -t $DUR \
   -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $OUT && echo "$(date -u +%H:%M) DONE $OUT"
