@@ -184,15 +184,16 @@ os.makedirs(SFX, exist_ok=True)
 for f in glob.glob(AM + '/sfx/*.mp3') + [PRJ + '/poland_10min/sfx/quill.mp3']:
     if not os.path.exists(SFX + '/' + os.path.basename(f)): os.symlink(os.path.relpath(f, SFX), SFX + '/' + os.path.basename(f))
 
-# ---------------- build folder: fonts, portraits, graphite globe ---------------------------------------------------
+# ---------------- build folder: fonts, portraits, colour globe ---------------------------------------------------
 for f in ('anton.woff2', 'icons.woff2', 'caveat.ttf'): shutil.copy(ENG + '/' + f, B)
 for d in ('portraits', 'cutouts'): shutil.copytree(AM + '/' + d, B + '/' + d, dirs_exist_ok=True)
 for f in glob.glob(AM + '/assets/flags/*.png'): shutil.copy(f, B + '/flags/')
 if not os.path.exists(B + '/earth_color.jpg'):
     shutil.copy(B + '/earth_day_4096.jpg', B + '/earth_color.jpg')
-    from PIL import Image, ImageEnhance
-    g = Image.open(B + '/earth_color.jpg').convert('L').convert('RGB')
-    g = ImageEnhance.Brightness(ImageEnhance.Contrast(g).enhance(1.15)).enhance(.62)
-    g.save(B + '/earth_day_4096.jpg', quality=92)
+# opening globe in natural colour (user, 19 Dec 2026: "earth ko colourful"), gently graded - no oversaturation
+from PIL import Image, ImageEnhance
+g = Image.open(B + '/earth_color.jpg').convert('RGB')
+g = ImageEnhance.Brightness(ImageEnhance.Contrast(g).enhance(1.06)).enhance(.96)
+g.save(B + '/earth_day_4096.jpg', quality=92)
 shutil.rmtree(TMP)
 print('scenes', len(scenes), 'body', len(body), 'ink', len(extra), 'counter', keys, 'duration', DUR)

@@ -3,7 +3,7 @@
 # (restarts it if it was stopped), then joins the chunks with build/mix.wav into deliver/america_redink_full.mp4.
 # Run from the repo root:  nohup setsid bash projects/redink_america/finish.sh > LOG 2>&1 &
 cd "$(dirname "$0")/../.." || exit 1
-B=projects/redink_america/build; N=18405; C=120; DUR=613.5
+B=projects/redink_america/build; N=18121; C=120; DUR=604.028
 OUT=projects/redink_america/deliver/america_redink_full.mp4
 mkdir -p projects/redink_america/deliver
 want=$(( (N + C - 1) / C ))

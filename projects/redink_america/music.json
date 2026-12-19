@@ -1,15 +1,84 @@
 {
- "music_db": -27, "duck_db": 5, "sfx_db": 0, "fade_out": 5,
+ "music_db": -27,
+ "duck_db": 5,
+ "sfx_db": 0,
+ "fade_out": 5,
  "sections": [
-  {"track": "music_epic",   "a": 0.0,   "b": 47.4,  "offset": 0,  "fade_in": 0.3, "xf": 1.5},
-  {"track": "music_drive",  "a": 47.0,  "b": 173.9, "offset": 0,  "xf": 1.5},
-  {"track": "music_drive",  "a": 173.5, "b": 263.8, "offset": 20, "xf": 1.5},
-  {"track": "music_epic",   "a": 263.3, "b": 291.9, "offset": 30, "xf": 1.5},
-  {"track": "music_drive",  "a": 291.5, "b": 319.4, "offset": 40, "xf": 1.5},
-  {"track": "music_epic",   "a": 319.0, "b": 380.8, "offset": 10, "xf": 1.5, "gain": 1},
-  {"track": "music_drive",  "a": 380.4, "b": 448.4, "offset": 5,  "xf": 2.0},
-  {"track": "music_somber", "a": 447.8, "b": 472.9, "offset": 0,  "fade_in": 1.5, "xf": 1.5, "gain": 2},
-  {"track": "music_drive",  "a": 472.5, "b": 553.9, "offset": 30, "xf": 1.5},
-  {"track": "music_epic",   "a": 553.5, "b": 613.5, "offset": 0,  "fade_in": 0.5, "xf": 0.5, "gain": 1}
+  {
+   "track": "music_epic",
+   "a": 0.0,
+   "b": 47.4,
+   "offset": 0,
+   "fade_in": 0.3,
+   "xf": 1.5
+  },
+  {
+   "track": "music_drive",
+   "a": 47.0,
+   "b": 172.113,
+   "offset": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "music_drive",
+   "a": 171.816,
+   "b": 260.319,
+   "offset": 20,
+   "xf": 1.5
+  },
+  {
+   "track": "music_epic",
+   "a": 259.901,
+   "b": 287.44,
+   "offset": 30,
+   "xf": 1.5
+  },
+  {
+   "track": "music_drive",
+   "a": 287.129,
+   "b": 314.015,
+   "offset": 40,
+   "xf": 1.5
+  },
+  {
+   "track": "music_epic",
+   "a": 313.742,
+   "b": 375.07,
+   "offset": 10,
+   "xf": 1.5,
+   "gain": 1
+  },
+  {
+   "track": "music_drive",
+   "a": 374.706,
+   "b": 441.992,
+   "offset": 5,
+   "xf": 2.0
+  },
+  {
+   "track": "music_somber",
+   "a": 441.392,
+   "b": 465.437,
+   "offset": 0,
+   "fade_in": 1.5,
+   "xf": 1.5,
+   "gain": 2
+  },
+  {
+   "track": "music_drive",
+   "a": 465.107,
+   "b": 544.428,
+   "offset": 30,
+   "xf": 1.5
+  },
+  {
+   "track": "music_epic",
+   "a": 544.124,
+   "b": 604.028,
+   "offset": 0,
+   "fade_in": 0.5,
+   "xf": 0.5,
+   "gain": 1
+  }
  ]
 }

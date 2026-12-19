@@ -26,22 +26,24 @@ Some of that land was bought. Some was won in war. And some was simply taken. Th
 Chapters
 0:00 From a thin strip to a continent
 0:47 The starting line: 1783
-1:36 The Louisiana Purchase (1803)
-2:53 Florida (1819)
-3:25 Texas: a country of its own
-4:23 Manifest Destiny
-4:51 Oregon: split with Britain (1846)
-5:19 The Mexican–American War (1846–1848)
-6:20 The last piece: the Gadsden Purchase (1853)
-6:46 Filling the map
-7:52 Alaska (1867)
-8:36 Hawaii and the 50th star
-9:13 The whole map, redrawn
+1:35 The Louisiana Purchase (1803)
+2:51 Florida (1819)
+3:22 Texas: a country of its own
+4:19 Manifest Destiny
+4:47 Oregon: split with Britain (1846)
+5:13 The Mexican–American War (1846–1848)
+6:14 The last piece: the Gadsden Purchase (1853)
+6:40 Filling the map
+7:45 Alaska (1867)
+8:28 Hawaii and the 50th star
+9:04 The whole map, redrawn
 
 Every date and number in this video was checked against the sources below. Territory shapes are simplified for the map.
 
 Sources
 - Treaty of Paris (1783), Louisiana Purchase, Lewis and Clark Expedition, Adams–Onís Treaty, Texas Revolution, Texas annexation, Manifest destiny, Oregon Treaty, Mexican–American War, Treaty of Guadalupe Hidalgo, Gadsden Purchase, Homestead Acts, First transcontinental railroad, Alaska Purchase, Overthrow of the Hawaiian Kingdom, Newlands Resolution, Alaska and Hawaii statehood (English Wikipedia articles and the references in them); U.S. Census Bureau, "Territorial Acquisitions of the United States"
+- Archival pictures (all public domain, Wikimedia Commons): January Suchodolski, "Battle for Palm Tree Hill" (1845); Robert J. Onderdonk, "The Fall of the Alamo" (1903); "Battle of Chapultepec" after Carl Nebel (1851); James Marshall at Sutter's Mill (1850, Library of Congress); Andrew J. Russell, "East and West Shaking Hands at the Laying of the Last Rail" (1869); De Lancey Gill, portrait of Chief Joseph (c. 1900); U.S. Treasury warrant for the purchase of Alaska (1868, U.S. National Archives)
+- People panel (Texas, 1834: about 30,000 American settlers and about 7,800 Tejanos) and the 1830s removals (about 60,000 people of the Five Tribes): English Wikipedia, "Texas Revolution" and "Trail of Tears", and the references in them
 - Borders: Natural Earth (public domain) with treaty lines drawn from the treaties above
 
 Image credits
