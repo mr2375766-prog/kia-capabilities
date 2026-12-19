@@ -2,7 +2,7 @@
 
 Files:
 - Video: `poland_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:18, 343 MiB; sent in the chat). The master `poland_redink_full.mp4` (523 MiB) stays here.
-- Thumbnail: `projects/redink_test/deliver/thumb_v3e.jpg` (1280×720; Potsdam 1945 portrait, small title, the user's chosen background). Backups: `thumb_v3a.jpg`, `thumb_v3d.jpg`.
+- Thumbnail (live on YouTube since 19 Dec 2026): `projects/redink_test/deliver/thumb_v9.jpg` (colour relief map, user-made painted figure, "HOW STALIN / MOVED POLAND?"). Built by `projects/redink_test/thumb_v6.py` (PORT=pipe). Earlier: `thumb_v3e.jpg`.
 - Captions: `poland_captions_en.srt` (English, timed to the voice). Upload it under Subtitles. It helps search and viewers who watch muted.
 
 ---
