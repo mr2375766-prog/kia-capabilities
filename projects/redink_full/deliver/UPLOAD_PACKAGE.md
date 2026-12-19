@@ -7,7 +7,11 @@ Files:
 
 ---
 
-## Title (pick one; the first is recommended)
+## Title (used for the upload)
+**Why Poland Moved 200 km West – The History of Poland on a Map**
+(keyword-led: "why poland moved west borders" 3.7k searches/month, low competition; "poland history" 156k/month)
+
+Earlier options, kept for a later A/B test:
 1. **How Poland Was Erased, Reborn… and Moved 200 km West**
 2. The Country That Moved: Why Poland Shifted 200 km West
 3. They Moved an Entire Country. This Is How.
@@ -61,7 +65,8 @@ poland history, why poland moved west, poland borders, poland map history, parti
 ---
 
 ## Upload time
-- **Sunday 20 Dec 2026, 18:00 UTC = 11:00 PM Pakistan = 1:00 PM New York = 6:00 PM London.**
+- **Saturday 19 Dec 2026, 18:00 UTC = 11:00 PM Pakistan = 1:00 PM New York = 6:00 PM London.**
+- Uploaded through vidIQ as a scheduled post (vidIQ post b46495b2-8465-4aee-bacd-f7f41e9dbe59).
 - Upload it as **Private** 2–3 hours earlier and set **Schedule** for that time, so YouTube has time to make the HD version.
 
 ## Upload settings (YouTube Studio)
@@ -75,3 +80,7 @@ poland history, why poland moved west, poland borders, poland map history, parti
 ## Monetisation (for later)
 - YouTube Partner Program needs 1,000 subscribers + 4,000 public watch hours in 12 months (or 10M Shorts views in 90 days).
 - What keeps the channel safe: our own script and research, our own map animation, credits in the description, no re-uploaded clips. WWII is shown as history (no violent footage, no symbols used as decoration), which is fine for ads.
+
+
+## Tags used
+why poland moved west, poland history, history of poland, poland borders, poland documentary, polish history, poland map history, partitions of poland, polish lithuanian commonwealth, poland ww2, poland 1945, yalta conference, potsdam conference, oder neisse line, curzon line, poland pre war borders, entire history of poland, europe map history, border changes, map documentary, history documentary, breslau wroclaw, redrawn
