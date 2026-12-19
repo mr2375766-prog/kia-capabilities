@@ -145,15 +145,22 @@ tag(*P(27.6, 51.0), '1938', (236, 237, 241, 255), (18, 18, 22))
 tag(*P(16.9, 50.95), '1945', (18, 18, 22, 255), (255, 255, 255), ring=(255, 255, 255, 255))
 
 # ---------- portrait: sharp colour Yalta photo, head and shoulders, facing the map
-p = Image.open(HERE + '/thumb_assets/stalin_yalta_cut.png').convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
-p = p.crop((150, 22, 1130, 860))
-k = (H * .93) / p.height
-p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
-rgb = p.convert('RGB').filter(ImageFilter.UnsharpMask(2 * SS, 60, 2))
-rgb = ImageEnhance.Contrast(rgb).enhance(1.08)
-rgb = ImageEnhance.Brightness(rgb).enhance(1.06)
-p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
-px, py = W - p.width + 150 * SS, H - p.height + 10 * SS
+PORT = os.environ.get('PORT', 'ai')
+if PORT == 'ai':   # AI-made colour portrait (vidIQ, from the Yalta 1945 photo), mirrored to look at the map
+    p = Image.open(HERE + '/thumb_assets/stalin_ai_portrait.png').convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
+    k = (H * float(os.environ.get('PK', '1.0'))) / p.height
+    p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
+    px, py = W - p.width + int(float(os.environ.get('PX', '70')) * SS), H - p.height
+else:
+    p = Image.open(HERE + '/thumb_assets/stalin_yalta_cut.png').convert('RGBA').transpose(Image.FLIP_LEFT_RIGHT)
+    p = p.crop((150, 22, 1130, 860))
+    k = (H * .93) / p.height
+    p = p.resize((int(p.width * k), int(p.height * k)), Image.LANCZOS)
+    rgb = p.convert('RGB').filter(ImageFilter.UnsharpMask(2 * SS, 60, 2))
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.08)
+    rgb = ImageEnhance.Brightness(rgb).enhance(1.06)
+    p = Image.merge('RGBA', (*rgb.split(), p.split()[3]))
+    px, py = W - p.width + 150 * SS, H - p.height + 10 * SS
 al = p.split()[3]
 ds = al.filter(ImageFilter.GaussianBlur(22 * SS)).point(lambda v: v * .8)
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', p.size, (0, 0, 0)).split(), ds)), (px - 22 * SS, py + 8 * SS))
