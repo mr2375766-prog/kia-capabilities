@@ -2,6 +2,7 @@
 the map fills the frame in bright colours on real shaded relief, the portrait takes only a slice at the
 right edge, a short two-line headline sits clean at the bottom-left (white + yellow), white arrows show the move.
 usage: LON0=10.6 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (painted portrait, v7)
+       PORT=pipe LON0=10.6 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (user-made figure, v9)
        PORT=photo PC=470 PK=0.96 PX=50 python3 thumb_v6.py thumb_assets/relief_eu.png OUT.jpg   (photo portrait, v6)   (RELIEF: Natural Earth SR_HR crop, lon 0..45, lat 62..40)"""
 import sys, json, os, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
@@ -145,7 +146,26 @@ im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).spl
 im.alpha_composite(arr)
 
 # ---------- portrait
-if E('PORT', 'paint') == 'paint':
+if E('PORT', 'paint') == 'pipe':
+    # the user's waist-up painted figure (made by the user in a free image app), cut out locally, on the right
+    cut = Image.open(HERE + '/thumb_assets/stalin_pipe_cut.png').convert('RGBA')
+    k = float(E('PK', .40)) * SS
+    cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
+    px = int(float(E('PX', 790)) * SS) - int(170 * k); py = int(float(E('PY', 40)) * SS) - int(170 * k)
+    # soft warm glow behind the head so he pops off the map
+    hx, hy = px + int(760 * k), py + int(700 * k)
+    gw = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(gw)
+    R0 = int(float(E('GR', 380)) * SS)
+    for i in range(60, 0, -1):
+        r = R0 * i / 60
+        gd.ellipse((hx - r * 1.1, hy - r, hx + r * 1.1, hy + r), fill=int(float(E('GA', 150)) * (1 - i / 60) ** 1.1))
+    gw = gw.filter(ImageFilter.GaussianBlur(30 * SS))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (235, 110, 40)).split(), gw)))
+    fig = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fig.paste(cut, (px, py))
+    sh = fig.split()[3].filter(ImageFilter.GaussianBlur(16 * SS)).point(lambda v: v * .65)
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), sh)), (-12 * SS, 6 * SS))
+    im.alpha_composite(fig)
+elif E('PORT', 'paint') == 'paint':
     # painted portrait (ElevenLabs, Recraft): its smoky ember backdrop fades in toward the right edge,
     # then the cut-out figure sits on top, fully opaque, head in the upper right
     k = float(E('PK', .78)) * SS
