@@ -159,13 +159,28 @@ if E('PORT', 'paint') == 'paint':
     cut.putalpha(ImageChops.multiply(cut.split()[3], vf))
     # backdrop: the painting's own smoke, only on the right, soft edge
     bx0, bx1 = int(float(E('B0', 700)) * SS), int(float(E('B1', 1000)) * SS)
-    back = Image.new('RGBA', (W, H), (34, 30, 30, 255))
-    sp = src.convert('RGBA'); sp.putalpha(vf)
-    back.alpha_composite(sp, (max(px, 0), py) if py >= 0 else (px, 0), (0, 0 if py >= 0 else -py))
-    ramp = Image.linear_gradient('L').rotate(90, expand=True).resize((bx1 - bx0, H)).point(lambda v: int(235 * (v / 255) ** 1.2))
-    m = Image.new('L', (W, H), 0); m.paste(ramp, (bx0, 0)); m.paste(235, (bx1, 0, W, H))
-    back.putalpha(ImageChops.multiply(back.split()[3], m))
-    im.alpha_composite(back)
+    if E('BACK', 'smoke') == 'glow':
+        # clean look: no painted backdrop, only a soft ember glow behind the head and a dark corner for the coat
+        hx, hy = px + int(640 * k), py + int(330 * k)
+        gw = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(gw)
+        R0 = int(430 * SS)
+        for i in range(60, 0, -1):
+            r = R0 * i / 60
+            gd.ellipse((hx - r * 1.1, hy - r, hx + r * 1.1, hy + r), fill=int(165 * (1 - i / 60) ** 1.1))
+        gw = gw.filter(ImageFilter.GaussianBlur(30 * SS))
+        im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (235, 110, 40)).split(), gw)))
+        cn = Image.new('L', (W, H), 0); cd = ImageDraw.Draw(cn)
+        cd.ellipse((px + int(120 * SS), yb0 - int(40 * SS), W + int(260 * SS), H + int(360 * SS)), fill=235)
+        cn = cn.filter(ImageFilter.GaussianBlur(45 * SS))
+        im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (22, 20, 22)).split(), cn)))
+    else:
+        back = Image.new('RGBA', (W, H), (34, 30, 30, 255))
+        sp = src.convert('RGBA'); sp.putalpha(vf)
+        back.alpha_composite(sp, (max(px, 0), py) if py >= 0 else (px, 0), (0, 0 if py >= 0 else -py))
+        ramp = Image.linear_gradient('L').rotate(90, expand=True).resize((bx1 - bx0, H)).point(lambda v: int(235 * (v / 255) ** 1.2))
+        m = Image.new('L', (W, H), 0); m.paste(ramp, (bx0, 0)); m.paste(235, (bx1, 0, W, H))
+        back.putalpha(ImageChops.multiply(back.split()[3], m))
+        im.alpha_composite(back)
     fig = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fig.paste(cut, (px, py))
     pad = fig.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: v * .6)
     im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), pad)), (-14 * SS, 6 * SS))
