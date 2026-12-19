@@ -1,7 +1,7 @@
 # REDRAWN – Poland video: upload package
 
 Files:
-- Video: `poland_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:30, 367 MB; sent in the chat). The master `poland_redink_full.mp4` (512 MB) stays here.
+- Video: `poland_redink_upload_1080p.mp4` (1920×1080, 30 fps, 10:18, 343 MiB; sent in the chat). The master `poland_redink_full.mp4` (523 MiB) stays here.
 - Thumbnail: `projects/redink_test/deliver/thumb_v3e.jpg` (1280×720; Potsdam 1945 portrait, small title, the user's chosen background). Backups: `thumb_v3a.jpg`, `thumb_v3d.jpg`.
 - Captions: `poland_captions_en.srt` (English, timed to the voice). Upload it under Subtitles. It helps search and viewers who watch muted.
 
@@ -25,13 +25,13 @@ Poland lost almost half of its land in the east and was handed German land in th
 
 Chapters
 0:00 A country that moved
-0:54 The giant: the Polish–Lithuanian Commonwealth
-2:03 Eaten alive: the three partitions (1772–1795)
-3:49 The ghost state
-4:51 Reborn: 1918 and the Battle of Warsaw
-6:15 Erased again: 1939–1945
-7:31 The move: Yalta, Potsdam and the new border
-9:14 Where they put it
+0:53 The giant: the Polish–Lithuanian Commonwealth
+2:02 Eaten alive: the three partitions (1772–1795)
+3:46 The ghost state
+4:46 Reborn: 1918 and the Battle of Warsaw
+6:09 Erased again: 1939–1945
+7:23 The move: Yalta, Potsdam and the new border
+9:04 Where they put it
 
 Every date and number in this video was checked against the sources below. Where sources disagree, we use the safer number.
 
@@ -61,7 +61,7 @@ poland history, why poland moved west, poland borders, poland map history, parti
 ---
 
 ## Upload time
-- **Saturday 19 Dec 2026, 18:00 UTC = 11:00 PM Pakistan = 1:00 PM New York = 6:00 PM London.**
+- **Sunday 20 Dec 2026, 18:00 UTC = 11:00 PM Pakistan = 1:00 PM New York = 6:00 PM London.**
 - Upload it as **Private** 2–3 hours earlier and set **Schedule** for that time, so YouTube has time to make the HD version.
 
 ## Upload settings (YouTube Studio)
