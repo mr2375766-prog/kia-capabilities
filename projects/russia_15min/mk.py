@@ -433,7 +433,7 @@ S('measure', tpa - .2, w('Arkhangelsk', tpa) - .3, **{'from': LL(37.6, 55.75)}, 
 tar = w('Arkhangelsk', tpa)
 M(tar - .5, 40.5, 64.5, 16, 62, 6, d=1.4)
 city('arkhangelsk', tar - .2, nxt(36) + .2, 'ARKHANGELSK')
-photo('archive/archangel.jpg', tar + .4, w('five', tar) - .2, xy=(1440, 420), wd=520, rot=-2, caption='ARKHANGELSK, 1644')
+photo('archive/archangel.jpg', tar + .4, w('five', tar) - .2, xy=(1570, 370), wd=500, rot=-2, caption='ARKHANGELSK, 1644')
 S('count', w('five', tar), nxt(36) + .2, xy=[1480, 330], count={'from': 0, 'to': 5, 't': w('five', tar) + .05, 'dur': .7}, size=170, color='#fff', glow='rgba(0,0,0,.8)', label='MONTHS OF ICE')
 a, b, _ = skit('port', 'harbour', 'ARKHANGELSK, 1690s', [
     {'id': 'ADMIRAL', 'x': 560, 'y': 930, 'k': 1.0, 'mood': 'happy', 'pose': 'raise', 'enter': 'left', 'at': seg(37)['t0'] - .3,
