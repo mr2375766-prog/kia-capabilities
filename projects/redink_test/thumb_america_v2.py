@@ -1,6 +1,6 @@
 """REDRAWN thumbnail, America v2 (20 Dec 2026): same look as the approved Poland v9 thumbnail -
 bright map on real shaded relief, the 1783 United States in its flag, the land added later in hatched orange
-with a dashed white edge, white arrows sweeping west, Jefferson cut out on the right, a clean two-line
+with a dashed white edge, white arrows sweeping west, Jefferson (painted figure the user made) cut out on the right, a clean two-line
 headline at the bottom-left (white + yellow).
 usage: python3 thumb_america_v2.py OUT.jpg     (env: T1, T2, FS, PK, PX, PY to tune)"""
 import sys, json, os, math
@@ -152,11 +152,11 @@ im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).spl
 im.alpha_composite(arr)
 
 # ---------- Jefferson (Rembrandt Peale, 1800, public domain), cut out, on the right with a warm glow
-cut = Image.open(HERE + '/thumb_assets/jefferson_cut.png').convert('RGBA')
-k = float(E('PK', .56)) * SS
+cut = Image.open(HERE + '/thumb_assets/' + E('CUT', 'jefferson_ai_cut.png')).convert('RGBA')   # user-made painted figure (20 Dec 2026)
+k = float(E('PK', .37)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
-pxx = int(float(E('PX', 790)) * SS); pyy = int(float(E('PY', 70)) * SS)
-hx, hy = pxx + int(330 * k), pyy + int(500 * k)
+pxx = int(float(E('PX', 770)) * SS); pyy = int(float(E('PY', 22)) * SS)
+hx, hy = pxx + int(cut.width * float(E('HX', .48))), pyy + int(cut.height * float(E('HY', .27)))
 gw = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(gw)
 R0 = int(float(E('GR', 330)) * SS)
 for i in range(60, 0, -1):
