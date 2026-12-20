@@ -10615,10 +10615,10 @@
   {
    "text": "RUSSIAN AMERICA",
    "lonlat": [
-    -151,
+    -153,
     64
    ],
-   "size": 1.4,
+   "size": 1.1,
    "color": "#ffffff",
    "type": "maptext",
    "t": [
