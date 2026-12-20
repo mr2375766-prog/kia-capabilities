@@ -142,7 +142,7 @@ X('tick', t2)
 t3 = w('Eleven', t)
 S('count', t3, t3 + 2.4, xy=[1480, 300], count={'from': 1, 'to': 11, 't': t3 + .1, 'dur': 1.0}, size=170, color='#fff', glow='rgba(0,0,0,.8)', label='TIME ZONES')
 t4 = w('breakfast', t)
-M(w("When", t3) - .2, 98, 57, 60, 76, 3, d=1.6)
+M(w("When", t3) - .2, 98, 57, 80, 76, 3, d=1.6)   # wide enough that Moscow and Kamchatka labels both fit
 S('leader', w('Moscow', t3), w('Look', t4) - .3, lonlat=LL(37.6, 55.75), text='8:00 AM', sub='MOSCOW \u00b7 BREAKFAST', h=150)
 city('moscow', w('Moscow', t3), w('Look', t4) - .3, pin=False)
 tk = w('Kamchatka', t4)
