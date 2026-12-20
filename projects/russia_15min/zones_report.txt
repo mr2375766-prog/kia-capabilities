@@ -4,14 +4,17 @@ alaska            1,505,332 km2  NE Alaska (ref. 1,717,856 = 586,412 sq mi incl.
 us_texas            685,341 km2  
 us_california       409,743 km2  
 us_montana          379,495 km2  
+cmp_texas           958,294 km2  Texas moved beside Alaska, x-stretch 1.88
+cmp_california      569,797 km2  California moved beside Alaska, x-stretch 1.75
+cmp_montana         470,792 km2  Montana moved beside Alaska, x-stretch 1.50
 usa48             7,942,048 km2  
 mos1300               5,244 km2  hb 1300 Grand Duchy of Moscow, corners rounded (ref. about 20,000 km2)
 nov1300             915,111 km2  hb 1300 Novgorod
 horde1300         5,257,876 km2  hb 1300 Golden Horde
 mos1492           1,979,910 km2  hb 1492 Moscow after Novgorod (1478)
 mus1530           2,138,871 km2  hb 1530 (ref. about 2.8 million km2 in the 1530s, one estimate)
-kazan               540,548 km2  hb 1530 Kazan Khanate (taken 1552)
-astrakhan           238,574 km2  hb 1530 Astrakhan Khanate (taken 1556)
+kazan               245,749 km2  approx. outline, middle Volga + lower Kama (taken 1552)
+astrakhan           151,252 km2  approx. outline, lower Volga (taken 1556)
 sibir               682,679 km2  hb 1530 Khanate of Sibir (Qashliq 1582)
 mus1600           6,879,014 km2  hb 1600
 mus1650          12,760,667 km2  hb 1650 (Pacific reached 1639)

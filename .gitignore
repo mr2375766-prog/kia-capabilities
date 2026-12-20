@@ -5,3 +5,4 @@ build/
 node_modules/
 .env
 __pycache__/
+projects/russia_15min/sfx/

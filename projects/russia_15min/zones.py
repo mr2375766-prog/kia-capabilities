@@ -1,7 +1,7 @@
 """Map data for "How Russia Became So Big" -> build/data.json "zones", "lines", "cities" (+ zones_report.txt with areas).
 Historical shapes: historical-basemaps (aourednik, GPL-3.0) for 1300-1914; CShapes 2.0 (GPL >= 2) for the USSR;
 Natural Earth for today's countries, Alaska, urban areas and rivers (public domain).  Only borders from these sources are drawn.
-The map region starts west of -180 (lon [-345, -118]): everything east of about 30 W is shifted by -360 deg,
+The map region starts west of -180 (lon [-368, -66]): everything east of about 30 W is shifted by -360 deg,
 so Moscow (37.6 E) sits at -322.4.  E(lon) in the timeline does the same shift for single points."""
 import json, sys, os
 from shapely.geometry import shape, box, Polygon, LineString
@@ -48,6 +48,13 @@ put('canada', A0['Canada'], .04, 'NE Canada (ref. 9,984,670)')
 put('alaska', A1[('United States of America', 'Alaska')], .03, 'NE Alaska (ref. 1,717,856 = 586,412 sq mi incl. water)')
 for st in ('Texas', 'California', 'Montana'):
     put('us_' + st.lower(), A1[('United States of America', st)], .02)
+# side-by-side size comparison next to Alaska: each state moved to a spot south of Alaska and stretched east-west by
+# cos(own latitude)/cos(63 N), so on this flat map its drawn area keeps its true ratio to Alaska (drawn at about 63 N)
+import math
+for st, (cx, cy) in (('Texas', (-161, 50.8)), ('California', (-144, 51.0)), ('Montana', (-126.5, 55.8))):
+    g = A1[('United States of America', st)]; c = g.centroid
+    k = math.cos(math.radians(c.y)) / math.cos(math.radians(63))
+    put('cmp_' + st.lower(), affinity.translate(affinity.scale(g, k, 1, origin=c), cx - c.x, cy - c.y), .02, f'{st} moved beside Alaska, x-stretch {k:.2f}')
 put('usa48', unary_union([g for (a, n), g in A1.items() if n not in ('Alaska', 'Hawaii')]), .04)
 # ---------- ch 1: Moscow, the Mongols ----------
 put('mos1300', land(hb(1300, 'Grand Duchy of Moscow').buffer(.18, join_style=1).buffer(-.18, join_style=1).buffer(-.12, join_style=1).buffer(.12, join_style=1)), .005, 'hb 1300 Grand Duchy of Moscow, corners rounded (ref. about 20,000 km2)')
@@ -56,8 +63,11 @@ put('horde1300', land(hb(1300, 'Khanate of the Golden Horde')), .03, 'hb 1300 Go
 put('mos1492', land(hb(1492, 'Grand Duchy of Moscow')), .02, 'hb 1492 Moscow after Novgorod (1478)')
 mus1530 = put('mus1530', land(hb(1530, 'Tsardom of Muscovy')), .02, 'hb 1530 (ref. about 2.8 million km2 in the 1530s, one estimate)')
 # ---------- ch 2: Volga, Siberia ----------
-put('kazan', land(hb(1530, 'Kazan Khanate')), .02, 'hb 1530 Kazan Khanate (taken 1552)')
-put('astrakhan', land(hb(1530, 'Astrakhan Khanate')), .02, 'hb 1530 Astrakhan Khanate (taken 1556)')
+# the historical-basemaps shapes for these two are crude (Astrakhan sits on the Caucasus): approximate outlines from period atlases instead
+KAZ = Polygon([(45.0, 55.0), (46.5, 56.5), (48.5, 57.8), (51.5, 58.6), (54.5, 58.0), (56.0, 56.5), (55.0, 55.0), (52.5, 54.0), (49.5, 53.8), (47.0, 54.2)])
+AST = Polygon([(44.0, 48.8), (45.5, 50.0), (47.0, 49.8), (48.5, 48.8), (49.5, 47.5), (49.0, 46.3), (47.5, 45.6), (46.5, 45.0), (45.2, 45.8), (44.3, 47.2)])
+put('kazan', land(KAZ), .02, 'approx. outline, middle Volga + lower Kama (taken 1552)')
+put('astrakhan', land(AST), .02, 'approx. outline, lower Volga (taken 1556)')
 put('sibir', land(hb(1530, 'Khanate of Sibir')), .02, 'hb 1530 Khanate of Sibir (Qashliq 1582)')
 put('mus1600', land(hb(1600, 'Tsardom of Muscovy')), .03, 'hb 1600')
 put('mus1650', land(hb(1650, 'Tsardom of Muscovy')), .03, 'hb 1650 (Pacific reached 1639)')

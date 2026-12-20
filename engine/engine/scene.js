@@ -436,6 +436,7 @@ rtag(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),sz=s.si
  fx.save();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=24;fx.shadowOffsetY=6;fx.fillStyle=s.color??'#e3182d';fx.beginPath();fx.roundRect(-pad,-sz*.68,(w1+pad*2)*k,sz*1.36,sz*.14);fx.fill();fx.restore();
  if(k>.55)mtext(s.tag,w1/2,sz*.04,sz,{alpha:clamp((k-.55)/.3),shadow:'transparent',ls:1});
  if(s.text){const t2=a+.3,n=Math.max(0,Math.min(s.text.length,Math.floor((TC-t2)*(s.cps??22)))),str=s.text.slice(0,n),sz2=s.size2??sz*.92,x2=w1+pad+sz*.42;
+  if(s.plate&&n>0){const fw=mw(s.text,sz2,900,'M',1);fx.save();fx.globalAlpha*=s.plate*clamp((TC-t2)/.25);fx.fillStyle='rgba(8,14,26,1)';fx.beginPath();fx.roundRect(x2-sz*.22,-sz*.6,fw+sz*.5,sz*1.2,sz*.12);fx.fill();fx.restore()}  // optional dark plate: readable over flags and bright zones
   mtext(str,x2,sz*.04,sz2,{align:'left',color:s.tcolor??'#fff',ls:1});
   if(T>t2&&(n<s.text.length||Math.floor((T-t2)*2.5)%2==0)){const cw=mw(str,sz2,900,'M',1);fx.fillStyle='#fff';fx.shadowColor='rgba(0,0,0,.6)';fx.shadowBlur=8;fx.fillRect(x2+cw+8,-sz2*.42,sz2*.08,sz2*.84)}}
  fx.restore()},
