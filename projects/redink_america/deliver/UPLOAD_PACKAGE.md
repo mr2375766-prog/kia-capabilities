@@ -13,6 +13,7 @@ What is different from Poland, so the two can be compared:
 - New thumbnail `thumb_america_v2.jpg` in the approved Poland v9 look: bright relief map, the 1783 U.S. in its flag, the land added later in hatched orange, white arrows west, Jefferson (painted figure the user made from our prompt) cut out on the right, headline BOUGHT, WON / OR TAKEN?. Built by `projects/redink_test/thumb_america_v2.py`.
 - Time: **Wed 23 Dec 2026, 15:00 UTC** (10 AM New York, 3 PM London, 8 PM Pakistan), so U.S. viewers get a whole day. Poland went out on a Saturday at 18:00 UTC.
 - Altered or synthetic content: **Yes** (three realistic AI scenes). This replaces the "No" in the settings list below.
+- **Uploaded 20 Dec 2026 through vidIQ: https://www.youtube.com/watch?v=m2PklSZ69UU** (private until Wed 23 Dec 15:00 UTC, then public).
 - After it goes live: pin a comment with the same question, add the captions file under Subtitles, end screen to Poland.
 
 ---
