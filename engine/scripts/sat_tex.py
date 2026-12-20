@@ -25,6 +25,8 @@ ap.add_argument('--out', default='sat.jpg')
 ap.add_argument('--borders', type=float, default=.35, help='opacity of the white country borders (0 = none)')
 ap.add_argument('--sat', type=float, default=1.08, help='land colour saturation (keep near 1: no oversaturation)')
 ap.add_argument('--gamma', type=float, default=1.6, help='>1 deepens the pale NE1 colours')
+ap.add_argument('--chroma', type=float, default=.82, help='colour kept after the gamma (1 = all; lower = greyer land)')
+ap.add_argument('--sea', default='15,46,93', help='deep-sea RGB')
 a = ap.parse_args()
 P = json.load(open(os.path.join(a.build, 'project.json')))
 (L0, L1), (B0, B1) = P['region']['lon'], P['region']['lat']
@@ -48,7 +50,7 @@ del col
 # a touch more green in vegetation, and extra relief from SR_HR so ridges read in 3D
 land_rgb = 255 * (land_rgb / 255) ** a.gamma
 lum = land_rgb.mean(axis=2, keepdims=True)
-land_rgb = lum + (land_rgb - lum) * .82
+land_rgb = lum + (land_rgb - lum) * a.chroma
 # the pale NE1 plains turn lime under the gamma: pull yellows toward satellite tan/olive
 yel = np.clip((np.minimum(land_rgb[..., 0], land_rgb[..., 1]) - land_rgb[..., 2]) / 90, 0, 1)
 land_rgb[..., 1] -= 14 * yel
@@ -82,7 +84,7 @@ land_s = ndimage.gaussian_filter(land, .8)
 # ---- sea: deep cobalt offshore, lighter shelf near the coast ----
 dist = ndimage.distance_transform_edt(land < .5).astype(np.float32) / ppd      # degrees from the coast
 shelf = (.75 * np.exp(-dist / .35))[..., None]
-deep = np.array([15, 46, 93], np.float32)        # #0f2e5d
+deep = np.array([float(v) for v in a.sea.split(',')], np.float32)        # default #0f2e5d
 near = np.array([33, 92, 150], np.float32)
 sea_rgb = deep * (1 - shelf) + near * shelf
 rng = np.random.default_rng(11)

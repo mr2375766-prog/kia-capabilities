@@ -28,9 +28,9 @@
   "fill": "#ff3347"
  },
  "grade": {
-  "dim": 0.04,
-  "grey": 0.06,
-  "cloud": 0.16
+  "dim": 0,
+  "grey": 0,
+  "cloud": 0.12
  },
  "sea": "#0e1116",
  "camera": [
@@ -130,7 +130,7 @@
     0.6,
     11.8
    ],
-   "color": "#2f6fd6",
+   "color": "#2f80ea",
    "alpha": 0.42,
    "flash": 0.3,
    "width": 3
