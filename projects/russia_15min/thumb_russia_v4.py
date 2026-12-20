@@ -136,10 +136,15 @@ im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + f
 
 # ---------- painted figure, big, right
 cut = Image.open(HERE + '/thumb_assets/ivan_cut.png').convert('RGBA')
-k = float(E('PK', .52)) * SS
+CROP = E('CROP', '320,0,1500,1350')   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
+if CROP: cut = cut.crop(tuple(int(v) for v in CROP.split(',')))
+k = float(E('PK', .66)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
-cut = Image.merge('RGBA', (*cut.convert('RGB').filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 720)) * SS), int(float(E('PY', -20)) * SS)))
+from PIL import ImageEnhance
+_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.1)))      # a little brighter, like a lit portrait
+_rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
+cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 632)) * SS), int(float(E('PY', -30)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
