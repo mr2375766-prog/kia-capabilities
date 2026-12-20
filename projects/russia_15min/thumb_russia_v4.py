@@ -144,7 +144,7 @@ from PIL import ImageEnhance
 _rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.04)))      # a little brighter, like a lit portrait
 _rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
 cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 672)) * SS), int(float(E('PY', -20)) * SS)))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 740)) * SS), int(float(E('PY', -20)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
