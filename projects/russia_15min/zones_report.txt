@@ -1,0 +1,68 @@
+russia           16,980,200 km2  NE Russia today (ref. 17,098,246 km2)
+canada            9,945,629 km2  NE Canada (ref. 9,984,670)
+alaska            1,505,332 km2  NE Alaska (ref. 1,717,856 = 586,412 sq mi incl. water)
+us_texas            685,341 km2  
+us_california       409,743 km2  
+us_montana          379,495 km2  
+usa48             7,942,048 km2  
+mos1300               5,244 km2  hb 1300 Grand Duchy of Moscow, corners rounded (ref. about 20,000 km2)
+nov1300             915,111 km2  hb 1300 Novgorod
+horde1300         5,257,876 km2  hb 1300 Golden Horde
+mos1492           1,979,910 km2  hb 1492 Moscow after Novgorod (1478)
+mus1530           2,138,871 km2  hb 1530 (ref. about 2.8 million km2 in the 1530s, one estimate)
+kazan               540,548 km2  hb 1530 Kazan Khanate (taken 1552)
+astrakhan           238,574 km2  hb 1530 Astrakhan Khanate (taken 1556)
+sibir               682,679 km2  hb 1530 Khanate of Sibir (Qashliq 1582)
+mus1600           6,879,014 km2  hb 1600
+mus1650          12,760,667 km2  hb 1650 (Pacific reached 1639)
+ru1715           15,395,622 km2  hb 1715
+sweden1700          881,096 km2  hb 1700 Swedish realm incl. Baltic provinces
+cw1715              777,219 km2  hb 1715 Commonwealth (gone by 1795)
+crimea1715          128,222 km2  hb 1600 Crimean Khanate, peninsula part (taken 1783)
+ru1800           16,362,347 km2  hb 1800 Eurasian part
+ru_america        1,505,332 km2  Russian America drawn as today's Alaska (the claim on the coast; same land sold in 1867)
+ru1914           22,124,174 km2  CShapes Russian Empire 1914 (ref. 22.8M km2 incl. Finland/Poland about 1895)
+amur              1,047,037 km2  Outer Manchuria: Russian land south of the Stanovoy range (1689 Nerchinsk line), taken 1858/1860 (ref. about 1,000,000 km2)
+centasia          2,744,249 km2  Central Asia gained after 1815 (CShapes 1914 minus hb 1815)
+afghanistan         642,182 km2  
+brit_india        3,923,805 km2  hb 1880 British Raj
+ussr             22,041,900 km2  CShapes USSR 1989 (ref. 22.4M km2)
+sov_ukraine         571,999 km2  
+sov_belarus         207,499 km2  
+sov_moldova          33,206 km2  
+sov_lithuania        64,939 km2  
+sov_latvia           64,576 km2  
+sov_estonia          45,819 km2  
+sov_georgia          69,571 km2  
+sov_armenia          29,588 km2  
+sov_azerbaijan       86,250 km2  
+sov_kazakhstan    2,714,263 km2  
+sov_uzbekistan      447,830 km2  
+sov_turkmenistan      470,850 km2  
+sov_kyrgyzstan      198,990 km2  
+sov_tajikistan      142,238 km2  
+city_moscow           1,639 km2  urban area
+city_kiev               217 km2  urban area
+city_kazan              235 km2  urban area
+city_astrakhan          141 km2  urban area
+city_stpete             644 km2  urban area
+city_arkhangelsk          118 km2  urban area
+city_vladivostok           98 km2  urban area
+city_tashkent           643 km2  urban area
+city_samarkand          366 km2  urban area
+city_tobolsk             25 km2  urban area
+city_sitka                9 km2  urban area
+city_sanfrancisco        1,748 km2  urban area
+city_kamchatka           51 km2  urban area
+city_sevastopol          105 km2  urban area
+city_kabul            1,471 km2  urban area
+r_volga        218 pts
+r_ob           426 pts
+r_irtysh       185 pts
+r_yenisei      206 pts
+r_lena         139 pts
+r_amur         165 pts
+r_ugra         0 pts
+r_moskva       0 pts
+r_aldan        281 pts
+r_tobol        174 pts

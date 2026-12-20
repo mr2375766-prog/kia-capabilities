@@ -34,13 +34,20 @@ ppd = a.ppd
 W, H = int((L1 - L0) * ppd), int((B1 - B0) * ppd)
 px = lambda lon, lat: ((lon - L0) * ppd, (B1 - lat) * ppd)
 print('texture', W, H)
+# the region may start west of -180 (e.g. lon [-345, -118] for Russia + Alaska): that strip comes from the source's east edge
+SH = [0, -360] if L0 < -180 else [0]          # draw vector data at these lon shifts
+def wcrop(im, k):
+    """crop the region from a whole-world equirectangular image with k px/deg"""
+    yy0, yy1 = int((90 - B1) * k), int((90 - B0) * k)
+    if L0 >= -180:
+        return im.crop((int((L0 + 180) * k), yy0, int((L1 + 180) * k), yy1))
+    a_ = im.crop((int((L0 + 540) * k), yy0, int(360 * k), yy1)); b_ = im.crop((0, yy0, int((L1 + 180) * k), yy1))
+    out = Image.new(a_.mode, (a_.width + b_.width, a_.height)); out.paste(a_, (0, 0)); out.paste(b_, (a_.width, 0)); return out
 
 # ---- land colour ----
 src = Image.open(NE1)
 sx = src.width / 360
-x0, x1 = int((L0 + 180) * sx), int((L1 + 180) * sx)
-y0, y1 = int((90 - B1) * sx), int((90 - B0) * sx)
-col = src.crop((x0, y0, x1, y1)).convert('RGB').resize((W, H), Image.BICUBIC)
+col = wcrop(src, sx).convert('RGB').resize((W, H), Image.BICUBIC)
 del src
 col = ImageEnhance.Color(col).enhance(a.sat)
 col = ImageEnhance.Contrast(col).enhance(1.06)
@@ -57,7 +64,7 @@ land_rgb[..., 1] -= 14 * yel
 land_rgb[..., 0] -= 4 * yel
 land_rgb[..., 2] += 6 * yel
 sr = Image.open(f'{SRC}/ner/10m_rasters/SR_HR/SR_HR.tif')
-sr = sr.crop((int((L0 + 180) * 60), int((90 - B1) * 60), int((L1 + 180) * 60), int((90 - B0) * 60))).resize((W, H), Image.BICUBIC)
+sr = wcrop(sr, 60).resize((W, H), Image.BICUBIC)
 rel = np.asarray(sr, np.float32) / 205.0
 del sr
 land_rgb *= np.clip(1 + .55 * (rel - 1), .55, 1.25)[..., None]
@@ -70,8 +77,9 @@ lab_im = Image.new('I', (W, H), 0); dl = ImageDraw.Draw(lab_im)
 for i, f in enumerate(gj['features']):
     g = f['geometry']
     for poly in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]):
-        for k, ring in enumerate(poly):
-            pts = [px(x, y) for x, y in ring]
+        for sh in SH:
+          for k, ring in enumerate(poly):
+            pts = [px(x + sh, y) for x, y in ring]
             if len(pts) > 2:
                 d.polygon(pts, fill=255 if k == 0 else 0)
                 if k == 0:
@@ -127,7 +135,8 @@ for fn in ('ne_10m_rivers_lake_centerlines.geojson', 'ne_10m_rivers_europe.geojs
         if not g or sr_ > 6:
             continue
         for ln in (g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]):
-            pts = [px(x, y) for x, y in ln]
+          for sh in SH:
+            pts = [px(x + sh, y) for x, y in ln]
             if len(pts) > 1:
                 dr.line(pts, fill=(70, 160, 235) if sr_ <= 4 else (88, 160, 215), width=2 if sr_ <= 4 else 1)
 
