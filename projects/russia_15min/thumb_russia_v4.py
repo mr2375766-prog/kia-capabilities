@@ -1,0 +1,169 @@
+"""REDRAWN thumbnail v4, Russia (20 Dec 2026), after the user showed the top 'how did Russia get so big' thumbnail on a
+big history-map channel. Same proven pattern, our own content: a dark shaded-relief map (Mercator), Russia today bright
+red with a white rim, Muscovy of 1600 dark maroon, the tiny Moscow of 1300 glowing gold, big years printed on the land,
+thick white arrows pushing out, the user's painted Ivan IV large on the right, and a two-line headline bottom-left.
+usage: python3 thumb_russia_v4.py OUT.jpg   (env: T1, T2, T2Y (yellow part of T2), FS, PK, PX, PY, PPD, X28, Y78)"""
+import sys, json, os, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+Image.MAX_IMAGE_PIXELS = None
+
+out = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+E = os.environ.get
+SS = 2
+W, H = 1280 * SS, 720 * SS
+D = json.load(open(HERE + '/build/data.json'))
+NE = '/root/mapsrc/ne/geojson/ne_10m_admin_0_countries.geojson'
+SR = '/root/mapsrc/ner/10m_rasters/SR_HR/SR_HR.tif'
+def MS(size, weight=b'Black'):
+    f = ImageFont.truetype(HERE + '/../redink_test/fonts/montserrat.ttf', int(size * SS)); f.set_variation_by_name(weight); return f
+
+# ---------- Mercator, placed so lon 28 / lat 78 sits at (X28, Y78)
+PPD = float(E('PPD', 5.0)) * SS                      # px per degree of longitude
+def my(lat): return math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
+X28, Y78 = float(E('X28', 95)) * SS, float(E('Y78', 30)) * SS
+def P(lon, lat):
+    return (X28 + (lon - 28) * PPD, Y78 + (my(78) - my(lat)) * PPD)
+def inv(x, y):
+    lon = 28 + (x - X28) / PPD
+    m = my(78) - (y - Y78) / PPD
+    return lon, math.degrees(2 * math.atan(math.exp(math.radians(m))) - math.pi / 2)
+def real(x): return x + 360 if x < -150 else x       # data.json stores Eurasia shifted by -360
+
+# ---------- shaded relief resampled into the Mercator frame
+R = np.asarray(Image.open(SR))
+xs = np.arange(W); ys = np.arange(H)
+lons = np.array([inv(x, 0)[0] for x in xs]); lats = np.array([inv(0, y)[1] for y in ys])
+ci = (((lons + 180) % 360) / 360 * R.shape[1]).astype(int).clip(0, R.shape[1] - 1)
+ri = ((90 - lats) / 180 * R.shape[0]).astype(int).clip(0, R.shape[0] - 1)
+rel = Image.fromarray(R[ri][:, ci]).filter(ImageFilter.GaussianBlur(.8 * SS))
+del R
+
+def unwrap(ring):
+    uw = [list(ring[0])]
+    for q in ring[1:]:
+        lo = q[0]
+        while lo - uw[-1][0] > 180: lo -= 360
+        while lo - uw[-1][0] < -180: lo += 360
+        uw.append([lo, q[1]])
+    if sum(q[0] for q in uw) / len(uw) < -100: uw = [[q[0] + 360, q[1]] for q in uw]
+    return uw
+g = json.load(open(NE))
+landm = Image.new('L', (W, H), 0); lmd = ImageDraw.Draw(landm); borders = []
+for f in g['features']:
+    geom = f['geometry']; name = f['properties'].get('ADMIN')
+    if not geom or geom['type'] not in ('Polygon', 'MultiPolygon') or name == 'Baykonur Cosmodrome': continue
+    for poly in (geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]):
+        ring = poly[0]
+        if max(p[1] for p in ring) < 0 or min(p[1] for p in ring) > 86: continue
+        uw = unwrap(ring)
+        pts = [P(*q) for q in uw]
+        on180 = [abs(abs(q[0]) - 180) < 1e-3 for q in uw]
+        px_ = [p[0] for p in pts]; py_ = [p[1] for p in pts]
+        if max(px_) < -50 or min(px_) > W + 50 or max(py_) < -50 or min(py_) > H + 50: continue
+        lmd.polygon(pts, fill=255); borders.append((pts, on180))
+
+def zmask(name, grow=0):
+    m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
+    for r in D['zones'][name]:
+        d.polygon([P(real(p[0]), p[1]) for p in r], fill=255)
+    return m.filter(ImageFilter.MaxFilter(grow)) if grow else m
+landm = landm.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+ru = ImageChops.multiply(zmask('russia').filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5)), landm)   # closing: no seam at 180 degrees
+m16 = ImageChops.multiply(zmask('mus1600'), ru)
+m13 = zmask('mos1300', int(E('MOSR', 13)))
+
+def shade(rgb, k):
+    f = rel.point(lambda v: max(0, min(255, int(255 * (1 + k * (v / 200 - 1))))))
+    return ImageChops.multiply(Image.new('RGB', (W, H), rgb), Image.merge('RGB', (f, f, f)))
+im = shade((38, 62, 92), .35)                                   # dark sea
+im = Image.composite(shade((118, 124, 122), 1.1), im, landm)    # muted dark land
+im = Image.composite(shade((238, 40, 40), .55), im, ru)         # Russia today
+im = Image.composite(shade((128, 18, 34), .5), im, m16)         # Muscovy 1600
+im = im.convert('RGBA')
+bd = ImageDraw.Draw(im)
+for pts, on in borders:          # skip the cut along 180 degrees: it is not a real border
+    for i in range(len(pts) - 1):
+        if not (on[i] and on[i + 1]):
+            bd.line([pts[i], pts[i + 1]], fill=(30, 34, 40, 110), width=int(1.2 * SS))
+# white rim around Russia today and a thin pink line round 1600
+def rim(mask, col, wpx, blur):
+    e = ImageChops.subtract(mask.filter(ImageFilter.MaxFilter(wpx)), mask.filter(ImageFilter.MinFilter(3)))
+    e = e.filter(ImageFilter.GaussianBlur(blur))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), col).split(), e)))
+rim(ru, (255, 255, 255), int(5 * SS) | 1, .6 * SS)
+rim(m16, (255, 190, 190), int(3 * SS) | 1, .5 * SS)
+# 1300: tiny gold Moscow with a glow
+glow = m13.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(10 * SS)).point(lambda v: int(min(230, v * 3)))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (255, 230, 120)).split(), glow)))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (40, 10, 10)).split(), m13.filter(ImageFilter.MaxFilter(7)))))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (255, 205, 40)).split(), m13)))
+
+# ---------- big years printed on the land
+def year(s, lon, lat, size, col, rot=0):
+    f = MS(size); b = f.getbbox(s)
+    t = Image.new('RGBA', (b[2] - b[0] + 20 * SS, b[3] - b[1] + 20 * SS), (0, 0, 0, 0))
+    ImageDraw.Draw(t).text((10 * SS - b[0], 10 * SS - b[1]), s, font=f, fill=col)
+    t = t.rotate(rot, expand=True, resample=Image.BICUBIC)
+    x, y = P(lon, lat)
+    im.alpha_composite(t, (int(x - t.width / 2), int(y - t.height / 2)))
+year(E('Y1', '1600'), float(E('Y1LON', 58)), float(E('Y1LAT', 60)), float(E('Y1S', 54)), (70, 6, 16, 235), 6)
+year(E('Y2', 'TODAY'), float(E('Y2LON', 112)), float(E('Y2LAT', 64)), float(E('Y2S', 84)), (120, 12, 22, 225), 4)
+
+# ---------- thick white arrows pushing out from Muscovy
+def bez(a, c, b, n=60):
+    return [((1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]) for u in [i / n for i in range(n + 1)]]
+ar = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ad = ImageDraw.Draw(ar)
+for (a, c, b) in (((80, 58), (110, 61.5), (139, 61)), ((48, 52), (47, 47), (44, 43.5)), ((36, 59.5), (31, 62), (25.5, 61))):
+    pts = bez(P(*a), P(*c), P(*b))
+    ang = math.atan2(pts[-1][1] - pts[-5][1], pts[-1][0] - pts[-5][0])
+    for wd, col in ((22, (25, 20, 22, 150)), (14, (255, 255, 255, 255))):
+        ad.line(pts[:-3], fill=col, width=wd * SS, joint='curve')
+        ext = (wd - 14) * SS * .7
+        tip = (pts[-1][0] + (24 * SS + ext) * math.cos(ang), pts[-1][1] + (24 * SS + ext) * math.sin(ang))
+        side = [(pts[-4][0] + (26 * SS + ext) * math.cos(ang + s), pts[-4][1] + (26 * SS + ext) * math.sin(ang + s)) for s in (1.8, -1.8)]
+        ad.polygon([tip] + side, fill=col)
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), ar.split()[3].filter(ImageFilter.GaussianBlur(5 * SS)).point(lambda v: int(v * .45)))), (3 * SS, 6 * SS))
+im.alpha_composite(ar)
+# small gold '1300' tag by Moscow
+mx, my_ = P(37.6, 55.75)
+f = MS(26); s = '1300'; b = f.getbbox(s); pw, ph = b[2] - b[0] + 18 * SS, b[3] - b[1] + 14 * SS
+t = Image.new('RGBA', (pw + 8 * SS, ph + 8 * SS), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
+td.rounded_rectangle((4 * SS, 4 * SS, 4 * SS + pw, 4 * SS + ph), 7 * SS, fill=(255, 205, 40), outline=(25, 18, 18), width=3 * SS)
+td.text((4 * SS + 9 * SS - b[0], 4 * SS + 7 * SS - b[1]), s, font=f, fill=(25, 18, 18))
+im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + float(E('TGY', 4)) * SS)))
+
+# ---------- painted figure, big, right
+cut = Image.open(HERE + '/thumb_assets/ivan_cut.png').convert('RGBA')
+k = float(E('PK', .52)) * SS
+cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
+cut = Image.merge('RGBA', (*cut.convert('RGB').filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 720)) * SS), int(float(E('PY', -20)) * SS)))
+fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
+im.alpha_composite(lay)
+
+# ---------- headline bottom-left: white line, then white + yellow
+bot = Image.linear_gradient('L').resize((W, H)).point(lambda v: int(max(0, v - 140) * 1.6))
+im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (6, 8, 14)).split(), bot)))
+FS = float(E('FS', 64))
+def line(parts, x, y):
+    f = MS(FS, b'ExtraBold'); st = int(FS * .07 * SS)
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+    cx = x * SS
+    for s, col in parts:
+        ld.text((cx, y * SS), s, font=f, fill=col, stroke_width=st, stroke_fill=(10, 10, 14))
+        cx += f.getlength(s)
+    sh = layer.split()[3].filter(ImageFilter.GaussianBlur(6 * SS)).point(lambda v: int(v * .85))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), sh)), (4 * SS, 7 * SS))
+    im.alpha_composite(layer)
+WH, YE = (255, 255, 255), (255, 200, 30)
+T2, T2Y = E('T2', 'TO '), E('T2Y', '11 TIME ZONES')
+line([(E('T1', 'FROM ONE TOWN'), WH)], 30, 720 - FS * 2.35 - 22)
+line([(T2, WH), (T2Y, YE)], 30, 720 - FS * 1.2 - 22)
+
+o = im.convert('RGB').resize((1280, 720), Image.LANCZOS)
+o.save(out, quality=95)
+o.resize((320, 180), Image.LANCZOS).save(out.replace('.jpg', '_phone.jpg'), quality=92)
+print('wrote', out)
