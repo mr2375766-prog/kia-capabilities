@@ -20,9 +20,9 @@ def MS(size, weight=b'Black'):
     f = ImageFont.truetype(HERE + '/../redink_test/fonts/montserrat.ttf', int(size * SS)); f.set_variation_by_name(weight); return f
 
 # ---------- Mercator, placed so lon 28 / lat 78 sits at (X28, Y78)
-PPD = float(E('PPD', 5.0)) * SS                      # px per degree of longitude
+PPD = float(E('PPD', 5.9)) * SS                      # px per degree of longitude
 def my(lat): return math.degrees(math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
-X28, Y78 = float(E('X28', 95)) * SS, float(E('Y78', 30)) * SS
+X28, Y78 = float(E('X28', 70)) * SS, float(E('Y78', 55)) * SS
 def P(lon, lat):
     return (X28 + (lon - 28) * PPD, Y78 + (my(78) - my(lat)) * PPD)
 def inv(x, y):
@@ -115,10 +115,10 @@ year(E('Y2', 'TODAY'), float(E('Y2LON', 112)), float(E('Y2LAT', 64)), float(E('Y
 def bez(a, c, b, n=60):
     return [((1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]) for u in [i / n for i in range(n + 1)]]
 ar = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ad = ImageDraw.Draw(ar)
-for (a, c, b) in (((80, 58), (110, 61.5), (139, 61)), ((48, 52), (47, 47), (44, 43.5)), ((36, 59.5), (31, 62), (25.5, 61))):
+for (a, c, b) in (((80, 58), (110, 61.5), (139, 61)), ((48, 52), (47.5, 48.5), (45.5, 46.2)), ((36, 59.5), (31, 62), (25.5, 61))):
     pts = bez(P(*a), P(*c), P(*b))
     ang = math.atan2(pts[-1][1] - pts[-5][1], pts[-1][0] - pts[-5][0])
-    for wd, col in ((22, (25, 20, 22, 150)), (14, (255, 255, 255, 255))):
+    for wd, col in ((22, (34, 26, 28, 255)), (14, (255, 255, 255, 255))):   # opaque outline: no tick marks at the joints
         ad.line(pts[:-3], fill=col, width=wd * SS, joint='curve')
         ext = (wd - 14) * SS * .7
         tip = (pts[-1][0] + (24 * SS + ext) * math.cos(ang), pts[-1][1] + (24 * SS + ext) * math.sin(ang))
@@ -135,16 +135,16 @@ td.text((4 * SS + 9 * SS - b[0], 4 * SS + 7 * SS - b[1]), s, font=f, fill=(25, 1
 im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + float(E('TGY', 4)) * SS)))
 
 # ---------- painted figure, big, right
-cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_front_cut.png')).convert('RGBA')   # user-made front portrait (v6)
-CROP = E('CROP', '')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
+cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_cut.png')).convert('RGBA')   # user-made front portrait (v6)
+CROP = E('CROP', '320,0,1500,2000')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
 if CROP: cut = cut.crop(tuple(int(v) for v in CROP.split(',')))
-k = float(E('PK', .40)) * SS
+k = float(E('PK', .5)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
 from PIL import ImageEnhance
-_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.04)))      # a little brighter, like a lit portrait
+_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.1)))      # a little brighter, like a lit portrait
 _rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
 cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 672)) * SS), int(float(E('PY', -4)) * SS)))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 690)) * SS), int(float(E('PY', -22)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
@@ -154,7 +154,7 @@ bot = Image.linear_gradient('L').resize((W, H)).point(lambda v: int(max(0, v - 1
 _hx = Image.linear_gradient('L').rotate(90).resize((W, H)).point(lambda v: int(min(255, max(0, (v - 70) * 2.2))))   # fade out to the right
 bot = ImageChops.multiply(bot, _hx)   # keep the dark band under the headline only, not over the portrait
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (6, 8, 14)).split(), bot)))
-FS = float(E('FS', 64))
+FS = float(E('FS', 74))
 def line(parts, x, y):
     f = MS(FS, b'ExtraBold'); st = int(FS * .07 * SS)
     layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
@@ -166,8 +166,8 @@ def line(parts, x, y):
     im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), sh)), (4 * SS, 7 * SS))
     im.alpha_composite(layer)
 WH, YE = (255, 255, 255), (255, 200, 30)
-T2, T2Y = E('T2', 'TO '), E('T2Y', '11 TIME ZONES')
-line([(E('T1', 'FROM ONE TOWN'), WH)], 30, 720 - FS * 2.35 - 22)
+T2, T2Y = E('T2', ''), E('T2Y', 'SO HUGE?')
+line([(E('T1', 'WHY IS RUSSIA'), WH)], 30, 720 - FS * 2.35 - 22)
 line([(T2, WH), (T2Y, YE)], 30, 720 - FS * 1.2 - 22)
 
 o = im.convert('RGB').resize((1280, 720), Image.LANCZOS)
