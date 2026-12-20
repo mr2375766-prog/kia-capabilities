@@ -1,5 +1,7 @@
 # REDRAWN – Russia video: upload package
 
+**HOLD: do not upload or schedule yet. The user said on 20 Dec 2026 "abhi is ko upload na karna"; wait for their go-ahead.**
+
 Files (this folder):
 - Video: `russia_full.mp4` (1920×1080, 30 fps, 13:53). Still rendering; QA numbers go here when it is done.
 - Thumbnail: `thumb_russia_final.jpg` (1280×720, v12, approved by the user on 20 Dec 2026). Dark relief map, the 1300 Moscow in gold, Muscovy 1600 in maroon, Russia TODAY in red, white arrows, Ivan IV (painted portrait the user made from our prompt) on the right, headline WHY IS RUSSIA / SO HUGE?. Built by `../thumb_russia_v4.py`.
