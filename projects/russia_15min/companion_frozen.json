@@ -1,0 +1,374 @@
+[
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+56.73,
+"point"
+],
+[
+63.23,
+"marker"
+]
+],
+"type": "mascot",
+"t": [
+56.73,
+67.62
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+73.42,
+"write"
+],
+[
+79.92,
+"wave"
+],
+[
+86.42,
+"arms"
+],
+[
+92.92,
+"raise"
+]
+],
+"type": "mascot",
+"t": [
+73.42,
+93.42
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+161.55,
+"raise"
+],
+[
+168.05,
+"point"
+]
+],
+"type": "mascot",
+"t": [
+161.55,
+170.44
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+184.18,
+"shrug"
+],
+[
+190.68,
+"point"
+]
+],
+"type": "mascot",
+"t": [
+184.18,
+195.51
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+238.65,
+"hold"
+],
+[
+245.15,
+"write"
+],
+[
+251.65,
+"wave"
+]
+],
+"type": "mascot",
+"t": [
+238.65,
+256.65
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+271.19,
+"arms"
+],
+[
+277.69,
+"raise"
+],
+[
+284.19,
+"point"
+],
+[
+290.69,
+"marker"
+]
+],
+"type": "mascot",
+"t": [
+271.19,
+291.19
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+373.02,
+"marker"
+],
+[
+379.52,
+"shrug"
+],
+[
+386.02,
+"point"
+],
+[
+392.52,
+"marker"
+]
+],
+"type": "mascot",
+"t": [
+373.02,
+393.02
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+399.45,
+"marker"
+],
+[
+405.95,
+"hold"
+]
+],
+"type": "mascot",
+"t": [
+399.45,
+411.87
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+467.61,
+"wave"
+],
+[
+474.11,
+"arms"
+],
+[
+480.61,
+"raise"
+],
+[
+487.11,
+"point"
+]
+],
+"type": "mascot",
+"t": [
+467.61,
+487.61
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+502.34,
+"point"
+],
+[
+508.84,
+"marker"
+],
+[
+515.34,
+"shrug"
+]
+],
+"type": "mascot",
+"t": [
+502.34,
+519.83
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+540.03,
+"point"
+],
+[
+546.53,
+"marker"
+],
+[
+553.03,
+"hold"
+],
+[
+559.53,
+"write"
+]
+],
+"type": "mascot",
+"t": [
+540.03,
+560.03
+]
+},
+{
+"corner": "right",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+580.49,
+"write"
+],
+[
+586.99,
+"wave"
+],
+[
+593.49,
+"arms"
+],
+[
+599.99,
+"raise"
+]
+],
+"type": "mascot",
+"t": [
+580.49,
+600.49
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+627.19,
+"raise"
+],
+[
+633.69,
+"point"
+],
+[
+640.19,
+"marker"
+],
+[
+646.69,
+"shrug"
+]
+],
+"type": "mascot",
+"t": [
+627.19,
+647.19
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+682.89,
+"shrug"
+],
+[
+689.39,
+"point"
+],
+[
+695.89,
+"marker"
+],
+[
+702.39,
+"hold"
+]
+],
+"type": "mascot",
+"t": [
+682.89,
+702.89
+]
+},
+{
+"corner": "left",
+"k": 0.72,
+"mood": "happy",
+"poses": [
+[
+725.75,
+"hold"
+],
+[
+732.25,
+"write"
+]
+],
+"type": "mascot",
+"t": [
+725.75,
+737.97
+]
+}
+]

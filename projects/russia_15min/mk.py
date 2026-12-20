@@ -1,3 +1,4 @@
+import os
 """Timeline for "How Russia Became So Big" (REDRAWN, 16:9, colour map, about 14 min).
 Every time comes from voice/words.json and voice/segments.json (the narration), so picture and voice stay locked.
 Rules (memory): text readable on mobile, camera always moving and varied, a named city gets its area marked,
@@ -695,6 +696,21 @@ X('whoosh_big', w('If', a0) - .2)
 def panel(a, b, bg, caption, chars):
     S('skit', a, b, bg=bg, caption=caption, chars=chars, lines=[])
     X('swipe', a); X('swipe', b - .35, -8)
+# the Mongol invasion, acted out (user: "ye important baat hai, proper dikhana, cartoon ki shakal mein")
+s9 = seg(9); s10 = seg(10)
+t9 = w('somebody', s9['t0']) - .1
+panel(t9, w('they', t9) - .05, 'plain', '1237 \u00b7 THE MONGOLS ARRIVE', [
+    {'id': 'BOYAR', 'x': 1380, 'y': 930, 'k': 1.0, 'flip': True, 'mood': 'happy', 'pose': 'wave', 'enter': 'right', 'at': t9,
+     'poses': [{'t': w('Mongols.', t9), 'pose': 'shock'}]},
+    {'id': 'MONGOL', 'x': 420, 'y': 930, 'k': 1.05, 'mood': 'angry', 'pose': 'raise', 'enter': 'left', 'at': w('Mongols.', t9) - .3},
+    {'id': 'MONGOL', 'x': 700, 'y': 945, 'k': .95, 'mood': 'angry', 'pose': 'point', 'enter': 'left', 'at': w('Mongols.', t9)},
+    {'id': 'RED', 'x': 1720, 'y': 965, 'k': .75, 'flip': True, 'mood': 'shock', 'pose': 'shock', 'enter': 'right', 'at': w('In', t9)}])
+t10 = w('Russian', s10['t0']) - .1
+panel(t10, s10['t1'] + .5, 'kremlin', "THE KHAN'S TRIBUTE", [
+    {'id': 'KHAN', 'x': 600, 'y': 930, 'k': 1.1, 'mood': 'smug', 'pose': 'arms', 'enter': 'left', 'at': t10,
+     'poses': [{'t': w('pay', t10), 'pose': 'point'}]},
+    {'id': 'BOYAR', 'x': 1240, 'y': 930, 'k': 1.0, 'flip': True, 'mood': 'sad', 'pose': 'hold', 'enter': 'right', 'at': t10 + .2},
+    {'id': 'RED', 'x': 1700, 'y': 965, 'k': .75, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': w('pay', t10)}])
 s29 = seg(29)
 panel(w('Every', s29['t0']) + 1.3, s29['t1'] + .2, 'taiga', 'SIBERIA · THE FUR TAX', [
     {'id': 'HUNTER', 'x': 640, 'y': 930, 'k': 1.0, 'mood': 'sad', 'pose': 'hold', 'enter': 'left', 'at': w('Every', s29['t0']) + 1.3},
@@ -716,12 +732,14 @@ panel(s66['t0'] - .2, w('They', s66['t0']) + .35, 'mountains', 'THE GREAT GAME',
     {'id': 'RED', 'x': 960, 'y': 975, 'k': .75, 'mood': 'shock', 'pose': 'shrug', 'enter': 'left', 'at': w('plotted', s66['t0'])}])
 
 # nothing from the map layer may sit on top of a cartoon: overlays that would start during one wait until it is gone
-SKW = [tuple(x['t']) for x in sc if x['type'] == 'skit']
-OVER = ('title', 'nslam', 'rtag', 'tpin', 'count', 'maptext', 'icon', 'leader', 'measure', 'xmark', 'lower3', 'carrow')
+SKW = [tuple(x['t']) for x in sc if x['type'] == 'skit']; MOVED = []
+OVER = ('title', 'nslam', 'rtag', 'tpin', 'count', 'maptext', 'icon', 'leader', 'measure', 'xmark', 'lower3', 'carrow',
+        'zone2', 'zflag2', 'inkline', 'route2', 'spot')   # zones are drawn on the overlay canvas too
 for x in list(sc):
     if x['type'] not in OVER or not isinstance(x['t'], list): continue
     for a_, b_ in SKW:
         if a_ - .05 <= x['t'][0] < b_:
+            MOVED.append((x['type'], x['t'][0], a_, b_))
             if x['t'][1] > b_ + 1.2: x['t'][0] = R2(b_ + .1)
             else: sc.remove(x)
             break
@@ -758,6 +776,13 @@ def _crowded(a_, b_, right):
 # user, 20 Dec 2026: not everywhere - he comes and goes. Each visit lasts at most ~20 s, every third
 # stretch of map is left to the map alone.
 k_ = 0
+FROZEN = HERE + '/companion_frozen.json'     # visits already rendered: keep them where they are, drop any that now clash
+if os.path.exists(FROZEN):
+    for x in json.load(open(FROZEN)):
+        a_, b_ = x['t']
+        if any(min(b_, q_) - max(a_, p_) > .9 for p_, q_ in blk): continue     # a touch of the .8 s margin is fine
+        sc.append(x); n_c += 1; cov += b_ - a_
+    free = []
 for a_, b_ in free:
     if b_ - a_ < 5: continue
     k_ += 1
@@ -771,6 +796,7 @@ for a_, b_ in free:
         poses.append([R2(t_), POSESEQ[i_ % len(POSESEQ)]]); t_ += 6.5; i_ += 1
     S('mascot', a_, b_, corner='right' if right else 'left', k=.72, mood='happy', poses=poses)
     n_c += 1; cov += b_ - a_
+print('moved off cartoons', sorted({(round(a_), round(b_)) for _, _, a_, b_ in MOVED}))
 print('RED companion segments', n_c, 'seconds', round(cov), 'of', round(DUR))
 
 # =====================================================================================  write

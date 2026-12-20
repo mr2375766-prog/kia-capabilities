@@ -1671,6 +1671,66 @@
    ]
   },
   {
+   "bg": "plain",
+   "caption": "1237 \u00b7 THE MONGOLS ARRIVE",
+   "chars": [
+    {
+     "id": "BOYAR",
+     "x": 1380,
+     "y": 930,
+     "k": 1.0,
+     "flip": true,
+     "mood": "happy",
+     "pose": "wave",
+     "enter": "right",
+     "at": 98.912,
+     "poses": [
+      {
+       "t": 100.972,
+       "pose": "shock"
+      }
+     ]
+    },
+    {
+     "id": "MONGOL",
+     "x": 420,
+     "y": 930,
+     "k": 1.05,
+     "mood": "angry",
+     "pose": "raise",
+     "enter": "left",
+     "at": 100.672
+    },
+    {
+     "id": "MONGOL",
+     "x": 700,
+     "y": 945,
+     "k": 0.95,
+     "mood": "angry",
+     "pose": "point",
+     "enter": "left",
+     "at": 100.972
+    },
+    {
+     "id": "RED",
+     "x": 1720,
+     "y": 965,
+     "k": 0.75,
+     "flip": true,
+     "mood": "shock",
+     "pose": "shock",
+     "enter": "right",
+     "at": 102.272
+    }
+   ],
+   "lines": [],
+   "type": "skit",
+   "t": [
+    98.91,
+    103.96
+   ]
+  },
+  {
    "names": [
     "horde1300"
    ],
@@ -1680,7 +1740,7 @@
    "width": 3,
    "type": "zone2",
    "t": [
-    100.97,
+    104.06,
     123.68
    ]
   },
@@ -1694,7 +1754,7 @@
    "color": "#fff3c4",
    "type": "maptext",
    "t": [
-    100.97,
+    104.06,
     113.79
    ]
   },
@@ -1849,37 +1909,53 @@
    ]
   },
   {
-   "from": [
-    -322.2,
-    55.4
+   "bg": "kremlin",
+   "caption": "THE KHAN'S TRIBUTE",
+   "chars": [
+    {
+     "id": "KHAN",
+     "x": 600,
+     "y": 930,
+     "k": 1.1,
+     "mood": "smug",
+     "pose": "arms",
+     "enter": "left",
+     "at": 116.87,
+     "poses": [
+      {
+       "t": 120.81,
+       "pose": "point"
+      }
+     ]
+    },
+    {
+     "id": "BOYAR",
+     "x": 1240,
+     "y": 930,
+     "k": 1.0,
+     "flip": true,
+     "mood": "sad",
+     "pose": "hold",
+     "enter": "right",
+     "at": 117.07000000000001
+    },
+    {
+     "id": "RED",
+     "x": 1700,
+     "y": 965,
+     "k": 0.75,
+     "flip": true,
+     "mood": "happy",
+     "pose": "write",
+     "enter": "right",
+     "at": 120.81
+    }
    ],
-   "to": [
-    -314.6,
-    48.6
-   ],
-   "draw": 0.9,
-   "bend": -0.25,
-   "type": "carrow",
+   "lines": [],
+   "type": "skit",
    "t": [
-    120.81,
-    123.68
-   ]
-  },
-  {
-   "glyph": "paid",
-   "big": true,
-   "color": "#f2b134",
-   "label": "EVERY YEAR",
-   "size": 64,
-   "lsize": 36,
-   "lonlat": [
-    -318.5,
-    52.8
-   ],
-   "type": "icon",
-   "t": [
-    120.81,
-    123.68
+    116.87,
+    123.73
    ]
   },
   {

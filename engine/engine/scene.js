@@ -1147,6 +1147,8 @@ const TOON=(()=>{
   SEWARD:  {voice:'am_adam',   skin:'#f2c9a6',body:'#4a4038',body2:'#f4f0e6',legs:'#3a332c',hair:'#d8d2c6',prop:'paper'},
   BRIT:    {voice:'bm_lewis',  skin:'#f4cdb0',body:'#b8322c',body2:'#f1ece0',legs:'#f1ece0',belt:'#f1ece0',hat:'pith',hatCol:'#efe6d0',hair:'#b07a44',moustache:true,prop:'telescope'},
   RUSS:    {voice:'am_onyx',   skin:'#efc29a',body:'#efece4',body2:'#c9a24a',legs:'#2a2a2a',belt:'#c9a24a',hat:'cap',hatCol:'#1f1a16',hair:'#3a2a20',beard:'full',beardCol:'#3a2a20'},
+  MONGOL:  {voice:'am_onyx',   skin:'#d9a478',body:'#7a2e22',body2:'#e0b23c',legs:'#3a2c22',robe:true,belt:'#e0b23c',hat:'papakha',hatCol:'#5a3a22',hair:'#1f1a16',moustache:true,prop:'spear'},
+  KHAN:    {voice:'bm_george', skin:'#d9a478',body:'#1f4e7a',body2:'#e0b23c',legs:'#2a2a2a',robe:true,belt:'#e0b23c',hat:'papakha',hatCol:'#c9a24a',hair:'#1f1a16',moustache:true},
  });
  const SCENE_KEYS=['id','x','y','k','flip','mood','pose','poses','enter','at'];
  // build the character a scene asked for: the cast look plus the scene's placement/acting only
