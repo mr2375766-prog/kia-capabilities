@@ -1,0 +1,363 @@
+{
+ "title": "colour style test",
+ "fps": 30,
+ "duration": 14,
+ "region": {
+  "lon": [
+   -180,
+   -30
+  ],
+  "lat": [
+   8,
+   76
+  ],
+  "centre": [
+   -100,
+   42
+  ],
+  "height_scale": 0.8,
+  "px_per_deg": 40
+ },
+ "hero": {
+  "name": "United States of America",
+  "iso": "us",
+  "centre": [
+   -98,
+   39
+  ],
+  "fill": "#ff3347"
+ },
+ "grade": {
+  "dim": 0,
+  "grey": 0,
+  "cloud": 0.12
+ },
+ "sea": "#0e1116",
+ "camera": [
+  [
+   0,
+   -95,
+   38,
+   80,
+   80,
+   0
+  ],
+  [
+   12,
+   -95,
+   38,
+   80,
+   80,
+   0
+  ]
+ ],
+ "cam2": {
+  "start": {
+   "lon": -97,
+   "lat": 39,
+   "dist": 92,
+   "pitch": 72,
+   "head": 0
+  },
+  "t0": 0.0,
+  "drift0": [
+   0,
+   0,
+   -0.04,
+   0,
+   0.3
+  ],
+  "moves": [
+   {
+    "t": 0.8,
+    "d": 3.6,
+    "lon": -93,
+    "lat": 37.5,
+    "dist": 62,
+    "pitch": 64,
+    "head": -5,
+    "drift": [
+     0,
+     0,
+     -0.03,
+     0,
+     0.3
+    ]
+   },
+   {
+    "t": 6.2,
+    "d": 4.6,
+    "lon": -92,
+    "lat": 36.2,
+    "dist": 50,
+    "pitch": 58,
+    "head": 5,
+    "drift": [
+     0,
+     0,
+     -0.02,
+     0,
+     0.3
+    ]
+   }
+  ]
+ },
+ "data": {
+  "compare": [],
+  "rivers": {}
+ },
+ "scenes": [
+  {
+   "type": "rtag",
+   "tag": "1803",
+   "text": "THE LOUISIANA PURCHASE",
+   "t": [
+    0.2,
+    4.4
+   ],
+   "xy": [
+    140,
+    150
+   ],
+   "size": 52
+  },
+  {
+   "type": "mascot",
+   "t": [
+    0.5,
+    4.3
+   ],
+   "corner": "left",
+   "pose": "shock",
+   "mood": "shock",
+   "text": "Wait. That is ONE country?",
+   "speak": [
+    1.0,
+    3.0
+   ]
+  },
+  {
+   "type": "skit",
+   "t": [
+    4.4,
+    10
+   ],
+   "bg": "kremlin",
+   "caption": "MOSCOW, 1330s",
+   "chars": [
+    {
+     "id": "BOYAR",
+     "x": 560,
+     "y": 930,
+     "k": 1.05,
+     "skin": "#f0c19b",
+     "body": "#6b3d7a",
+     "body2": "#e3c27a",
+     "legs": "#3a2c22",
+     "hat": "boyar",
+     "hair": "#4a3426",
+     "beard": "full",
+     "beardCol": "#4a3426",
+     "mood": "angry",
+     "pose": "arms",
+     "enter": "left",
+     "at": 4.5
+    },
+    {
+     "id": "IVAN",
+     "x": 1330,
+     "y": 930,
+     "k": 1.1,
+     "flip": true,
+     "skin": "#f3c6a0",
+     "body": "#a3262a",
+     "body2": "#e0b43a",
+     "belt": "#e0b43a",
+     "robe": true,
+     "legs": "#3a2c22",
+     "hat": "fur_crown",
+     "hair": "#5a3a22",
+     "beard": "full",
+     "beardCol": "#6b4a2a",
+     "prop": "bag",
+     "mood": "smug",
+     "pose": "hold",
+     "enter": "right",
+     "at": 4.6,
+     "poses": [
+      {
+       "t": 8.2,
+       "pose": "shrug"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "BOYAR",
+     "t0": 5.0,
+     "t1": 7.2,
+     "text": "Prince Ivan, why does our tribute go through Moscow?"
+    },
+    {
+     "who": "IVAN",
+     "t0": 7.5,
+     "t1": 9.6,
+     "text": "Because Moscow is very, very good at counting."
+    }
+   ]
+  },
+  {
+   "type": "skit",
+   "t": [
+    10,
+    14
+   ],
+   "bg": "plain",
+   "caption": "REDRAWN CAST",
+   "chars": [
+    {
+     "id": "RED",
+     "x": 180,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "wave",
+     "enter": "none"
+    },
+    {
+     "id": "IVAN",
+     "x": 492,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "BOYAR",
+     "x": 804,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "COSSACK",
+     "x": 1116,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "HUNTER",
+     "x": 1428,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "PETER",
+     "x": 1740,
+     "y": 500,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "ADMIRAL",
+     "x": 330,
+     "y": 1010,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "STOECKL",
+     "x": 645,
+     "y": 1010,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "SEWARD",
+     "x": 960,
+     "y": 1010,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "BRIT",
+     "x": 1275,
+     "y": 1010,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    },
+    {
+     "id": "RUSS",
+     "x": 1590,
+     "y": 1010,
+     "k": 0.58,
+     "mood": "happy",
+     "pose": "none",
+     "enter": "none"
+    }
+   ],
+   "lines": []
+  }
+ ],
+ "flagImages": [
+  "ca",
+  "es",
+  "fr",
+  "gb",
+  "mx",
+  "ru",
+  "us"
+ ],
+ "audio": {
+  "vo": "vo_tight.wav",
+  "vo_start": 0.0,
+  "vo_gaps": [],
+  "events": []
+ },
+ "look": {
+  "sea": [
+   10,
+   24,
+   38
+  ],
+  "shelf": [
+   14,
+   40,
+   52
+  ],
+  "shelf_km": 40,
+  "land_sat": 0.85,
+  "border_alpha": 0.35,
+  "sharpen": 0,
+  "soften": 3.0,
+  "grain": 0.35,
+  "glit": 0,
+  "dark": false,
+  "ink_blend": "source-over",
+  "ink": "#ff3347",
+  "ink_glow": 10,
+  "paper_cut": "#2b2d33",
+  "acc2": "#e6e1d6"
+ },
+ "mblur": true
+}

@@ -10,10 +10,11 @@ src = open(os.path.join(eng, 'scene_base.js')).read()   # v1 engine; scene.js is
 v2 = open(os.path.join(eng, 'v2.js')).read()
 v3 = open(os.path.join(eng, 'v3.js')).read()   # style guide v2 presets
 v4 = open(os.path.join(eng, 'v4.js')).read()   # look 3: glossy fills, cracks, neon names, odometer, donut, Ken Burns, silhouettes, scrawl
+v5 = open(os.path.join(eng, 'v5.js')).read()   # cartoon layer: RED mascot, toon rig, skits, tpin
 # v3 goes before the motion-blur section of v2 (that section reads P.scenes types, the draw functions must exist first)
 mb = '// ---------- motion blur'
 assert mb in v2
-v2 = v2.replace(mb, v3 + '\n' + v4 + '\n' + mb, 1)
+v2 = v2.replace(mb, v3 + '\n' + v4 + '\n' + v5 + '\n' + mb, 1)
 
 # 1. (re)insert the v2 block before the blur/frame section
 src = re.sub(r'// >>> v2\n.*?// <<< v2\n', '', src, flags=re.S)
