@@ -3,7 +3,8 @@
 white rim, Prussia of 1815 dark maroon, Berlin glowing gold, big years printed on the land, thick white arrows
 pushing out of Prussia, the user's painted Bismarck large on the right and a two-line headline bottom-left.
 Borders: historical-basemaps (world_1815 Prussia, world_1880 Germany = the 1871 empire).
-usage: python3 thumb_germany.py OUT.jpg   (env: T1, T2, T2Y, FS, PK, PX, PY, PPD, X0, Y0)"""
+usage: python3 thumb_germany.py OUT.jpg   (env: T1, T2, T2Y, FS, PK, PX, PY, PPD, X0, Y0)
+v3 (sent 20 Dec 2026): PPD=33 X0=420 Y0=320 Y2LON=10.2 Y2LAT=48.1 Y1LON=18.8 Y1LAT=53.4 TGX=-118 TGY=-34 PK=.38 PX=712 PY=-34 (portrait down to the bottom edge)"""
 import sys, json, os, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
