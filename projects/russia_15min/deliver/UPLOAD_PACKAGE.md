@@ -40,6 +40,7 @@ Every date and number in this video was checked against English Wikipedia articl
 
 Sources (maps)
 - Natural Earth (public domain): countries, rivers, shaded relief
+- NASA Blue Marble, June 2004 topography and bathymetry (public domain): satellite base map
 - historical-basemaps by aourednik (GPL-3.0): historical borders 1300–1960
 - CShapes 2.0, Schvitz et al., ETH Zürich: borders 1886–2019
 - Kazan and Astrakhan khanates: approximate outlines drawn from period atlases

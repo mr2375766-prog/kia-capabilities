@@ -31,6 +31,9 @@ Downloaded as Commons thumbnails, then cropped. "PD" = public domain.
 - CShapes 2.0 (Schvitz et al., ETH Zürich): borders for 1886–2019.
 - The Kazan and Astrakhan khanates are approximate outlines drawn from period atlases.
 
+## Satellite base map
+- NASA Blue Marble Next Generation, June 2004, topography and bathymetry (public domain), NASA Earth Observatory.
+
 ## Audio
 - Narration: Kokoro TTS (open-weight), voices am_fenrir and the CAST voices.
 - Music and sound effects: the same library as the earlier REDRAWN videos (projects/redink_america/sfx).
