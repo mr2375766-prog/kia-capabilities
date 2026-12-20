@@ -683,6 +683,44 @@ S('zone2', w('growing', a0) - .2, s['t1'] + .5, names=['usa48'], color=BLUE, alp
 S('endcard', w('If', a0) - .2)
 X('whoosh_big', w('If', a0) - .2)
 
+# =====================================================================================  RED companion
+# RED stays on screen through most map scenes (user, 20 Dec 2026: the main character is in almost every scene):
+# small, in a bottom corner, changing pose every few seconds; he steps out for skits, photos, portraits,
+# full chapter cards, the end card and his own speaking moments.
+def _ab(x):
+    return (x['t'][0], x['t'][1]) if isinstance(x['t'], list) else (x['t'], x['t'])
+BLOCK = ('skit', 'photo', 'portrait', 'kb', 'endcard', 'lower3', 'flash', 'mascot')
+blk = []
+for x in sc:
+    if x['type'] in BLOCK or x['type'] == 'ccard':     # corner cards sit bottom-left: he steps out for them too
+        a_, b_ = _ab(x); blk.append((a_ - .8, b_ + .8))
+intro = min(_ab(x)[1] for x in sc if x['type'] == 'mascot')     # he is introduced in the hook: never before that
+blk.append((0, intro + .8)); blk.append((DUR - 22, DUR + 1))      # and the end card stretch stays clean
+blk.sort(); free = []; cur = 0
+for a_, b_ in blk:
+    if a_ > cur: free.append((cur, a_))
+    cur = max(cur, b_)
+if cur < DUR: free.append((cur, DUR))
+POSESEQ = ['point', 'marker', 'hold', 'write', 'wave', 'arms', 'raise', 'point', 'marker', 'shrug']
+n_c = 0; cov = 0.0
+def _crowded(a_, b_, right):
+    """a big title or slam sits in that bottom corner during [a_, b_]"""
+    for x in sc:
+        if x['type'] in ('title', 'nslam', 'count', 'maptext') and x.get('xy'):
+            xa, xb = _ab(x)
+            if xb > a_ and xa < b_ and x['xy'][1] > 600 and ((x['xy'][0] > 1150) if right else (x['xy'][0] < 770)):
+                return True
+    return False
+for a_, b_ in free:
+    if b_ - a_ < 5: continue
+    right = not _crowded(a_, b_, True) or _crowded(a_, b_, False)
+    poses = []; t_ = a_; i_ = n_c * 3
+    while t_ < b_:
+        poses.append([R2(t_), POSESEQ[i_ % len(POSESEQ)]]); t_ += 6.5; i_ += 1
+    S('mascot', a_, b_, corner='right' if right else 'left', k=.72, mood='happy', poses=poses)
+    n_c += 1; cov += b_ - a_
+print('RED companion segments', n_c, 'seconds', round(cov), 'of', round(DUR))
+
 # =====================================================================================  write
 for s in sc:
     if s['type'] in ('zone2', 'zflag2', 'inkline', 'spot'):

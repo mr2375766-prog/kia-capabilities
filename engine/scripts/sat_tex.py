@@ -27,6 +27,8 @@ ap.add_argument('--sat', type=float, default=1.08, help='land colour saturation 
 ap.add_argument('--gamma', type=float, default=1.6, help='>1 deepens the pale NE1 colours')
 ap.add_argument('--chroma', type=float, default=.82, help='colour kept after the gamma (1 = all; lower = greyer land)')
 ap.add_argument('--sea', default='15,46,93', help='deep-sea RGB')
+ap.add_argument('--bm', default='', help='whole-world equirectangular satellite image with bathymetry (e.g. NASA Blue Marble topo+bathy): used for land AND sea instead of NE1 + the synthetic sea')
+ap.add_argument('--relief', type=float, default=.55, help='strength of the SR_HR hill shading on land')
 a = ap.parse_args()
 P = json.load(open(os.path.join(a.build, 'project.json')))
 (L0, L1), (B0, B1) = P['region']['lon'], P['region']['lat']
@@ -45,21 +47,26 @@ def wcrop(im, k):
     out = Image.new(a_.mode, (a_.width + b_.width, a_.height)); out.paste(a_, (0, 0)); out.paste(b_, (a_.width, 0)); return out
 
 # ---- land colour ----
-src = Image.open(NE1)
+if a.bm:
+    src = Image.open(a.bm)
+    src.draft('RGB', (src.width // 2, src.height // 2))      # 21600 px source -> 30 px/deg, enough for ppd <= 30
+else:
+    src = Image.open(NE1)
 sx = src.width / 360
-col = wcrop(src, sx).convert('RGB').resize((W, H), Image.BICUBIC)
+col = wcrop(src, sx).convert('RGB').resize((W, H), Image.LANCZOS if a.bm else Image.BICUBIC)
 del src
 col = ImageEnhance.Color(col).enhance(a.sat)
 col = ImageEnhance.Contrast(col).enhance(1.06)
 land_rgb = np.asarray(col, np.float32)
 del col
+bm_sea = land_rgb.copy() if a.bm else None
 # NE1 is pale (made for print): deepen it toward satellite tones - gamma on the light values,
 # a touch more green in vegetation, and extra relief from SR_HR so ridges read in 3D
 land_rgb = 255 * (land_rgb / 255) ** a.gamma
 lum = land_rgb.mean(axis=2, keepdims=True)
 land_rgb = lum + (land_rgb - lum) * a.chroma
 # the pale NE1 plains turn lime under the gamma: pull yellows toward satellite tan/olive
-yel = np.clip((np.minimum(land_rgb[..., 0], land_rgb[..., 1]) - land_rgb[..., 2]) / 90, 0, 1)
+yel = 0 if a.bm else np.clip((np.minimum(land_rgb[..., 0], land_rgb[..., 1]) - land_rgb[..., 2]) / 90, 0, 1)
 land_rgb[..., 1] -= 14 * yel
 land_rgb[..., 0] -= 4 * yel
 land_rgb[..., 2] += 6 * yel
@@ -67,7 +74,7 @@ sr = Image.open(f'{SRC}/ner/10m_rasters/SR_HR/SR_HR.tif')
 sr = wcrop(sr, 60).resize((W, H), Image.BICUBIC)
 rel = np.asarray(sr, np.float32) / 205.0
 del sr
-land_rgb *= np.clip(1 + .55 * (rel - 1), .55, 1.25)[..., None]
+land_rgb *= np.clip(1 + a.relief * (rel - 1), .55, 1.25)[..., None]
 del rel
 
 # ---- land mask (Natural Earth countries) + country id raster for borders ----
@@ -101,6 +108,9 @@ ripple = np.asarray(Image.fromarray(ripple).resize((W, H), Image.BILINEAR))
 sea_rgb *= (1 + .05 * ripple)[..., None]
 del dist, shelf, ripple
 
+if a.bm:     # real bathymetry from the satellite image, slightly deepened
+    sea_rgb = 255 * (bm_sea / 255) ** a.gamma
+    del bm_sea
 img = land_rgb * land_s[..., None] + sea_rgb * (1 - land_s[..., None])
 del land_rgb, sea_rgb
 

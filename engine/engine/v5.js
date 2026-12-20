@@ -33,10 +33,10 @@ skit(s,T){const [a,b]=s.t;if(T<a-.01||T>b+.01)return;const u=ss((T-a)/.4),v=ss((
  if(Math.min(u,v)<1){const ex=dir>0?1920-w:w;fx.save();const g=fx.createLinearGradient(ex-30*dir,0,ex,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');fx.fillStyle=g;fx.fillRect(Math.min(ex,ex-30*dir),0,30,1080);fx.restore()}},
 
 // mascot {t:[a,b], corner:'left'|'right', k:1, pose:'wave'|'point'|'shrug'|'shock'|'marker', text:'Wait. That is ONE country?',
-//         speak:[t0,t1] (mouth follows the voice track then)}
+//         speak:[t0,t1] (mouth follows the voice track then), poses:[[t,pose],...] (pose changes over time, no re-entry)}
 mascot(s,T){const [a,b]=s.t;if(T<a||T>b)return;const inn=back((T-a)/.55),out=ss((T-b+.4)/.4),left=s.corner!='right',k=s.k??.95;
  const x=left?250:1670,y=1080+40+(1-inn)*520+out*560;
- const c=TOON.cast({id:'RED',x,y,k,flip:!left,pose:s.pose??'wave',mood:s.mood??'happy'});
+ const c=TOON.cast({id:'RED',x,y,k,flip:!left,pose:s.poses?(s.poses.filter(p=>p[0]<=T).pop()||s.poses[0])[1]:(s.pose??'wave'),mood:s.mood??'happy'});
  fx.save();fx.globalAlpha=1;
  // soft dark halo so he reads over any map
  const g=fx.createRadialGradient(x,y-260*k,40,x,y-260*k,420*k);g.addColorStop(0,'rgba(0,0,0,.28)');g.addColorStop(1,'rgba(0,0,0,0)');fx.fillStyle=g;fx.fillRect(x-460*k,y-720*k,920*k,720*k);
