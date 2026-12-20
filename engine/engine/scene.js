@@ -390,7 +390,9 @@ function mtext(str,x,y,size,o={}){if(o.color==='gold'&&P.look?.acc2)o={...o,colo
  let fill=o.color??'#fff';if(fill==='gold'){const g=fx.createLinearGradient(0,-size*.5,0,size*.5);g.addColorStop(0,'#ffe680');g.addColorStop(.5,'#ffc61a');g.addColorStop(1,'#f39a00');fill=g}
  if(o.glow){fx.shadowColor=o.glow;fx.shadowBlur=size*(o.gb??.45);fx.fillStyle=fill;fx.fillText(str,0,0);fx.fillText(str,0,0)}
  fx.shadowColor=o.shadow??'rgba(0,0,0,.78)';fx.shadowBlur=size*.2;fx.shadowOffsetY=size*.06;
- if(o.stroke){fx.lineJoin='round';fx.lineWidth=o.sw??size*.08;fx.strokeStyle=o.stroke;fx.strokeText(str,0,0);fx.shadowColor='transparent'}
+ // every map text gets a dark outline unless told not to (user, 20 Dec 2026: white text vanished on the blue satellite map)
+ const stk=o.stroke??((o.outline===false||o.shadow==='transparent')?null:'rgba(8,12,20,.92)');
+ if(stk){fx.lineJoin='round';fx.lineWidth=o.sw??size*(o.stroke?.08:.12);fx.strokeStyle=stk;fx.strokeText(str,0,0);fx.shadowColor='transparent'}
  fx.fillStyle=fill;fx.fillText(str,0,0);if(o.core){fx.shadowColor='transparent';fx.globalAlpha*=o.core;fx.fillStyle='#fff';fx.fillText(str,0,0)}fx.restore()}
 const mw=(str,size,weight=900,font='M',ls=0)=>{fx.save();fx.font=`${weight} ${size}px ${font}`;fx.letterSpacing=ls+'px';const w=fx.measureText(str).width;fx.restore();return w};
 function hexPath(r){fx.beginPath();for(let i=0;i<6;i++){const an=-Math.PI/2+i*Math.PI/3;fx.lineTo(Math.cos(an)*r,Math.sin(an)*r)}fx.closePath()}
@@ -432,6 +434,17 @@ nslam(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),e=S5((
  mtext(cnt(s,s.text,TC),x,y,sz,{color:s.color??'#fff',glow:s.glow??'#ff2a3c',gb:.6,alpha:clamp((T-a)/.06)*L.o,sc:(1+(s.from??6)*(1-e)**2.2)*(1+.015*(T-a))*(1+.5*(1-L.o)),rot:s.rot??0,core:s.core,ls:s.ls??2})},
 // red tag box + typed word (27 Years style)
 rtag(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),sz=s.size??60,pad=sz*.32,w1=mw(s.tag,sz,900,'M',1),k=S5((T-a)/.28);
+ if(s.hand){   // hand-written date (user, 20 Dec 2026): big year in a marker hand, the place written under it, no box
+  const TC2=T,sy=sz*1.55,sp=sz*.8,ny=Math.max(0,Math.min(s.tag.length,Math.floor((TC2-a)*16))),np=s.text?Math.max(0,Math.min(s.text.length,Math.floor((TC2-a-.35)*24))):0;
+  fx.save();fx.globalAlpha=L.o;fx.translate(x-pad,y);fx.rotate(s.rot??-.035);fx.textAlign='left';fx.textBaseline='middle';fx.lineJoin='round';
+  const hw=(str,yy,fs,col)=>{if(!str)return;fx.font=`700 ${fs}px H`;fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=fs*.18;fx.shadowOffsetY=fs*.05;
+   fx.lineWidth=fs*.16;fx.strokeStyle='rgba(16,12,10,.95)';fx.strokeText(str,0,yy);fx.shadowColor='transparent';fx.fillStyle=col;fx.fillText(str,0,yy)};
+  hw(s.tag.slice(0,ny),0,sy,s.hcolor??'#fff3d0');
+  if(np>0)hw(s.text.slice(0,np),sy*.72,sp,'#ffffff');
+  // a quick marker underline under the year
+  const ul=clamp((TC2-a-.2)/.35);if(ul>0){fx.font=`700 ${sy}px H`;const yw=fx.measureText(s.tag).width;fx.strokeStyle='rgba(16,12,10,.9)';fx.lineWidth=sz*.2;fx.lineCap='round';
+   fx.beginPath();fx.moveTo(4,sy*.42);fx.quadraticCurveTo(yw*.5,sy*.48,yw*ul,sy*.4);fx.stroke();fx.strokeStyle=s.ucolor??'#e0322b';fx.lineWidth=sz*.1;fx.stroke()}
+  fx.restore();return}
  fx.save();fx.globalAlpha=L.o;fx.translate(x,y);fx.rotate(s.rot??-.02);
  fx.save();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=24;fx.shadowOffsetY=6;fx.fillStyle=s.color??'#e3182d';fx.beginPath();fx.roundRect(-pad,-sz*.68,(w1+pad*2)*k,sz*1.36,sz*.14);fx.fill();fx.restore();
  if(k>.55)mtext(s.tag,w1/2,sz*.04,sz,{alpha:clamp((k-.55)/.3),shadow:'transparent',ls:1});
@@ -1332,5 +1345,5 @@ window.frame=T=>{TC=T;const mN=mapSamplesAt(T),n=Math.max(mN,fxSamplesAt(T)),bk=
  for(let k=0;k<n;k++){const t=n>1?T+(k/(n-1)-.5)*SH:T;if(!shared){renderAt(t,true);mapTo(t,bk)}else if(n>1)renderAt(t,false);
   TMP.drawImage(BASEC,0,0);TMP.drawImage(fxc,0,0);OUT.globalAlpha=1/(k+1);OUT.drawImage(TMPC,0,0)}
  OUT.globalAlpha=1;window.lastSamples=n;window.lastMapSamples=mN};
-await document.fonts.load('800 40px M');await document.fonts.load('900 40px M');await document.fonts.load('40px B');await document.fonts.load('40px I','home');await document.fonts.load('40px A');await document.fonts.load('700 40px H');
+await document.fonts.load('800 40px M');await document.fonts.load('900 40px M');await document.fonts.load('40px B');await document.fonts.load('40px I','home');await document.fonts.load('40px A');await document.fonts.load('700 40px H');await document.fonts.load('700 40px H');
 window.ready=true;

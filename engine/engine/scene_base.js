@@ -346,5 +346,5 @@ window.frame=T=>{
  for(const s of P.scenes) if(!(window.noText&&(["caption","split_word","subs","slam","label","tag","date","bubble","cname","stat","carrow","subw","question","year","pin"].includes(s.type)))) DRAW[s.type]?.(s,T);
  if(blurK){let v=0;for(const [a,b,px] of blurK.spans){v=Math.max(v,px*Math.sin(Math.PI*clamp((T-a)/(b-a))))}R.domElement.style.filter=v>.2?`blur(${v.toFixed(1)}px)`:'none'}
  R.render(S,cam);};
-await document.fonts.load('800 40px M');await document.fonts.load('40px B');
+await document.fonts.load('800 40px M');await document.fonts.load('40px B');await document.fonts.load('700 40px H');
 window.ready=true;

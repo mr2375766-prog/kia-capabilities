@@ -76,7 +76,7 @@ def city(k, a, b, label=None, pin=True, col=None):
 
 
 def date(a, b, tag, text):
-    S('rtag', a, b, tag=tag, text=text, xy=[140, 150], size=54, plate=.55)
+    S('rtag', a, b, tag=tag, text=text, xy=[110, 130], size=72, hand=True)   # hand-written date, no red box (user, 20 Dec 2026)
 
 
 def mascot(a, b, text=None, mood='happy', pose='wave', corner='left', speak=None):
@@ -689,6 +689,43 @@ S('zone2', w('growing', a0) - .2, s['t1'] + .5, names=['usa48'], color=BLUE, alp
 S('endcard', w('If', a0) - .2)
 X('whoosh_big', w('If', a0) - .2)
 
+# =====================================================================================  narrated cartoon panels
+# user, 20 Dec 2026: explain more of the story with cartoons, like the reference channel; the narrator keeps talking,
+# the cast acts it out (no speech bubbles), and RED watches or takes notes.
+def panel(a, b, bg, caption, chars):
+    S('skit', a, b, bg=bg, caption=caption, chars=chars, lines=[])
+    X('swipe', a); X('swipe', b - .35, -8)
+s29 = seg(29)
+panel(w('Every', s29['t0']) + 1.3, s29['t1'] + .2, 'taiga', 'SIBERIA · THE FUR TAX', [
+    {'id': 'HUNTER', 'x': 640, 'y': 930, 'k': 1.0, 'mood': 'sad', 'pose': 'hold', 'enter': 'left', 'at': w('Every', s29['t0']) + 1.3},
+    {'id': 'COSSACK', 'x': 1180, 'y': 930, 'k': 1.05, 'flip': True, 'mood': 'happy', 'pose': 'point', 'enter': 'right', 'at': w('Every', s29['t0']) + 1.5,
+     'poses': [{'t': w('Every', s29['t0']) + 4.5, 'pose': 'hold'}]},
+    {'id': 'RED', 'x': 1700, 'y': 960, 'k': .8, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': w('Every', s29['t0']) + 2.5}])
+s31 = seg(31)
+panel(s31['t0'] + 8.0, s31['t1'] + .2, 'harbour', 'SEA OF OKHOTSK, 1639', [
+    {'id': 'COSSACK', 'x': 760, 'y': 930, 'k': 1.05, 'mood': 'happy', 'pose': 'raise', 'enter': 'left', 'at': s31['t0'] + 8.0,
+     'poses': [{'t': s31['t0'] + 11.5, 'pose': 'wave'}]},
+    {'id': 'RED', 'x': 1500, 'y': 960, 'k': .85, 'flip': True, 'mood': 'shock', 'pose': 'shock', 'enter': 'right', 'at': s31['t0'] + 9.0,
+     'poses': [{'t': s31['t0'] + 12.5, 'pose': 'marker'}]}])
+s66 = seg(66)
+panel(s66['t0'] - .2, w('They', s66['t0']) + .35, 'mountains', 'THE GREAT GAME', [
+    {'id': 'BRIT', 'x': 520, 'y': 930, 'k': 1.0, 'mood': 'sly', 'pose': 'hold', 'enter': 'left', 'at': s66['t0'] - .1,
+     'poses': [{'t': w('raced', s66['t0']), 'pose': 'point'}]},
+    {'id': 'RUSS', 'x': 1400, 'y': 930, 'k': 1.05, 'flip': True, 'mood': 'sly', 'pose': 'hold', 'enter': 'right', 'at': s66['t0'],
+     'poses': [{'t': w('raced', s66['t0']), 'pose': 'point'}]},
+    {'id': 'RED', 'x': 960, 'y': 975, 'k': .75, 'mood': 'shock', 'pose': 'shrug', 'enter': 'left', 'at': w('plotted', s66['t0'])}])
+
+# nothing from the map layer may sit on top of a cartoon: overlays that would start during one wait until it is gone
+SKW = [tuple(x['t']) for x in sc if x['type'] == 'skit']
+OVER = ('title', 'nslam', 'rtag', 'tpin', 'count', 'maptext', 'icon', 'leader', 'measure', 'xmark', 'lower3', 'carrow')
+for x in list(sc):
+    if x['type'] not in OVER or not isinstance(x['t'], list): continue
+    for a_, b_ in SKW:
+        if a_ - .05 <= x['t'][0] < b_:
+            if x['t'][1] > b_ + 1.2: x['t'][0] = R2(b_ + .1)
+            else: sc.remove(x)
+            break
+
 # =====================================================================================  RED companion
 # RED appears often in map scenes (user, 20 Dec 2026: main character in many scenes, but not in every one):
 # small, in a bottom corner, changing pose every few seconds; he steps out for skits, photos, portraits,
@@ -701,7 +738,8 @@ for x in sc:
     if x['type'] in BLOCK or x['type'] == 'ccard':     # corner cards sit bottom-left: he steps out for them too
         a_, b_ = _ab(x); blk.append((a_ - .8, b_ + .8))
 intro = min(_ab(x)[1] for x in sc if x['type'] == 'mascot')     # he is introduced in the hook: never before that
-blk.append((0, intro + .8)); blk.append((DUR - 22, DUR + 1))      # and the end card stretch stays clean
+blk.append((0, intro + .8)); blk.append((DUR - 22, DUR + 1))
+blk.append((seg(70)['t0'] - .5, seg(72)['t1'] + .5))      # the 1991 break-up: fifteen flags fill the map, he would cover them      # and the end card stretch stays clean
 blk.sort(); free = []; cur = 0
 for a_, b_ in blk:
     if a_ > cur: free.append((cur, a_))

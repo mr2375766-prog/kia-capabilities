@@ -842,11 +842,11 @@
    "tag": "1300",
    "text": "MOSCOW",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     1.16,
@@ -973,11 +973,11 @@
    "tag": "TODAY",
    "text": "RUSSIA",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     12.74,
@@ -1653,11 +1653,11 @@
    "tag": "1237",
    "text": "THE MONGOL INVASION",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     95.93,
@@ -1810,11 +1810,11 @@
    "tag": "1240",
    "text": "KIEV FALLS",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     111.13,
@@ -2204,11 +2204,11 @@
    "tag": "1478",
    "text": "NOVGOROD",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     168.22,
@@ -2321,11 +2321,11 @@
    "tag": "1480",
    "text": "THE UGRA RIVER",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     185.11,
@@ -2468,11 +2468,11 @@
    "tag": "1530s",
    "text": "MUSCOVY",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     208.81,
@@ -2626,11 +2626,11 @@
    "tag": "1552",
    "text": "KAZAN",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     231.91,
@@ -2695,11 +2695,11 @@
    "tag": "1556",
    "text": "ASTRAKHAN",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     237.85,
@@ -3785,11 +3785,11 @@
    "tag": "1582",
    "text": "YERMAK CROSSES THE URALS",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     270.09,
@@ -4145,110 +4145,53 @@
    ]
   },
   {
-   "from": [
-    -248,
-    62
+   "bg": "taiga",
+   "caption": "SIBERIA \u00b7 THE FUR TAX",
+   "chars": [
+    {
+     "id": "HUNTER",
+     "x": 640,
+     "y": 930,
+     "k": 1.0,
+     "mood": "sad",
+     "pose": "hold",
+     "enter": "left",
+     "at": 323.283
+    },
+    {
+     "id": "COSSACK",
+     "x": 1180,
+     "y": 930,
+     "k": 1.05,
+     "flip": true,
+     "mood": "happy",
+     "pose": "point",
+     "enter": "right",
+     "at": 323.483,
+     "poses": [
+      {
+       "t": 326.483,
+       "pose": "hold"
+      }
+     ]
+    },
+    {
+     "id": "RED",
+     "x": 1700,
+     "y": 960,
+     "k": 0.8,
+     "flip": true,
+     "mood": "happy",
+     "pose": "write",
+     "enter": "right",
+     "at": 324.483
+    }
    ],
-   "to": [
-    -321.5,
-    55.9
-   ],
-   "draw": 1.0,
-   "bend": -0.12,
-   "type": "carrow",
+   "lines": [],
+   "type": "skit",
    "t": [
-    329.12,
-    333.42
-   ]
-  },
-  {
-   "from": [
-    -265,
-    66
-   ],
-   "to": [
-    -321.5,
-    55.9
-   ],
-   "draw": 1.0,
-   "bend": -0.06,
-   "type": "carrow",
-   "t": [
-    329.27,
-    333.42
-   ]
-  },
-  {
-   "from": [
-    -280,
-    61
-   ],
-   "to": [
-    -321.5,
-    55.9
-   ],
-   "draw": 1.0,
-   "bend": 0.0,
-   "type": "carrow",
-   "t": [
-    329.42,
-    333.42
-   ]
-  },
-  {
-   "xy": [
-    1480,
-    820
-   ],
-   "count": {
-    "from": 0,
-    "to": 10000,
-    "t": 329.523,
-    "dur": 1.3
-   },
-   "suffix": "s",
-   "size": 120,
-   "color": "#fff",
-   "glow": "rgba(0,0,0,.8)",
-   "label": "OF PELTS A YEAR",
-   "type": "count",
-   "t": [
-    329.42,
-    333.42
-   ]
-  },
-  {
-   "from": [
-    -232,
-    64
-   ],
-   "to": [
-    -321.5,
-    55.9
-   ],
-   "draw": 1.0,
-   "bend": 0.06,
-   "type": "carrow",
-   "t": [
-    329.57,
-    333.42
-   ]
-  },
-  {
-   "from": [
-    -290,
-    57
-   ],
-   "to": [
-    -321.5,
-    55.9
-   ],
-   "draw": 1.0,
-   "bend": 0.12,
-   "type": "carrow",
-   "t": [
-    329.72,
-    333.42
+    323.28,
+    333.17
    ]
   },
   {
@@ -4263,34 +4206,6 @@
    "t": [
     333.82,
     349.86
-   ]
-  },
-  {
-   "corner": "left",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     336.13,
-     "marker"
-    ],
-    [
-     342.63,
-     "shrug"
-    ],
-    [
-     349.13,
-     "point"
-    ],
-    [
-     355.63,
-     "marker"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    336.13,
-    356.13
    ]
   },
   {
@@ -9399,11 +9314,11 @@
    "tag": "1639",
    "text": "THE PACIFIC",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     350.16,
@@ -9428,64 +9343,48 @@
    ]
   },
   {
-   "lonlat": [
-    -216.76,
-    59.36
+   "bg": "harbour",
+   "caption": "SEA OF OKHOTSK, 1639",
+   "chars": [
+    {
+     "id": "COSSACK",
+     "x": 760,
+     "y": 930,
+     "k": 1.05,
+     "mood": "happy",
+     "pose": "raise",
+     "enter": "left",
+     "at": 357.962,
+     "poses": [
+      {
+       "t": 361.462,
+       "pose": "wave"
+      }
+     ]
+    },
+    {
+     "id": "RED",
+     "x": 1500,
+     "y": 960,
+     "k": 0.85,
+     "flip": true,
+     "mood": "shock",
+     "pose": "shock",
+     "enter": "right",
+     "at": 358.962,
+     "poses": [
+      {
+       "t": 362.462,
+       "pose": "marker"
+      }
+     ]
+    }
    ],
-   "label": "SEA OF OKHOTSK",
-   "type": "tpin",
+   "lines": [],
+   "type": "skit",
    "t": [
-    358.1,
-    367.82
-   ]
-  },
-  {
-   "text": "THE PACIFIC",
-   "xy": [
-    960,
-    500
-   ],
-   "size": 150,
-   "glow": "#2f80ea",
-   "type": "nslam",
-   "t": [
-    361.28,
-    362.98
-   ]
-  },
-  {
-   "text": "PACIFIC OCEAN",
-   "lonlat": [
-    -204,
-    50.5
-   ],
-   "size": 1.5,
-   "color": "#cfe6ff",
-   "type": "maptext",
-   "t": [
-    361.38,
-    368.12
-   ]
-  },
-  {
-   "xy": [
-    1480,
-    820
-   ],
-   "count": {
-    "from": 0,
-    "to": 57,
-    "t": 363.502,
-    "dur": 1.0
-   },
-   "size": 170,
-   "color": "#fff",
-   "glow": "rgba(0,0,0,.8)",
-   "label": "YEARS AFTER YERMAK",
-   "type": "count",
-   "t": [
-    363.4,
-    368.02
+    357.96,
+    367.57
    ]
   },
   {
@@ -9547,15 +9446,15 @@
     ],
     [
      379.52,
-     "hold"
+     "shrug"
     ],
     [
      386.02,
-     "write"
+     "point"
     ],
     [
      392.52,
-     "wave"
+     "marker"
     ]
    ],
    "type": "mascot",
@@ -9670,11 +9569,11 @@
    "poses": [
     [
      399.45,
-     "wave"
+     "marker"
     ],
     [
      405.95,
-     "arms"
+     "hold"
     ]
    ],
    "type": "mascot",
@@ -9969,11 +9868,11 @@
    "tag": "1700",
    "text": "THE GREAT NORTHERN WAR",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     440.64,
@@ -10022,11 +9921,11 @@
    "tag": "1703",
    "text": "A NEW CAPITAL",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     448.38,
@@ -10138,11 +10037,11 @@
    "tag": "1783",
    "text": "CRIMEA",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     466.51,
@@ -10196,15 +10095,15 @@
    "poses": [
     [
      467.61,
-     "point"
+     "wave"
     ],
     [
      474.11,
-     "marker"
+     "arms"
     ],
     [
      480.61,
-     "shrug"
+     "raise"
     ],
     [
      487.11,
@@ -10339,11 +10238,11 @@
    "tag": "1795",
    "text": "POLAND IS GONE",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     484.85,
@@ -10495,7 +10394,7 @@
     ],
     [
      515.34,
-     "hold"
+     "shrug"
     ]
    ],
    "type": "mascot",
@@ -10525,11 +10424,11 @@
    "tag": "1741",
    "text": "BERING REACHES ALASKA",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     508.15,
@@ -10631,11 +10530,11 @@
    "tag": "1812",
    "text": "FORT ROSS",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     527.15,
@@ -10745,19 +10644,19 @@
    "poses": [
     [
      540.03,
-     "write"
+     "point"
     ],
     [
      546.53,
-     "wave"
+     "marker"
     ],
     [
      553.03,
-     "arms"
+     "hold"
     ],
     [
      559.53,
-     "raise"
+     "write"
     ]
    ],
    "type": "mascot",
@@ -10806,11 +10705,11 @@
    "tag": "1841",
    "text": "FORT ROSS SOLD",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     549.73,
@@ -10833,11 +10732,11 @@
    "tag": "1856",
    "text": "CRIMEAN WAR LOST",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     555.85,
@@ -11136,19 +11035,19 @@
    "poses": [
     [
      580.49,
-     "raise"
+     "write"
     ],
     [
      586.99,
-     "point"
+     "wave"
     ],
     [
      593.49,
-     "marker"
+     "arms"
     ],
     [
      599.99,
-     "shrug"
+     "raise"
     ]
    ],
    "type": "mascot",
@@ -11286,11 +11185,11 @@
    "tag": "1858\u201360",
    "text": "TAKEN FROM CHINA",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     607.43,
@@ -12033,7 +11932,7 @@
    "poses": [
     [
      627.19,
-     "shrug"
+     "raise"
     ],
     [
      633.69,
@@ -12045,7 +11944,7 @@
     ],
     [
      646.69,
-     "hold"
+     "shrug"
     ]
    ],
    "type": "mascot",
@@ -12149,11 +12048,11 @@
    "tag": "1865",
    "text": "TASHKENT",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     635.28,
@@ -12190,11 +12089,11 @@
    "tag": "1868",
    "text": "SAMARKAND",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     639.94,
@@ -12217,11 +12116,11 @@
    "tag": "1873",
    "text": "KHIVA",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     643.28,
@@ -12244,11 +12143,11 @@
    "tag": "1884",
    "text": "MERV",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     648.3,
@@ -12441,31 +12340,58 @@
    ]
   },
   {
-   "corner": "left",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     676.55,
-     "hold"
-    ],
-    [
-     683.05,
-     "write"
-    ],
-    [
-     689.55,
-     "wave"
-    ],
-    [
-     696.05,
-     "arms"
-    ]
+   "bg": "mountains",
+   "caption": "THE GREAT GAME",
+   "chars": [
+    {
+     "id": "BRIT",
+     "x": 520,
+     "y": 930,
+     "k": 1.0,
+     "mood": "sly",
+     "pose": "hold",
+     "enter": "left",
+     "at": 675.901,
+     "poses": [
+      {
+       "t": 678.701,
+       "pose": "point"
+      }
+     ]
+    },
+    {
+     "id": "RUSS",
+     "x": 1400,
+     "y": 930,
+     "k": 1.05,
+     "flip": true,
+     "mood": "sly",
+     "pose": "hold",
+     "enter": "right",
+     "at": 676.001,
+     "poses": [
+      {
+       "t": 678.701,
+       "pose": "point"
+      }
+     ]
+    },
+    {
+     "id": "RED",
+     "x": 960,
+     "y": 975,
+     "k": 0.75,
+     "mood": "shock",
+     "pose": "shrug",
+     "enter": "left",
+     "at": 677.901
+    }
    ],
-   "type": "mascot",
+   "lines": [],
+   "type": "skit",
    "t": [
-    676.55,
-    696.55
+    675.8,
+    682.09
    ]
   },
   {
@@ -12494,6 +12420,34 @@
    ]
   },
   {
+   "corner": "left",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     682.89,
+     "shrug"
+    ],
+    [
+     689.39,
+     "point"
+    ],
+    [
+     695.89,
+     "marker"
+    ],
+    [
+     702.39,
+     "hold"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    682.89,
+    702.89
+   ]
+  },
+  {
    "glyph": "shield",
    "big": true,
    "color": "#9fe3b0",
@@ -12514,11 +12468,11 @@
    "tag": "1890s",
    "text": "THE RUSSIAN EMPIRE",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     690.46,
@@ -12701,11 +12655,11 @@
    "tag": "1917",
    "text": "REVOLUTION",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     718.51,
@@ -12738,11 +12692,11 @@
    "tag": "1922",
    "text": "THE SOVIET UNION",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     725.15,
@@ -12771,21 +12725,17 @@
    "poses": [
     [
      725.75,
-     "arms"
+     "hold"
     ],
     [
      732.25,
-     "raise"
-    ],
-    [
-     738.75,
-     "point"
+     "write"
     ]
    ],
    "type": "mascot",
    "t": [
     725.75,
-    741.79
+    737.97
    ]
   },
   {
@@ -12817,11 +12767,11 @@
    "tag": "DEC 1991",
    "text": "THE USSR BREAKS UP",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     738.57,
@@ -13143,30 +13093,6 @@
    ]
   },
   {
-   "corner": "left",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     756.31,
-     "marker"
-    ],
-    [
-     762.81,
-     "shrug"
-    ],
-    [
-     769.31,
-     "point"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    756.31,
-    775.07
-   ]
-  },
-  {
    "names": [
     "russia"
    ],
@@ -13301,43 +13227,15 @@
    "tag": "1300",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     780.45,
     783.07
-   ]
-  },
-  {
-   "corner": "right",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     781.07,
-     "marker"
-    ],
-    [
-     787.57,
-     "hold"
-    ],
-    [
-     794.07,
-     "write"
-    ],
-    [
-     800.57,
-     "wave"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    781.07,
-    801.07
    ]
   },
   {
@@ -13358,11 +13256,11 @@
    "tag": "1237",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     782.97,
@@ -13387,11 +13285,11 @@
    "tag": "1478",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     785.93,
@@ -13416,11 +13314,11 @@
    "tag": "1639",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     788.27,
@@ -13445,11 +13343,11 @@
    "tag": "1703",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     792.47,
@@ -13474,11 +13372,11 @@
    "tag": "1783",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     794.63,
@@ -13503,11 +13401,11 @@
    "tag": "1867",
    "text": "",
    "xy": [
-    140,
-    150
+    110,
+    130
    ],
-   "size": 54,
-   "plate": 0.55,
+   "size": 72,
+   "hand": true,
    "type": "rtag",
    "t": [
     797.01,
