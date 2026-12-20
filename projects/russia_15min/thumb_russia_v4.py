@@ -138,19 +138,21 @@ im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + f
 cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_front_cut.png')).convert('RGBA')   # user-made front portrait (v6)
 CROP = E('CROP', '')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
 if CROP: cut = cut.crop(tuple(int(v) for v in CROP.split(',')))
-k = float(E('PK', .52)) * SS
+k = float(E('PK', .40)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
 from PIL import ImageEnhance
 _rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.04)))      # a little brighter, like a lit portrait
 _rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
 cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 652)) * SS), int(float(E('PY', -20)) * SS)))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 672)) * SS), int(float(E('PY', -4)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
 
 # ---------- headline bottom-left: white line, then white + yellow
 bot = Image.linear_gradient('L').resize((W, H)).point(lambda v: int(max(0, v - 140) * 1.6))
+_hx = Image.linear_gradient('L').rotate(90).resize((W, H)).point(lambda v: int(min(255, max(0, (v - 70) * 2.2))))   # fade out to the right
+bot = ImageChops.multiply(bot, _hx)   # keep the dark band under the headline only, not over the portrait
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (6, 8, 14)).split(), bot)))
 FS = float(E('FS', 64))
 def line(parts, x, y):
