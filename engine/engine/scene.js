@@ -472,9 +472,9 @@ leader(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const p=proj(...s.lonla
  fx.save();fx.globalAlpha=L.o;fx.fillStyle=col;fx.shadowColor=col;fx.shadowBlur=14;fx.beginPath();fx.arc(p[0],p[1],Math.max(.1,8*obk((T-a)/.25)),0,7);fx.fill();
  const pr=((T-a)%1.4)/1.4;fx.globalAlpha=L.o*(1-pr);fx.strokeStyle=col;fx.lineWidth=3;fx.beginPath();fx.arc(p[0],p[1],8+pr*30,0,7);fx.stroke();fx.globalAlpha=L.o;
  const top=[p[0]+(s.dx??0)*k1,p[1]-h*k1];fx.lineWidth=3;fx.shadowBlur=8;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(...top);fx.stroke();fx.restore();
- if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
+ if(k2>0){const sz=s.size??46,w=mw(s.text,sz,800,'M',2),ly=top[1]-sz*.62;mtext(s.text,top[0],ly,sz,{color:s.color,weight:800,alpha:k2*L.o,sc:1+.25*(1-k2),ls:2});
   fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar??ACC2();fx.shadowColor='rgba(0,0,0,.5)';fx.shadowBlur=8;fx.fillRect(top[0]-w/2,top[1]-sz*.08,w*S5((T-a-.35)/.3),sz*.09);fx.restore();
-  if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:'gold',weight:800,alpha:clamp((T-(s.subAt??a+.5))/.25)*L.o,ls:2})}},
+  if(s.sub)mtext(s.sub,top[0],ly-(s.ssize?sz*.5+s.ssize*.75:sz*.95),s.ssize??sz*.62,{color:s.scolor??'gold',weight:800,alpha:clamp((T-(s.subAt??a+.5))/.25)*L.o,ls:2})}},
 // lower third: dark translucent box with accent bar (Mexico style)
 lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)/.4),x=s.x??80,y=s.y??860,sz=s.size??50,w=Math.max(mw(s.text,sz,800,'M',2),s.sub?mw(s.sub,sz*.62,700,'M',3):0)+sz*1.3,h=s.sub?sz*2.35:sz*1.5;
  fx.save();fx.globalAlpha=L.o;fx.translate(x-(1-k)*120,y);fx.fillStyle='rgba(6,10,20,.74)';fx.shadowColor='rgba(0,0,0,.4)';fx.shadowBlur=20;fx.fillRect(0,0,w*k,h);fx.shadowColor='transparent';

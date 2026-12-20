@@ -114,9 +114,9 @@
    {
     "t": 21.62,
     "d": 1.6,
-    "lon": -262,
+    "lon": -261,
     "lat": 57,
-    "dist": 80,
+    "dist": 88,
     "pitch": 76,
     "head": 3,
     "pd": 0.008,
@@ -1075,6 +1075,9 @@
    "text": "8:00 AM",
    "sub": "MOSCOW \u00b7 BREAKFAST",
    "h": 150,
+   "color": "#ffd21e",
+   "scolor": "#ffffff",
+   "ssize": 34,
    "type": "leader",
    "t": [
     22.66,
@@ -1122,6 +1125,9 @@
    "text": "5:00 PM",
    "sub": "KAMCHATKA \u00b7 HOME TIME",
    "h": 150,
+   "color": "#ffd21e",
+   "scolor": "#ffffff",
+   "ssize": 34,
    "type": "leader",
    "t": [
     25.95,

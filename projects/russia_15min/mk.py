@@ -142,11 +142,11 @@ X('tick', t2)
 t3 = w('Eleven', t)
 S('count', t3, t3 + 2.4, xy=[1480, 300], count={'from': 1, 'to': 11, 't': t3 + .1, 'dur': 1.0}, size=170, color='#fff', glow='rgba(0,0,0,.8)', label='TIME ZONES')
 t4 = w('breakfast', t)
-M(w("When", t3) - .2, 98, 57, 80, 76, 3, d=1.6)   # wide enough that Moscow and Kamchatka labels both fit
-S('leader', w('Moscow', t3), w('Look', t4) - .3, lonlat=LL(37.6, 55.75), text='8:00 AM', sub='MOSCOW \u00b7 BREAKFAST', h=150)
+M(w("When", t3) - .2, 99, 57, 88, 76, 3, d=1.6)   # wide enough that Moscow and Kamchatka labels both fit
+S('leader', w('Moscow', t3), w('Look', t4) - .3, lonlat=LL(37.6, 55.75), text='8:00 AM', sub='MOSCOW \u00b7 BREAKFAST', h=150, color='#ffd21e', scolor='#ffffff', ssize=34)   # yellow time, bigger outlined place (user: white was lost on the flag)
 city('moscow', w('Moscow', t3), w('Look', t4) - .3, pin=False)
 tk = w('Kamchatka', t4)
-S('leader', tk, w('Look', t4) - .3, lonlat=LL(158.65, 53.02), text='5:00 PM', sub='KAMCHATKA \u00b7 HOME TIME', h=150)
+S('leader', tk, w('Look', t4) - .3, lonlat=LL(158.65, 53.02), text='5:00 PM', sub='KAMCHATKA \u00b7 HOME TIME', h=150, color='#ffd21e', scolor='#ffffff', ssize=34)   # yellow time, bigger outlined place (user: white was lost on the flag)
 city('kamchatka', tk, w('Look', t4) - .3, pin=False)
 S('measure', w('Moscow', t3) + .6, w('Look', t4) - .3, **{'from': LL(37.6, 55.75), 'to': LL(158.65, 53.02)}, label='9 HOURS APART', draw=1.4, size=44, off=-60)
 # Look at this map: Baltic to Pacific
