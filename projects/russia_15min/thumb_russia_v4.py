@@ -135,16 +135,16 @@ td.text((4 * SS + 9 * SS - b[0], 4 * SS + 7 * SS - b[1]), s, font=f, fill=(25, 1
 im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + float(E('TGY', 4)) * SS)))
 
 # ---------- painted figure, big, right
-cut = Image.open(HERE + '/thumb_assets/ivan_cut.png').convert('RGBA')
-CROP = E('CROP', '320,0,1500,1350')   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
+cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_front_cut.png')).convert('RGBA')   # user-made front portrait (v6)
+CROP = E('CROP', '')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
 if CROP: cut = cut.crop(tuple(int(v) for v in CROP.split(',')))
-k = float(E('PK', .66)) * SS
+k = float(E('PK', .52)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
 from PIL import ImageEnhance
-_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.1)))      # a little brighter, like a lit portrait
+_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.04)))      # a little brighter, like a lit portrait
 _rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
 cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 632)) * SS), int(float(E('PY', -30)) * SS)))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 652)) * SS), int(float(E('PY', -20)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
