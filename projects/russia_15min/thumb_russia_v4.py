@@ -183,9 +183,10 @@ def line(parts, x, y, FS=FS):
 WH = ((255, 255, 255), (222, 226, 232))
 YE = ((255, 222, 60), (255, 168, 0))
 T2, T2Y = E('T2', ''), E('T2Y', 'SO HUGE?')
-line([(E('T1', 'WHY IS RUSSIA'), WH)], 30, 720 - FS * 1.18 * 1.12 - FS * 1.12 - 34)
 FS2 = FS * float(E('K2', 1.18))       # the yellow punch line a little bigger
-line([(T2, WH), (T2Y, YE)] if T2 else [(T2Y, YE)], 28, 720 - FS2 * 1.12 - 24, FS2)
+Y2 = 720 - FS2 * 1.12 - 24
+line([(E('T1', 'WHY IS RUSSIA'), WH)], 30, Y2 - FS * float(E('LH', .88)))   # LH: line spacing, as a share of the font size
+line([(T2, WH), (T2Y, YE)] if T2 else [(T2Y, YE)], 28, Y2, FS2)
 
 o = im.convert('RGB').resize((1280, 720), Image.LANCZOS)
 o.save(out, quality=95)
