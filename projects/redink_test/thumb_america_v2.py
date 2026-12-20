@@ -153,9 +153,10 @@ im.alpha_composite(arr)
 
 # ---------- Jefferson (Rembrandt Peale, 1800, public domain), cut out, on the right with a warm glow
 cut = Image.open(HERE + '/thumb_assets/' + E('CUT', 'jefferson_ai_cut.png')).convert('RGBA')   # user-made painted figure (20 Dec 2026)
-k = float(E('PK', .37)) * SS
+k = float(E('PK', .47)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
-pxx = int(float(E('PX', 770)) * SS); pyy = int(float(E('PY', 22)) * SS)
+cut = Image.merge('RGBA', (*cut.convert('RGB').filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=int(E('SHARP', 70)), threshold=2)).split(), cut.split()[3]))   # crisper face on a phone
+pxx = int(float(E('PX', 725)) * SS); pyy = int(float(E('PY', -85)) * SS)
 hx, hy = pxx + int(cut.width * float(E('HX', .48))), pyy + int(cut.height * float(E('HY', .27)))
 gw = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(gw)
 R0 = int(float(E('GR', 330)) * SS)
