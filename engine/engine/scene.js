@@ -292,6 +292,14 @@ pin(s,T){const p=pop(T,s.t[0],s.t[1],.3);if(!p)return;const [x,y]=at(s),r=(s.siz
  fx.shadowColor=s.color??'#ff2a3c';fx.shadowBlur=26;fx.fillStyle=s.color??'#e8283a';fx.beginPath();fx.arc(0,0,r,0,7);fx.fill();fx.shadowBlur=0;fx.lineWidth=r*.13;fx.strokeStyle='#fff';fx.stroke();fx.fillStyle='#fff';
  if(s.glyph=='star'){STAR(0,0,r*.6);fx.fill()}else{fx.font=`${r*1.25}px B`;fx.textAlign='center';fx.textBaseline='middle';fx.fillText(s.glyph,0,r*.06)}
  if(s.label){fx.restore();cond(s.label,x,y+r*1.9,s.lsize??40,{color:'#fff',depth:'#111',alpha:1-p.ex});return}fx.restore()},
+// tpin (colour look, 20 Dec 2026): yellow teardrop map marker that drops in, small shadow, white label beside it
+tpin(s,T){const [a,b]=tw(s),L=life(T,a,b,.35,.3);if(!L)return;const [x,y]=at(s),k=S5((T-a)/.35),r=(s.size??26),drop=(1-k)*-70,col=s.color??'#ffc61a';
+ fx.save();fx.globalAlpha=L.o;fx.fillStyle='rgba(0,0,0,.32)';fx.beginPath();fx.ellipse(x,y+2,r*.55*k,r*.2*k,0,0,7);fx.fill();
+ fx.translate(x,y+drop);fx.shadowColor='rgba(0,0,0,.45)';fx.shadowBlur=10;fx.shadowOffsetY=4;fx.fillStyle=col;fx.beginPath();
+ fx.moveTo(0,0);fx.bezierCurveTo(-r*.35,-r*.9,-r,-r*1.25,-r,-r*1.9);fx.arc(0,-r*1.9,r,Math.PI,0);fx.bezierCurveTo(r,-r*1.25,r*.35,-r*.9,0,0);fx.fill();
+ fx.shadowColor='transparent';fx.lineWidth=2.5;fx.strokeStyle='rgba(120,80,0,.55)';fx.stroke();fx.fillStyle='#fff';fx.beginPath();fx.arc(0,-r*1.9,r*.38,0,7);fx.fill();fx.restore();
+ if(s.label){const sz=s.lsize??40,lx=x+(s.side=='left'?-r*1.5:r*1.5),ly=y-r*1.7+drop;fx.save();fx.globalAlpha=L.o*k;fx.font=`800 ${sz}px M`;fx.textBaseline='middle';fx.textAlign=s.side=='left'?'right':'left';
+  fx.lineJoin='round';fx.lineWidth=sz*.18;fx.strokeStyle='rgba(15,18,24,.8)';fx.strokeText(s.label,lx,ly);fx.fillStyle=s.lcolor??'#fff';fx.fillText(s.label,lx,ly);fx.restore()}},
 // a territory copied and slid onto another place to compare size
 ghost(s,T){const [a,b]=s.t;if(T<a||T>b)return;const o=1-ss((T-b+.3)/.3),R=s.names.flatMap(zq),c=ctr(R),d=proj(...s.to,.03),k=ss((T-a-(s.delay??.2))/(s.move??1.1)),dx=(d[0]-c[0])*k,dy=(d[1]-c[1])*k;
  fx.save();fx.globalAlpha=o;fx.translate(dx,dy);fx.save();zpath(R);fx.clip('evenodd');fx.globalAlpha=o*(s.alpha??.85);if(s.flag)flagCover(s.flag,bbox(R.flat()),T);else{fx.fillStyle=s.color??'#ff2a3c';fx.fillRect(...bbox(R.flat()))}fx.restore();
