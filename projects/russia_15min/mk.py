@@ -684,7 +684,7 @@ S('endcard', w('If', a0) - .2)
 X('whoosh_big', w('If', a0) - .2)
 
 # =====================================================================================  RED companion
-# RED stays on screen through most map scenes (user, 20 Dec 2026: the main character is in almost every scene):
+# RED appears often in map scenes (user, 20 Dec 2026: main character in many scenes, but not in every one):
 # small, in a bottom corner, changing pose every few seconds; he steps out for skits, photos, portraits,
 # full chapter cards, the end card and his own speaking moments.
 def _ab(x):
@@ -711,8 +711,16 @@ def _crowded(a_, b_, right):
             if xb > a_ and xa < b_ and x['xy'][1] > 600 and ((x['xy'][0] > 1150) if right else (x['xy'][0] < 770)):
                 return True
     return False
+# user, 20 Dec 2026: not everywhere - he comes and goes. Each visit lasts at most ~20 s, every third
+# stretch of map is left to the map alone.
+k_ = 0
 for a_, b_ in free:
     if b_ - a_ < 5: continue
+    k_ += 1
+    if k_ % 3 == 0 and b_ - a_ < 40: continue
+    if b_ - a_ > 40:                       # long stretch: he visits in the middle part only
+        a_ = a_ + (b_ - a_) * .35
+    b_ = min(b_, a_ + 20)
     right = not _crowded(a_, b_, True) or _crowded(a_, b_, False)
     poses = []; t_ = a_; i_ = n_c * 3
     while t_ < b_:
