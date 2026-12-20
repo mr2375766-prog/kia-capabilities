@@ -4238,7 +4238,21 @@
      "mood": "sad",
      "pose": "hold",
      "enter": "left",
-     "at": 323.283
+     "at": 323.283,
+     "poses": [
+      {
+       "t": 325.983,
+       "pose": "shrug"
+      },
+      {
+       "t": 328.583,
+       "pose": "hold"
+      },
+      {
+       "t": 330.783,
+       "pose": "shrug"
+      }
+     ]
     },
     {
      "id": "COSSACK",
@@ -4254,6 +4268,14 @@
       {
        "t": 326.483,
        "pose": "hold"
+      },
+      {
+       "t": 329.583,
+       "pose": "point"
+      },
+      {
+       "t": 331.783,
+       "pose": "arms"
       }
      ]
     },
@@ -4266,7 +4288,17 @@
      "mood": "happy",
      "pose": "write",
      "enter": "right",
-     "at": 324.483
+     "at": 324.483,
+     "poses": [
+      {
+       "t": 327.583,
+       "pose": "marker"
+      },
+      {
+       "t": 330.183,
+       "pose": "write"
+      }
+     ]
     }
    ],
    "lines": [],
@@ -9441,6 +9473,14 @@
       {
        "t": 361.462,
        "pose": "wave"
+      },
+      {
+       "t": 363.562,
+       "pose": "point"
+      },
+      {
+       "t": 365.762,
+       "pose": "arms"
       }
      ]
     },
@@ -9458,6 +9498,14 @@
       {
        "t": 362.462,
        "pose": "marker"
+      },
+      {
+       "t": 364.562,
+       "pose": "write"
+      },
+      {
+       "t": 366.562,
+       "pose": "raise"
       }
      ]
     }
@@ -10567,8 +10615,8 @@
   {
    "text": "RUSSIAN AMERICA",
    "lonlat": [
-    -157,
-    67
+    -151,
+    64
    ],
    "size": 1.4,
    "color": "#ffffff",
@@ -12771,21 +12819,6 @@
    ]
   },
   {
-   "tag": "1922",
-   "text": "THE SOVIET UNION",
-   "xy": [
-    110,
-    130
-   ],
-   "size": 72,
-   "hand": true,
-   "type": "rtag",
-   "t": [
-    725.15,
-    738.37
-   ]
-  },
-  {
    "names": [
     "ussr"
    ],
@@ -12836,28 +12869,13 @@
     ]
    ],
    "xy": [
-    1480,
+    1400,
     820
    ],
    "type": "title",
    "t": [
     733.79,
     738.37
-   ]
-  },
-  {
-   "tag": "DEC 1991",
-   "text": "THE USSR BREAKS UP",
-   "xy": [
-    110,
-    130
-   ],
-   "size": 72,
-   "hand": true,
-   "type": "rtag",
-   "t": [
-    738.57,
-    755.56
    ]
   },
   {
@@ -13638,6 +13656,36 @@
   {
    "type": "endcard",
    "t": 816.94
+  },
+  {
+   "tag": "1922",
+   "text": "THE SOVIET UNION",
+   "xy": [
+    110,
+    130
+   ],
+   "size": 72,
+   "hand": true,
+   "type": "rtag",
+   "t": [
+    725.15,
+    738.37
+   ]
+  },
+  {
+   "tag": "DEC 1991",
+   "text": "THE USSR BREAKS UP",
+   "xy": [
+    110,
+    130
+   ],
+   "size": 72,
+   "hand": true,
+   "type": "rtag",
+   "t": [
+    738.57,
+    755.56
+   ]
   }
  ],
  "flagImages": [

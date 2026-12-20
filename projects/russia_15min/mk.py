@@ -499,7 +499,7 @@ date(a0 + .1, w('Behind', a0) - .1, '1741', 'BERING REACHES ALASKA')
 S('route2', a0 + .3, nxt(48) + 1, path=[LL(158.6, 53.0), LL(170, 55.5), LL(-175, 57), LL(-160, 58), LL(-144.5, 59.9)], draw=1.8, color='#ffd21e', solid=False, width=6)
 ta = w('Alaska', a0)
 S('zone2', ta, nxt(50) + 2, names=['ru_america'], color=RED, alpha=.35, flash=.6, width=3)
-label('RUSSIAN AMERICA', -157, 67, ta + .2, w('Fort', ta) - .2, size=1.4, color='#ffffff')
+label('RUSSIAN AMERICA', -151, 64, ta + .2, w('Fort', ta) - .2, size=1.4, color='#ffffff')
 photo('archive/sea_otter.jpg', w('otter', ta) - .5, w('forts', ta) + .3, xy=(470, 640), rot=-3, caption='THE SEA OTTER')
 tfo = w('forts', ta)
 M(tfo - .5, -140, 56, 28, 66, -6, d=1.6)
@@ -629,7 +629,7 @@ tsu = w('Soviet', a0)
 date(tsu - .2, nxt(69) - .1, '1922', 'THE SOVIET UNION')
 S('zflag2', tsu - .2, nxt(70) + 1.2, names=['ussr'], flag='su', reveal='circle', dur=1.2, alpha=.6, fout=.3); X('flag', tsu - .2)
 t22 = w('twenty*', tsu)
-S('title', t22, nxt(69) - .1, lines=[['22.4 MILLION', 110, '#fff', 900, 'rgba(0,0,0,.6)'], ['KM\u00b2', 60, '#fff']], xy=[1480, 820]); X('slam', t22)
+S('title', t22, nxt(69) - .1, lines=[['22.4 MILLION', 110, '#fff', 900, 'rgba(0,0,0,.6)'], ['KM\u00b2', 60, '#fff']], xy=[1400, 820]); X('slam', t22)
 s = seg(70); a0 = s['t0']
 date(a0 + .1, nxt(71) - .1, 'DEC 1991', 'THE USSR BREAKS UP')
 tb = w('broke', a0)
@@ -713,16 +713,18 @@ panel(t10, s10['t1'] + .5, 'kremlin', "THE KHAN'S TRIBUTE", [
     {'id': 'RED', 'x': 1700, 'y': 965, 'k': .75, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': w('pay', t10)}])
 s29 = seg(29)
 panel(w('Every', s29['t0']) + 1.3, s29['t1'] + .2, 'taiga', 'SIBERIA · THE FUR TAX', [
-    {'id': 'HUNTER', 'x': 640, 'y': 930, 'k': 1.0, 'mood': 'sad', 'pose': 'hold', 'enter': 'left', 'at': w('Every', s29['t0']) + 1.3},
+    {'id': 'HUNTER', 'x': 640, 'y': 930, 'k': 1.0, 'mood': 'sad', 'pose': 'hold', 'enter': 'left', 'at': w('Every', s29['t0']) + 1.3,
+     'poses': [{'t': w('Every', s29['t0']) + 4.0, 'pose': 'shrug'}, {'t': w('Every', s29['t0']) + 6.6, 'pose': 'hold'}, {'t': w('Every', s29['t0']) + 8.8, 'pose': 'shrug'}]},
     {'id': 'COSSACK', 'x': 1180, 'y': 930, 'k': 1.05, 'flip': True, 'mood': 'happy', 'pose': 'point', 'enter': 'right', 'at': w('Every', s29['t0']) + 1.5,
-     'poses': [{'t': w('Every', s29['t0']) + 4.5, 'pose': 'hold'}]},
-    {'id': 'RED', 'x': 1700, 'y': 960, 'k': .8, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': w('Every', s29['t0']) + 2.5}])
+     'poses': [{'t': w('Every', s29['t0']) + 4.5, 'pose': 'hold'}, {'t': w('Every', s29['t0']) + 7.6, 'pose': 'point'}, {'t': w('Every', s29['t0']) + 9.8, 'pose': 'arms'}]},
+    {'id': 'RED', 'x': 1700, 'y': 960, 'k': .8, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': w('Every', s29['t0']) + 2.5,
+     'poses': [{'t': w('Every', s29['t0']) + 5.6, 'pose': 'marker'}, {'t': w('Every', s29['t0']) + 8.2, 'pose': 'write'}]}])
 s31 = seg(31)
 panel(s31['t0'] + 8.0, s31['t1'] + .2, 'harbour', 'SEA OF OKHOTSK, 1639', [
     {'id': 'COSSACK', 'x': 760, 'y': 930, 'k': 1.05, 'mood': 'happy', 'pose': 'raise', 'enter': 'left', 'at': s31['t0'] + 8.0,
-     'poses': [{'t': s31['t0'] + 11.5, 'pose': 'wave'}]},
+     'poses': [{'t': s31['t0'] + 11.5, 'pose': 'wave'}, {'t': s31['t0'] + 13.6, 'pose': 'point'}, {'t': s31['t0'] + 15.8, 'pose': 'arms'}]},
     {'id': 'RED', 'x': 1500, 'y': 960, 'k': .85, 'flip': True, 'mood': 'shock', 'pose': 'shock', 'enter': 'right', 'at': s31['t0'] + 9.0,
-     'poses': [{'t': s31['t0'] + 12.5, 'pose': 'marker'}]}])
+     'poses': [{'t': s31['t0'] + 12.5, 'pose': 'marker'}, {'t': s31['t0'] + 14.6, 'pose': 'write'}, {'t': s31['t0'] + 16.6, 'pose': 'raise'}]}])
 s66 = seg(66)
 panel(s66['t0'] - .2, w('They', s66['t0']) + .35, 'mountains', 'THE GREAT GAME', [
     {'id': 'BRIT', 'x': 520, 'y': 930, 'k': 1.0, 'mood': 'sly', 'pose': 'hold', 'enter': 'left', 'at': s66['t0'] - .1,
@@ -813,6 +815,9 @@ P['duration'] = DUR
 P['lip'] = LIP
 P['audio'] = {'vo': 'vo.wav', 'vo_start': 0.0, 'vo_gaps': [], 'events': [], 'auto_sfx': False}
 P['flagImages'] = sorted({s['flag'] for s in sc if s.get('flag')})
+# the 1922 and 1991 dates sit over the full-screen Soviet flag: draw them after it so they stay readable
+_top = [x for x in P['scenes'] if x['type'] == 'rtag' and x.get('tag') in ('1922', 'DEC 1991')]
+P['scenes'] = [x for x in P['scenes'] if x not in _top] + _top
 json.dump(P, open(HERE + '/project.json', 'w'), indent=1)
 json.dump(sorted(EV, key=lambda e: e['t']), open(B + '/sfx_events.json', 'w'))
 print('scenes', len(sc), 'moves', len(MV), 'sfx', len(EV), 'duration', DUR)
