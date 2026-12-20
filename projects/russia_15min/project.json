@@ -4062,6 +4062,23 @@
        "pose": "shrug"
       }
      ]
+    },
+    {
+     "id": "RED",
+     "x": 1740,
+     "y": 960,
+     "k": 0.8,
+     "flip": true,
+     "mood": "happy",
+     "pose": "write",
+     "enter": "right",
+     "at": 313.903,
+     "poses": [
+      {
+       "t": 316.963,
+       "pose": "marker"
+      }
+     ]
     }
    ],
    "lines": [
@@ -10929,6 +10946,17 @@
        "pose": "raise"
       }
      ]
+    },
+    {
+     "id": "RED",
+     "x": 1740,
+     "y": 960,
+     "k": 0.8,
+     "flip": true,
+     "mood": "shock",
+     "pose": "shock",
+     "enter": "right",
+     "at": 573.7249999999999
     }
    ],
    "lines": [
@@ -12360,6 +12388,22 @@
       {
        "t": 673.314,
        "pose": "wave"
+      }
+     ]
+    },
+    {
+     "id": "RED",
+     "x": 180,
+     "y": 960,
+     "k": 0.8,
+     "mood": "happy",
+     "pose": "shrug",
+     "enter": "left",
+     "at": 667.421,
+     "poses": [
+      {
+       "t": 673.314,
+       "pose": "point"
       }
      ]
     }

@@ -373,7 +373,10 @@ a, b, _ = skit('sable', 'taiga', 'SIBERIA, 1600s', [
     {'id': 'COSSACK', 'x': 600, 'y': 930, 'k': 1.05, 'mood': 'happy', 'pose': 'wave', 'enter': 'left', 'at': seg(24)['t0'] - .3,
      'poses': [{'t': seg(24)['t0'] + 1.5, 'pose': 'hold'}, {'t': seg(28)['t0'] + .2, 'pose': 'point'}]},
     {'id': 'HUNTER', 'x': 1320, 'y': 930, 'k': 1.0, 'flip': True, 'mood': 'shock', 'pose': 'hold', 'enter': 'right', 'at': seg(24)['t0'] - .1,
-     'poses': [{'t': seg(25)['t0'], 'pose': 'shrug'}, {'t': seg(27)['t0'], 'pose': 'shrug'}]}])
+     'poses': [{'t': seg(25)['t0'], 'pose': 'shrug'}, {'t': seg(27)['t0'], 'pose': 'shrug'}]},
+    # RED drops in where it suits (user: "cartoon scene me bhi zaroorat ho to woh aaye"): he takes notes for his map
+    {'id': 'RED', 'x': 1740, 'y': 960, 'k': .8, 'flip': True, 'mood': 'happy', 'pose': 'write', 'enter': 'right', 'at': seg(26)['t0'],
+     'poses': [{'t': seg(28)['t0'], 'pose': 'marker'}]}])
 s = seg(29); a0 = s['t0']
 M(a0 - .2, 85, 60, 50, 74, 4, d=1.6)
 S('title', a0 + .4, w('Every', a0) + 1.2, lines=[['YASAK', 140, GOLD, 900, 'rgba(0,0,0,.5)'], ['THE FUR TAX', 60, '#fff']], xy=[1440, 300]); X('slam', a0 + .4)
@@ -532,7 +535,8 @@ a, b, _ = skit('alaska', 'treaty', 'WASHINGTON, 1867', [
     {'id': 'STOECKL', 'x': 560, 'y': 930, 'k': 1.05, 'mood': 'happy', 'pose': 'point', 'enter': 'left', 'at': seg(52)['t0'] - .3,
      'poses': [{'t': seg(54)['t0'], 'pose': 'hold'}]},
     {'id': 'SEWARD', 'x': 1340, 'y': 930, 'k': 1.05, 'flip': True, 'mood': 'sly', 'pose': 'arms', 'enter': 'right', 'at': seg(52)['t0'] - .1,
-     'poses': [{'t': seg(55)['t0'], 'pose': 'raise'}]}])
+     'poses': [{'t': seg(55)['t0'], 'pose': 'raise'}]},
+    {'id': 'RED', 'x': 1740, 'y': 960, 'k': .8, 'flip': True, 'mood': 'shock', 'pose': 'shock', 'enter': 'right', 'at': seg(55)['t0'] - .2}])
 X('cash', seg(55)['t1'])
 s = seg(56); a0 = s['t0']
 M(a0 - .4, -130, 52, 64, 78, 0, d=1.8)
@@ -592,7 +596,9 @@ a, b, _ = skit('greatgame', 'mountains', 'THE HINDU KUSH, 1880s', [
     {'id': 'BRIT', 'x': 560, 'y': 930, 'k': 1.05, 'mood': 'sly', 'pose': 'hold', 'enter': 'left', 'at': seg(62)['t0'] - .3,
      'poses': [{'t': seg(64)['t0'], 'pose': 'point'}]},
     {'id': 'RUSS', 'x': 1330, 'y': 930, 'k': 1.08, 'flip': True, 'mood': 'happy', 'pose': 'shrug', 'enter': 'right', 'at': seg(62)['t0'] - .1,
-     'poses': [{'t': seg(65)['t0'], 'pose': 'wave'}]}])
+     'poses': [{'t': seg(65)['t0'], 'pose': 'wave'}]},
+    {'id': 'RED', 'x': 180, 'y': 960, 'k': .8, 'mood': 'happy', 'pose': 'shrug', 'enter': 'left', 'at': seg(63)['t0'],
+     'poses': [{'t': seg(65)['t0'], 'pose': 'point'}]}])
 s = seg(66); a0 = s['t0']
 M(a0 - .3, 68, 37, 26, 64, 6, d=1.8)
 S('title', w('Great', a0) - .2, w('In', w('Great', a0)) + .2, lines=[['THE GREAT', 70, '#fff'], ['GAME', 150, GOLD, 900, 'rgba(0,0,0,.5)']], xy=[1440, 300]); X('slam', w('Great', a0) - .2)
