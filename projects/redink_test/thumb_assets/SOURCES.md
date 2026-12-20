@@ -7,3 +7,4 @@
 - fonts/montserrat.ttf: Montserrat (Google Fonts, SIL OFL 1.1, licence in fonts/montserrat_OFL.txt).
 - stalin_painted.jpg: AI-made painted portrait (ElevenLabs image generation, Recraft v4.1 Flash, 19 Dec 2026). stalin_painted_cut.png: the same, background removed locally (rembg isnet-general-use). Used in thumb_v7.jpg.
 - stalin_pipe.jpg: waist-up painted figure the user made in a free image app and sent in chat (19 Dec 2026). stalin_pipe_cut.png: background removed locally (rembg isnet-general-use). Used in thumb_v9.jpg.
+- jefferson_cut.png: Thomas Jefferson, Rembrandt Peale (1800), public domain (Wikimedia Commons; projects/redink_america/build/portraits/jefferson.jpg). Background removed locally (rembg isnet-general-use). Used in thumb_america_v2.jpg.

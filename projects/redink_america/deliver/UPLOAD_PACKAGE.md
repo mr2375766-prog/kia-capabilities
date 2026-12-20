@@ -5,6 +5,16 @@ Files:
 - Thumbnail: `thumb_america.jpg` (1280×720), in this folder: BOUGHT. WON. TAKEN., the 1783 U.S. in red ink vs today's U.S. in graphite, Thomas Jefferson facing the map. Built by `projects/redink_test/mk_thumb_america.py` (map) + `thumb_america.py` (text and portrait).
 - Captions: `america_captions_en.srt` (English, timed to the voice). Upload it under Subtitles.
 
+## v2 upload strategy (20 Dec 2026, user: "is bar different strategy, keywords/tags sirf 3-4")
+What is different from Poland, so the two can be compared:
+- Search-first title with the exact keyword (vidIQ: "how america became so big", ~17k searches/month, competition 31): **How America Became So Big – Animated Map, 1783 to Today**. Poland had a curiosity title.
+- Only 4 tags: how america became so big, us territorial expansion (search demand +97%), history of the united states, animated map (score 81, competition 25).
+- Keyword in the first line of the description, and a comment question near the top ("Which piece surprised you most?").
+- New thumbnail `thumb_america_v2.jpg` in the approved Poland v9 look: bright relief map, the 1783 U.S. in its flag, the land added later in hatched orange, white arrows west, Jefferson cut out on the right, headline BOUGHT, WON / OR TAKEN?. Built by `projects/redink_test/thumb_america_v2.py`.
+- Time: **Wed 23 Dec 2026, 15:00 UTC** (10 AM New York, 3 PM London, 8 PM Pakistan), so U.S. viewers get a whole day. Poland went out on a Saturday at 18:00 UTC.
+- Altered or synthetic content: **Yes** (three realistic AI scenes). This replaces the "No" in the settings list below.
+- After it goes live: pin a comment with the same question, add the captions file under Subtitles, end screen to Poland.
+
 ---
 
 ## Title (pick one; the first is recommended)
