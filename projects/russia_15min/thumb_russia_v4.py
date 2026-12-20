@@ -135,16 +135,16 @@ td.text((4 * SS + 9 * SS - b[0], 4 * SS + 7 * SS - b[1]), s, font=f, fill=(25, 1
 im.alpha_composite(t, (int(mx - t.width - float(E('TGX', 16)) * SS), int(my_ + float(E('TGY', 4)) * SS)))
 
 # ---------- painted figure, big, right
-cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_cut.png')).convert('RGBA')   # user-made front portrait (v6)
-CROP = E('CROP', '320,0,1500,2000')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
+cut = Image.open(HERE + '/thumb_assets/' + E('FIG', 'ivan_front_cut.png')).convert('RGBA')   # user-made front portrait (v6)
+CROP = E('CROP', '')                  # e.g. '320,0,1500,1350' for ivan_cut.png: drops the staff   # head and shoulders only: drops the staff (columns < 300) so the face comes forward
 if CROP: cut = cut.crop(tuple(int(v) for v in CROP.split(',')))
-k = float(E('PK', .5)) * SS
+k = float(E('PK', .40)) * SS
 cut = cut.resize((int(cut.width * k), int(cut.height * k)), Image.LANCZOS)
 from PIL import ImageEnhance
-_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.1)))      # a little brighter, like a lit portrait
+_rgb = ImageEnhance.Brightness(cut.convert('RGB')).enhance(float(E('PB', 1.04)))      # a little brighter, like a lit portrait
 _rgb = ImageEnhance.Contrast(_rgb).enhance(1.05)
 cut = Image.merge('RGBA', (*_rgb.filter(ImageFilter.UnsharpMask(radius=2 * SS, percent=60, threshold=2)).split(), cut.split()[3]))
-lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 690)) * SS), int(float(E('PY', -22)) * SS)))
+lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay.paste(cut, (int(float(E('PX', 672)) * SS), int(float(E('PY', -20)) * SS)))
 fsh = lay.split()[3].filter(ImageFilter.GaussianBlur(18 * SS)).point(lambda v: int(v * .7))
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), fsh)), (-18 * SS, 6 * SS))
 im.alpha_composite(lay)
@@ -154,21 +154,38 @@ bot = Image.linear_gradient('L').resize((W, H)).point(lambda v: int(max(0, v - 1
 _hx = Image.linear_gradient('L').rotate(90).resize((W, H)).point(lambda v: int(min(255, max(0, (v - 70) * 2.2))))   # fade out to the right
 bot = ImageChops.multiply(bot, _hx)   # keep the dark band under the headline only, not over the portrait
 im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (6, 8, 14)).split(), bot)))
-FS = float(E('FS', 74))
-def line(parts, x, y):
-    f = MS(FS, b'ExtraBold'); st = int(FS * .07 * SS)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-    cx = x * SS
-    for s, col in parts:
-        ld.text((cx, y * SS), s, font=f, fill=col, stroke_width=st, stroke_fill=(10, 10, 14))
-        cx += f.getlength(s)
-    sh = layer.split()[3].filter(ImageFilter.GaussianBlur(6 * SS)).point(lambda v: int(v * .85))
-    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), sh)), (4 * SS, 7 * SS))
-    im.alpha_composite(layer)
-WH, YE = (255, 255, 255), (255, 200, 30)
+FS = float(E('FS', 70))
+TR = float(E('TR', -1.5))                 # letter spacing, px (tight, like big-channel headlines)
+def grad(top, bot, FS=FS):
+    g_ = Image.linear_gradient('L').resize((W, int(FS * 1.3 * SS)))
+    return Image.composite(Image.new('RGB', g_.size, bot), Image.new('RGB', g_.size, top), g_)
+def line(parts, x, y, FS=FS):
+    """heavy headline: Montserrat Black, gradient fill, thick dark outline, hard 3D drop shadow + soft shadow"""
+    f = MS(FS, b'Black'); st = int(FS * .085 * SS)
+    fill = Image.new('RGBA', (W, H), (0, 0, 0, 0)); outl = Image.new('L', (W, H), 0)
+    od = ImageDraw.Draw(outl); cx = x * SS; y0 = int(y * SS)
+    for s_, (top, bot) in parts:
+        m = Image.new('L', (W, H), 0); md = ImageDraw.Draw(m); c0 = cx
+        for ch in s_:
+            md.text((cx, y0), ch, font=f, fill=255)
+            od.text((cx, y0), ch, font=f, fill=255, stroke_width=st, stroke_fill=255)
+            cx += f.getlength(ch) + TR * SS
+        gl = Image.new('RGB', (W, H)); gl.paste(grad(top, bot, FS), (0, y0 - int(FS * .1 * SS)))
+        fill.paste(gl, (0, 0), m)
+        fill.putalpha(ImageChops.lighter(fill.split()[3], m))
+    hard = Image.merge('RGBA', (*Image.new('RGB', (W, H), (12, 10, 14)).split(), outl))
+    soft = outl.filter(ImageFilter.GaussianBlur(8 * SS)).point(lambda v: int(v * .8))
+    im.alpha_composite(Image.merge('RGBA', (*Image.new('RGB', (W, H), (0, 0, 0)).split(), soft)), (6 * SS, 10 * SS))
+    for k_ in range(1, 6):            # stacked offsets = solid 3D shadow
+        im.alpha_composite(hard, (k_ * SS, k_ * SS))
+    im.alpha_composite(hard)
+    im.alpha_composite(fill)
+WH = ((255, 255, 255), (222, 226, 232))
+YE = ((255, 222, 60), (255, 168, 0))
 T2, T2Y = E('T2', ''), E('T2Y', 'SO HUGE?')
-line([(E('T1', 'WHY IS RUSSIA'), WH)], 30, 720 - FS * 2.35 - 22)
-line([(T2, WH), (T2Y, YE)], 30, 720 - FS * 1.2 - 22)
+line([(E('T1', 'WHY IS RUSSIA'), WH)], 30, 720 - FS * 1.18 * 1.12 - FS * 1.12 - 34)
+FS2 = FS * float(E('K2', 1.18))       # the yellow punch line a little bigger
+line([(T2, WH), (T2Y, YE)] if T2 else [(T2Y, YE)], 28, 720 - FS2 * 1.12 - 24, FS2)
 
 o = im.convert('RGB').resize((1280, 720), Image.LANCZOS)
 o.save(out, quality=95)
