@@ -161,7 +161,7 @@
   {
    "glyph": "military_tech",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "NATO",
    "size": 66,
    "lsize": 36,
@@ -480,7 +480,7 @@
   {
    "glyph": "menu_book",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "A WORLD-FAMOUS THINKER",
    "size": 66,
    "lsize": 36,
@@ -938,7 +938,7 @@
   {
    "glyph": "swap_horiz",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "THE NAME TAKEN OVER",
    "size": 66,
    "lsize": 36,
@@ -1191,7 +1191,7 @@
   {
    "glyph": "church",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "FIRST PROTESTANT STATE",
    "size": 66,
    "lsize": 36,
@@ -1279,7 +1279,7 @@
   {
    "glyph": "school",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "ALBERTINA",
    "size": 66,
    "lsize": 36,
@@ -1817,7 +1817,7 @@
   {
    "glyph": "schedule",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "THE KANT WALK",
    "size": 66,
    "lsize": 36,
@@ -3381,7 +3381,7 @@
   {
    "glyph": "train",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "SEALED TRAINS",
    "size": 66,
    "lsize": 36,
@@ -3575,7 +3575,7 @@
   {
    "glyph": "flight",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "RAF BOMBERS",
    "size": 66,
    "lsize": 36,
@@ -3936,7 +3936,7 @@
   {
    "glyph": "anchor",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "ICE-FREE PORTS",
    "size": 66,
    "lsize": 36,
@@ -4261,7 +4261,7 @@
   {
    "glyph": "train",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "TO GERMANY",
    "size": 66,
    "lsize": 36,
@@ -4477,7 +4477,7 @@
   {
    "glyph": "anchor",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "BALTIC FLEET",
    "size": 66,
    "lsize": 36,
@@ -4573,7 +4573,7 @@
   {
    "glyph": "train",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "NO BORDERS",
    "size": 66,
    "lsize": 36,
@@ -4816,7 +4816,7 @@
   {
    "glyph": "badge",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "PASSPORTS \u00b7 CUSTOMS",
    "size": 66,
    "lsize": 36,
@@ -5058,7 +5058,7 @@
   {
    "glyph": "handshake",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "BORDERS FINAL",
    "size": 66,
    "lsize": 36,
@@ -5189,7 +5189,7 @@
   {
    "glyph": "directions_car",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "CARS \u00b7 TVs",
    "size": 66,
    "lsize": 36,
@@ -5451,7 +5451,7 @@
   {
    "glyph": "anchor",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "BALTIC FLEET",
    "size": 66,
    "lsize": 36,
@@ -6085,7 +6085,7 @@
   {
    "glyph": "anchor",
    "big": true,
-   "color": "#ffffff",
+   "color": "#1d2433",
    "label": "WARM-WATER PORT",
    "size": 66,
    "lsize": 36,
