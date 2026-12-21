@@ -1,19 +1,16 @@
-# Chile hook test (~60 s) - suspense version
-# k | speed | pause after | line      (facts: ../facts.md hooks 1,3,6; length 4,270 km, avg width ~177 km)
-open   |.86|.35| Lay Chile over Europe...
-spain  |.92|.25| and it runs from the south of Spain...
-norway |.92|.7 | all the way to the top of Norway.
-but    |.95|.5 | But wide? [It is not.]
-width  |.84|.3 | On average, Chile is just one hundred and seventy-seven kilometres across.
-drive  |.95|.8 | A few hours in a car, and you have crossed the whole country.
-q1     |.82|.4 | So... who drew a country like this?
-noking |1.0|.15| Not one king.
-notreaty|1.0|.6| Not one treaty.
-list1  |.98|.2 | It took a desert nobody wanted.
-list2  |.98|.2 | A wall of mountains nobody could cross.
-list3  |.98|.2 | A war over a tax of ten cents.
-list4  |.9 |.8 | And a people the Spanish Empire could never defeat.
-small  |.88|.5 | For three hundred years, Chile was not long at all.
-trap   |.84|.9 | It was a small valley. Trapped.
-tax    |.9 |.6 | Then, in eighteen seventy-nine, a single tax changed everything.
-coast  |.8 |1.2| And one of its neighbours lost the sea. Forever.
+# Chile hook test (~55 s) - suspense version for The Map Terrain
+# k | speed | pause after | line      (facts: ../facts.md: 4,270 km long, ~177 km average width, 10-cent tax 1878 -> war 1879, Mapuche never conquered by Spain)
+len    |.84|.45| Four thousand, two hundred and seventy kilometres long.
+wid    |.86|.35| But on average... just one hundred and seventy-seven wide.
+chile  |.8 |.9 | This is Chile.
+plan   |.92|.55| And nobody planned it this way.
+king   |1.0|.2 | Not one king.
+treaty |1.0|.75| Not one treaty.
+andes  |.95|.3 | It took a wall of mountains.
+desert |.95|.3 | A desert hiding a fortune.
+war    |.95|.3 | A war that began with a tax of ten cents.
+mapu   |.88|.9 | And a people the Spanish Empire never conquered.
+frac   |.86|.6 | For three hundred years, Chile was only a fraction of this shape.
+valley |.9 |.45| So how did one small valley...
+ribbon |.82|.8 | become a ribbon four thousand kilometres long?
+sea    |.84|1.2| And why did one of its neighbours lose the sea... forever?
