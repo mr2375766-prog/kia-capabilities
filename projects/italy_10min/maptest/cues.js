@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
+const srv=http.createServer((q,r)=>{fs.readFile(path.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':{'.js':'text/javascript','.html':'text/html','.json':'application/json','.jpg':'image/jpeg','.ttf':'font/ttf'}[path.extname(q.url.split('?')[0])]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();
+ await p.goto(`http://localhost:${srv.address().port}/maptest/hook.html`);await p.waitForFunction('window.ready',null,{timeout:180000});
+ fs.writeFileSync(path.join(root,'hook/cues.json'),JSON.stringify({cues:await p.evaluate(()=>window.CUES),dur:await p.evaluate(()=>window.DUR)}));await b.close();srv.close()});

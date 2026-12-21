@@ -28,7 +28,7 @@ const ovT=tx(OV);
 const GRADE=`
  vec3 grade(vec3 c){float blueness=c.b-max(c.r,c.g);float sea=smoothstep(-.02,.1,blueness);
   vec3 o=c; float dry=smoothstep(.0,.09,c.r-c.g);
-  vec3 veg=pow(c,vec3(1.35))*vec3(.62,.8,.5)*1.15; vec3 sand=pow(c,vec3(.9))*vec3(1.5,1.4,1.2);
+  vec3 veg=pow(c,vec3(1.35))*vec3(.62,.8,.5)*1.15; vec3 sand=pow(c,vec3(1.3))*vec3(1.9,1.85,1.65);
   vec3 land=mix(veg,sand,dry); land=mix(land,c*1.05,smoothstep(.7,.95,min(c.r,min(c.g,c.b))));   // ice and snow stay white
   vec3 s2=pow(c,vec3(1.05))*vec3(.95,1.12,1.3);
   return clamp(mix(land,s2,sea),0.,1.);}`;
@@ -58,9 +58,12 @@ function fig(t){ // Pip (own design): tall thin storyteller, big head, brass spe
  g.fillStyle='#7a1f1f';g.beginPath();g.ellipse(0,-282,20,26,0,0,7);g.fill();g.strokeStyle='#3b2a1a';g.lineWidth=6;g.stroke();                       // open mouth
  g.strokeStyle='#3b2a1a';g.lineWidth=10;g.beginPath();g.moveTo(-60,-200);g.lineTo(-215,-300+Math.sin(t*3)*8);g.stroke();                            // arm + pointer
  g.strokeStyle='#8a5a2b';g.lineWidth=8;g.beginPath();g.moveTo(-215,-300);g.lineTo(-420,-520);g.stroke();g.restore()}
-function scissors(x,y,open,rot){g.save();g.translate(x,y);g.rotate(rot);g.lineCap='round';
- for(const s of[-1,1]){g.save();g.rotate(s*open);g.fillStyle='#d8dde6';g.strokeStyle='#1c2430';g.lineWidth=6;g.beginPath();g.moveTo(0,0);g.lineTo(-18,-230);g.lineTo(18,-230);g.closePath();g.fill();g.stroke();
-  g.strokeStyle='#c1272d';g.lineWidth=22;g.beginPath();g.moveTo(0,0);g.lineTo(s*10,120);g.stroke();g.beginPath();g.ellipse(s*34,150,26,38,0,0,7);g.strokeStyle='#c1272d';g.lineWidth=14;g.stroke();g.restore()}g.restore()}
+function scissors(x,y,open,rot){g.save();g.translate(x,y);g.rotate(rot);g.lineCap='round';g.lineJoin='round';
+ for(const s of[-1,1]){g.save();g.rotate(s*open);
+  g.fillStyle='#e6ebf2';g.strokeStyle='#1c2430';g.lineWidth=7;g.beginPath();g.moveTo(-s*6,0);g.lineTo(s*8,-300);g.lineTo(s*-14,-300+4);g.closePath();g.fill();g.stroke();   // blade
+  g.strokeStyle='#c1272d';g.lineWidth=24;g.beginPath();g.moveTo(0,0);g.lineTo(-s*10,95);g.stroke();                                                            // red handle bar
+  g.lineWidth=16;g.beginPath();g.ellipse(-s*34,150,30,44,s*.25,0,7);g.stroke();g.restore()}
+ g.fillStyle='#444';g.beginPath();g.arc(0,0,13,0,7);g.fill();g.restore()}
 window.frame=t=>{setCam(t);R.render(S,cam);g.clearRect(0,0,W,Hh);
  // date top-left, hand-written
  if(SH.date)marker(SH.date,150,70,120,'#ffd21e',ss((t-.2)/.8));
