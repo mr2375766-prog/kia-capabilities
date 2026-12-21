@@ -4,3 +4,5 @@ qa.jpg
 *.wav
 v_silent.mp4
 *.mp4
+bg3d/*.png
+frames/
