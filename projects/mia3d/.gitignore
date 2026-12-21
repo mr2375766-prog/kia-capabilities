@@ -3,3 +3,8 @@ node_modules
 *.wav
 *.jpg
 frames
+qa/
+parts/
+brand/*.png
+vo_lines/
+*.log

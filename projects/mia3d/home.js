@@ -179,8 +179,15 @@ wallP('z',HX1-0.001,4.5,HZ1,-1,'#f3e6d6');
 casing('z',HX1,-0.6,1.6,2.95,-1);
 wallP('x',HZ0,HX0,HX1,1,'#f3e6d6');
 wallP('x',HZ1,HX0,HX1,-1,'#f3e6d6',[[HX0+0.05,HX1-0.05,DOOR_H]]);       // front door
-{const fd=M(new RoundedBoxGeometry(1.45,DOOR_H-0.03,0.08,2,0.015),'#3f6f8f',0.012);fd.position.set((HX0+HX1)/2,(DOOR_H-0.03)/2,HZ1);room.add(fd);
- const kn=M(new THREE.SphereGeometry(0.05,12,10),'#d9b24a',0.006);kn.position.set(HX1-0.25,1.05,HZ1-0.07);room.add(kn);
+const frontDoor=new THREE.Group();frontDoor.position.set(HX0+0.07,0,HZ1);room.add(frontDoor); // hinge on the west side; rotation.y<0 opens inward
+{const fd=M(new RoundedBoxGeometry(1.45,DOOR_H-0.03,0.08,2,0.015),'#3f6f8f',0.012);fd.position.set(0.725,(DOOR_H-0.03)/2,0);frontDoor.add(fd);
+ for(const py of[0.75,2.0]){const pn=M(new THREE.BoxGeometry(1.0,0.8,0.1),'#467ca0',0.004);pn.position.set(0.725,py,0);frontDoor.add(pn);}
+ const kn=M(new THREE.SphereGeometry(0.05,12,10),'#d9b24a',0.006);kn.position.set(1.28,1.05,-0.07);frontDoor.add(kn);
+ // porch outside the front door
+ const porch=new THREE.Mesh(new THREE.PlaneGeometry(6,4),toon('#d8cbb8'));porch.rotation.x=-Math.PI/2;porch.position.set(4.3,0.002,10);room.add(porch);
+ const out=new THREE.Mesh(new THREE.PlaneGeometry(14,8),new THREE.MeshBasicMaterial({map:skyView(3)}));out.position.set(4.3,3,12.2);out.rotation.y=Math.PI;room.add(out);
+ for(const sx of[-1,1]){const pw=new THREE.Mesh(new THREE.PlaneGeometry(4,H),toon('#e7d8c4',{side:THREE.DoubleSide}));pw.position.set(4.3+sx*2.8,H/2,8.0);room.add(pw);plant(4.3+sx*1.35,8.6,1.1,'#c98f5a');}
+ const lampO=M(new THREE.BoxGeometry(0.16,0.28,0.16),'#2e2a3a',0.006);lampO.position.set(5.35,2.2,8.08);room.add(lampO);
  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.1,0.6),toon('#c98f5a'));mat.rotation.x=-Math.PI/2;mat.position.set((HX0+HX1)/2,0.005,HZ1-0.45);room.add(mat);
  for(let i=0;i<4;i++){const hk=M(new THREE.CylinderGeometry(0.02,0.02,0.12,8),'#d9b24a',0.004);hk.rotation.z=Math.PI/2;hk.position.set(HX1-0.06,1.85,6.0+i*0.3);room.add(hk);}
  const coat=M(new THREE.CapsuleGeometry(0.16,0.55,6,12),'#e07b8a',0.012);coat.scale.set(1,1,0.45);coat.position.set(HX1-0.15,1.5,6.3);room.add(coat);
@@ -288,8 +295,8 @@ windowOn('x',BZ1,1.7,1.0,0.9,1.7,-1,tex(256,256,(g)=>{g.fillStyle='#e8f3f6';g.fi
  const van=M(new RoundedBoxGeometry(1.2,0.85,0.55,3,0.03),'#f7f4ee',0.012);van.position.set(BX0+0.3,0.43,4.6);van.rotation.y=Math.PI/2;room.add(van);
  const vt=M(new RoundedBoxGeometry(1.25,0.05,0.6,2,0.015),'#c99a6e',0.006);vt.position.set(BX0+0.3,0.88,4.6);vt.rotation.y=Math.PI/2;room.add(vt);
  const basin=M(new THREE.CylinderGeometry(0.22,0.18,0.12,24),'#ffffff',0.006);basin.position.set(BX0+0.32,0.97,4.6);room.add(basin);
- const mir=M(new THREE.CylinderGeometry(0.42,0.42,0.04,40),'#d6e6f5',0.01);mir.rotation.z=Math.PI/2;mir.position.set(BX0+0.03,1.75,4.6);room.add(mir);
- const mirF=M(new THREE.TorusGeometry(0.43,0.03,8,40),'#d9b24a',0.004);mirF.rotation.y=Math.PI/2;mirF.position.set(BX0+0.04,1.75,4.6);room.add(mirF);
+ const mir=M(new THREE.CylinderGeometry(0.42,0.42,0.04,40),'#d6e6f5',0.01);mir.rotation.z=Math.PI/2;mir.position.set(BX0+0.03,2.05,4.6);room.add(mir);
+ const mirF=M(new THREE.TorusGeometry(0.43,0.03,8,40),'#d9b24a',0.004);mirF.rotation.y=Math.PI/2;mirF.position.set(BX0+0.04,2.05,4.6);room.add(mirF);
  const toil=M(new RoundedBoxGeometry(0.42,0.42,0.6,3,0.12),'#ffffff',0.01);toil.position.set(2.7,0.21,BZ0+0.4);room.add(toil);
  const tank=M(new RoundedBoxGeometry(0.45,0.5,0.2,3,0.05),'#ffffff',0.01);tank.position.set(2.7,0.65,BZ0+0.12);room.add(tank);
  const bm=new THREE.Mesh(new THREE.PlaneGeometry(0.9,0.55),toon('#c9a3e8'));bm.rotation.x=-Math.PI/2;bm.position.set(0.95,0.006,BZ1-1.2);room.add(bm);
@@ -302,5 +309,5 @@ pl(4.3,2.6,1.5,0.8);pl(4.3,2.6,6.0,0.8);pl(10.2,2.3,-1.3,1.2);pl(9.4,3.0,2.4,0.9
 const SUNS={bedroom:{p:[-7,4.2,-0.3],t:[0.5,0,-0.5],b:5},living:{p:[20,5,0.5],t:[9,0,0.5],b:7},kitchen:{p:[20,5,-1],t:[9.5,0,-1.5],b:6},hallway:{p:[4.3,9,1.5],t:[4.3,0,2.5],b:6},bathroom:{p:[1.7,6,12],t:[1.7,0,5],b:4}};
 function setRoom(n){const r=SUNS[n];sun.position.set(...r.p);sun.target.position.set(...r.t);Object.assign(sun.shadow.camera,{left:-r.b,right:r.b,top:r.b,bottom:-r.b});sun.shadow.camera.updateProjectionMatrix();}
 const ANCHORS={bedSit:[-0.6,0.42,-2.75],bedroomDoor:[3.2,0,1.3],hallMid:[4.3,0,1.3],frontDoor:[4.3,0,7.3],stove:[8.2,0,-2.4],island:[10.2,0,-0.3],sofa:[9.4,0.3,1.75],tvSpot:[9.4,0,3.6],bathSink:[0.85,0,4.6],bathDoor:[3.0,0,5.1],windowLiving:[12.4,0,0]};
-return {room,FL,dust,rays,sun,setRoom,ANCHORS,doors:{bedDoor,bathDoor}};
+return {room,FL,dust,rays,sun,setRoom,ANCHORS,doors:{bedDoor,bathDoor,frontDoor}};
 }
