@@ -32,3 +32,26 @@ Candidates, UNVERIFIED [CHECK] — open Commons category first, then take exact 
 - Euler: "File:Leonhard Euler by Handmann.png" (PD, Handmann 1753) [CHECK exact name]; Seven Bridges diagram: "File:7 bridges.svg" [CHECK]
 - Queen Louise: Category:Louise of Mecklenburg-Strelitz (Vigée-Lebrun/Tischbein portraits PD-old) [CHECK]
 - Otto Lasch: [CHECK] probably only a Bundesarchiv (CC-BY-SA) photo; skip.
+
+## Verification 21 Dec 2026
+Method: web-search summaries of Wikipedia (en.wikipedia.org, de.wikipedia.org and britannica.com are NOT fetchable here; search only). Verdicts below.
+- 1701 coronation 18 Jan, Königsberg, "King in Prussia", outside HRE: CONFIRMED — https://en.wikipedia.org/wiki/Frederick_I_of_Prussia
+- 18 Jan 1871 German Empire proclaimed (same date as 1701): CONFIRMED — https://en.wikipedia.org/wiki/Proclamation_of_the_German_Empire
+- Old Prussian language died out (script: "slowly died out"): CONFIRMED (early 18th c.) — https://en.wikipedia.org/wiki/Old_Prussian_language
+- 1457 Order's capital moved to Königsberg after Marienburg: CONFIRMED — https://en.wikipedia.org/wiki/State_of_the_Teutonic_Order
+- 1525 Albert secularises, Duchy of Prussia, homage in Kraków, first Protestant state: CONFIRMED — https://en.wikipedia.org/wiki/Prussian_Homage
+- 1544 Albertina founded by Albert: CONFIRMED — https://en.wikipedia.org/wiki/Albert,_Duke_of_Prussia
+- 1618 Prussia passes to Brandenburg: CONFIRMED — https://en.wikipedia.org/wiki/Duchy_of_Prussia
+- 1758-62 Russian occupation, oath to Elizabeth, returned 1762: CONFIRMED (Russian army left 1762-64 per sources; Kant's personal oath only in secondary sources) — https://wikipedia.com/wiki/Russian_Prussia
+- Versailles: Polish Corridor, Danzig Free City, Memel to Lithuania 1923: CONFIRMED — https://www.wikipedia.com/wiki/Danzig_corridor ; https://en.wikipedia.org/wiki/Klaip%C4%97da_Revolt
+- Aug 1944 two RAF raids (26/27 and 29/30 Aug) destroyed old town: CONFIRMED — https://en.wikipedia.org/wiki/Bombing_of_K%C3%B6nigsberg_in_World_War_II
+- Potsdam: north to USSR, south to Poland, Stalin's port wish: CONFIRMED (US/UK supported transfer, final at peace conference) — https://www.Wikipedia.org/wiki/Potsdam_Agreement
+- Kalinin died 3 Jun 1946; rename 4 Jul 1946: CONFIRMED — https://en.wikipedia.org/wiki/Mikhail_Kalinin ; https://www.prlib.ru/en/node/619151
+- Soviet settlers from Russia, Belarus, Ukraine: CONFIRMED — https://en.Wikipedia.com/wiki/Kaliningrad
+- Closed zone, foreigners barred, permits even for Soviets: CONFIRMED — https://inyourpocket.com/kaliningrad/History
+- Lithuania declared independence 1990; USSR collapse Dec 1991: CONFIRMED — https://www.lrt.lt/en/news-in-english/19/2506804/key-events-of-lithuania-s-35-years-of-independence ; https://www.wikipedia.org/wiki/Soviet_collapse
+- Two Plus Four 12 Sep 1990, borders final: CONFIRMED — https://germanhistorydocs.org/a-new-germany-1990-2023/two-plus-four-treaty-on-germany-september-12-1990
+- 1996 special economic zone: CONFIRMED (Federal Law 13-FZ, 22 Jan 1996) — https://legalacts.ru/doc/federalnyi-zakon-ot-22011996-n-13-fz-s/
+- Poland NATO 1999; Lithuania NATO + both EU 2004: CONFIRMED — https://www.nato.int/docu/pr/1999/p99-035e.htm ; https://nato.mfa.lt/en/lithuania-nato/chronology-of-events/55
+- Moscow "more than a thousand km" away: UNCERTAIN — one source says 1,000 km (rounded); road ~1,200-1,300 — https://visit-kaliningrad.ru/en/blog/history-of-kaliningrad-region/ [CHECK]
+- Kant's tomb/cathedral "has been rebuilt": UNCERTAIN — cathedral reconstruction began 1992, roof 1996-98; tomb (1924 chapel) survived, not rebuilt — https://en.wikipedia.org/wiki/K%C3%B6nigsberg_Cathedral
