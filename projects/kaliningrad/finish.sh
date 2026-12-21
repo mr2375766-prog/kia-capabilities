@@ -23,4 +23,4 @@ python3 engine/scripts/mix2.py $B $PJ/sfx $PJ/music.json $B/mix.wav
 ls $B/seg_?????.mp4 | sort | sed "s|^$B/|file '|; s|\$|'|" > $B/list_full.txt
 ffmpeg -y -v error -f concat -safe 0 -i $B/list_full.txt -i $B/mix.wav -map 0:v -map 1:a -t $DUR \
   -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $OUT && echo "$(date -u +%H:%M) DONE $OUT"
-ffmpeg -y -v error -i $OUT -c:v libx264 -b:v 3800k -maxrate 4500k -bufsize 8000k -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart $SMALL && echo "$(date -u +%H:%M) DONE $SMALL"
+ffmpeg -y -v error -i $OUT -c:v libx264 -b:v 2700k -maxrate 3200k -bufsize 6000k -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart $SMALL && echo "$(date -u +%H:%M) DONE $SMALL"

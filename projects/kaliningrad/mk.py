@@ -109,6 +109,8 @@ def slam(a, b, text, xy=(960, 520), size=180, glow=RED):
 
 
 def icon(a, b, glyph, label, lonlat, color=GOLD, size=66):
+    if color == WHITE:
+        color = '#1d2433'  # a white glyph on the white disc is invisible
     S('icon', a, b, glyph=glyph, big=True, color=color, label=label, size=size, lsize=36, lonlat=list(lonlat)); X('pop', a)
 
 
