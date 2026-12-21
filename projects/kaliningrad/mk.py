@@ -335,7 +335,7 @@ M(t0 - .5, 22, 53.5, 16, 64, 0, d=2.0)
 zone(w('Poland', t0) - .1, s['t1'] + .3, 'polilith1500', '#c8202a', alpha=.35)
 mtext(w('Poland', t0), s['t1'] + .3, 'POLAND\u2013LITHUANIA', (25, 52.5), size=.8)
 zone(t0 + .3, s['t1'] + .3, 'teutonic1300', GREY, alpha=.55)
-person('portraits/albert.jpg', w('Albert', t0) - .3, s['t1'] + .5, 'ALBERT', 'LAST GRAND MASTER IN PRUSSIA')
+person('portraits/albert.jpg', w('Albert', t0) - .3, s['t1'] + .5, 'ALBERT', 'LAST GRAND MASTER IN PRUSSIA', xy=(1540, 430))
 slam(w('quit', t0) - .1, s['t1'] + .9, 'HE QUIT', size=180)
 
 s = para('He became a Protestant'); t0 = s['t0']
@@ -379,7 +379,7 @@ a_, b_, L = skit('crown', 'throne', 'K\u00d6NIGSBERG, 1701', [
 
 s = para('On the eighteenth of January, 1701'); t0 = s['t0']
 painting('archive/coronation.jpg', t0 - .1, w('And', t0) - .1, 'CORONATION OF FREDERICK I, 1701')
-person('portraits/fred1.jpg', t0 + .2, w('And', t0) - .2, 'FREDERICK I', 'KING IN PRUSSIA', xy=(1540, 430)) if not has('archive/coronation.jpg') else None
+slam(t0 + .4, w('And', t0) - .1, 'KING IN PRUSSIA', xy=(960, 780), size=130, glow=GOLD)
 date(t0, s['t1'] + .3, '18 JAN 1701', 'KING IN PRUSSIA')
 ta = w('And', t0)
 M(ta - .3, 17.5, 53.2, 12, 64, 0, d=2.0)
@@ -391,7 +391,7 @@ s = para('Königsberg was famous for something else') if any(clean(x.get('text',
 t0 = s['t0']
 M(t0 - .3, 20.51, 54.71, .9, 60, -6, d=2.0)
 route(w('river', t0) - .2, s['t1'] + .3, D['lines']['r_pregel'], color='#4fc3ff', width=6)
-painting('archive/bridges.jpg', w('seven', t0) - .3, w('mathematician', t0) - .3, 'THE SEVEN BRIDGES OF K\u00d6NIGSBERG', r0=(0, .05, .95), r1=(.15, .15, .7))
+painting('archive/bridges.jpg', w('seven', t0) - .3, w('mathematician', t0) - .3, 'K\u00d6NIGSBERG IN 1652: THE ISLANDS AND BRIDGES', r0=(0, .05, .95), r1=(.15, .15, .7))
 icon(w('puzzle', t0) - .5, w('mathematician', t0) - .3, 'help', 'EVERY BRIDGE ONCE?', (20.51, 54.80), color=GOLD) if not has('archive/bridges.jpg') else None
 date(w('1730s', t0) - .2, s['t1'] + .3, '1730s', 'EULER')
 person('portraits/euler.jpg', w('Euler', t0) - .3, s['t1'] + .5, 'LEONHARD EULER', 'MATHEMATICIAN')
@@ -400,7 +400,7 @@ ytitle(w('branch', t0) - .4, s['t1'] + .6, 'THE BIRTH OF', 'GRAPH THEORY', xy=(1
 
 s = para('And then there was Immanuel Kant'); t0 = s['t0']
 M(t0 - .3, 20.51, 54.71, 2.0, 56, -8, d=2.2)
-person('portraits/kant.jpg', w('Kant', t0) - .2, w('People', t0) - .2, 'IMMANUEL KANT', 'PHILOSOPHER \u00b7 1724\u20131804', lonlat=KAL)
+person('portraits/kant.jpg', w('Kant', t0) - .2, w('People', t0) - .2, 'IMMANUEL KANT', 'PHILOSOPHER \u00b7 1724\u20131804', xy=(1540, 430))
 date(w('1724', t0) - .2, w('People', t0), '1724', 'KANT IS BORN')
 city('kaliningrad', w('left', t0) - .2, s['t1'] + .3, 'K\u00d6NIGSBERG')
 icon(w('clocks', t0) - .6, s['t1'] + .4, 'schedule', 'THE KANT WALK', (20.51, 54.86), color=WHITE)
@@ -588,7 +588,7 @@ flag(w('Ukraine', tset) - .1, s['t1'] + .4, 'ukraine', 'ua', alpha=.45)
 s = para('A whole city changed its people'); t0 = s['t0']
 M(t0 - .3, 20.51, 54.71, 1.3, 56, -8, d=2.0)
 date(w('1968', t0) - .2, s['t1'] + .3, '1968', 'THE CASTLE')
-photo('archive/castle.jpg', w('1968', t0) - .3, w('In', w('blown', t0)) - .1, xy=(1460, 390), caption='K\u00d6NIGSBERG CASTLE, C. 1900')
+photo('archive/castle.jpg', w('1968', t0) - .3, w('In', w('blown', t0)) - .1, xy=(1460, 390), caption='K\u00d6NIGSBERG CASTLE')
 S('xmark', w('blown', t0) - .1, w('In', w('blown', t0)), xy=[1460, 390], size=120) if False else None
 S('flash', w('blown', t0) - .1, alpha=.4, dur=.4); X('boom', w('blown', t0) - .1, -6)
 photo('archive/house_soviets.jpg', w('Soviets', w('blown', t0)) - .8, s['t1'] + 3.8, xy=(1460, 400), rot=-3, caption='THE HOUSE OF SOVIETS')

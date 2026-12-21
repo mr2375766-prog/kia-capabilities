@@ -617,22 +617,22 @@
    "mood": "happy",
    "poses": [
     [
-     113.48,
+     111.19,
      "write"
     ],
     [
-     119.98,
+     117.69,
      "wave"
     ],
     [
-     126.48,
+     124.19,
      "arms"
     ]
    ],
    "type": "mascot",
    "t": [
-    113.48,
-    131.48
+    111.19,
+    129.19
    ]
   },
   {
@@ -745,6 +745,20 @@
    "t": [
     136.32,
     147.18
+   ]
+  },
+  {
+   "img": "portraits/ottokar.jpg",
+   "xy": [
+    380,
+    430
+   ],
+   "name": "OTTOKAR II",
+   "role": "KING OF BOHEMIA",
+   "type": "portrait",
+   "t": [
+    140.62,
+    147.48
    ]
   },
   {
@@ -1103,6 +1117,22 @@
    ]
   },
   {
+   "corner": "right",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     208.72,
+     "raise"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    208.72,
+    214.72
+   ]
+  },
+  {
    "names": [
     "polilith1500"
    ],
@@ -1128,6 +1158,20 @@
    "t": [
     212.7,
     223.11
+   ]
+  },
+  {
+   "img": "portraits/albert.jpg",
+   "xy": [
+    1540,
+    430
+   ],
+   "name": "ALBERT",
+   "role": "LAST GRAND MASTER IN PRUSSIA",
+   "type": "portrait",
+   "t": [
+    215.52,
+    223.31
    ]
   },
   {
@@ -1190,30 +1234,6 @@
    ]
   },
   {
-   "corner": "right",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     238.7,
-     "raise"
-    ],
-    [
-     245.2,
-     "point"
-    ],
-    [
-     251.7,
-     "marker"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    238.7,
-    256.7
-   ]
-  },
-  {
    "names": [
     "city_krakow"
    ],
@@ -1271,6 +1291,30 @@
    "t": [
     245.02,
     254.16
+   ]
+  },
+  {
+   "corner": "right",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     248.71,
+     "shrug"
+    ],
+    [
+     255.21,
+     "point"
+    ],
+    [
+     261.71,
+     "marker"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    248.71,
+    266.71
    ]
   },
   {
@@ -1526,6 +1570,20 @@
    ]
   },
   {
+   "text": "KING IN PRUSSIA",
+   "xy": [
+    960,
+    780
+   ],
+   "size": 130,
+   "glow": "#f2b134",
+   "type": "nslam",
+   "t": [
+    309.57,
+    316.49
+   ]
+  },
+  {
    "names": [
     "brand1715",
     "prussia1715"
@@ -1555,27 +1613,33 @@
    ]
   },
   {
+   "img": "portraits/fred1.jpg",
+   "xy": [
+    1540,
+    430
+   ],
+   "name": "FREDERICK I",
+   "role": "FIRST KING IN PRUSSIA",
+   "type": "portrait",
+   "t": [
+    322.31,
+    328.79
+   ]
+  },
+  {
    "corner": "right",
    "k": 0.72,
    "mood": "happy",
    "poses": [
     [
-     323.97,
-     "shrug"
-    ],
-    [
-     330.47,
-     "point"
-    ],
-    [
-     336.97,
-     "marker"
+     329.59,
+     "hold"
     ]
    ],
    "type": "mascot",
    "t": [
-    323.97,
-    341.97
+    329.59,
+    335.71
    ]
   },
   {
@@ -1612,19 +1676,24 @@
    ]
   },
   {
-   "glyph": "help",
-   "big": true,
-   "color": "#f2b134",
-   "label": "EVERY BRIDGE ONCE?",
-   "size": 66,
-   "lsize": 36,
-   "lonlat": [
-    20.51,
-    54.8
+   "img": "archive/bridges.jpg",
+   "r0": [
+    0,
+    0.05,
+    0.95
    ],
-   "type": "icon",
+   "r1": [
+    0.15,
+    0.15,
+    0.7
+   ],
+   "caption": "K\u00d6NIGSBERG IN 1652: THE ISLANDS AND BRIDGES",
+   "credit": "PUBLIC DOMAIN",
+   "fout": 0.4,
+   "flash": false,
+   "type": "kb",
    "t": [
-    339.39,
+    336.51,
     349.38
    ]
   },
@@ -1684,7 +1753,7 @@
   {
    "img": "portraits/kant.jpg",
    "xy": [
-    380,
+    1540,
     430
    ],
    "name": "IMMANUEL KANT",
@@ -1693,15 +1762,7 @@
    "t": [
     360.09,
     376.49
-   ],
-   "toMap": {
-    "t": 362.49,
-    "lonlat": [
-     20.51,
-     54.71
-    ],
-    "scale": 0.34
-   }
+   ]
   },
   {
    "names": [
@@ -1727,6 +1788,30 @@
    "t": [
     371.95,
     384.24
+   ]
+  },
+  {
+   "corner": "right",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     377.29,
+     "arms"
+    ],
+    [
+     383.79,
+     "raise"
+    ],
+    [
+     390.29,
+     "point"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    377.29,
+    395.29
    ]
   },
   {
@@ -1835,6 +1920,20 @@
    ]
   },
   {
+   "img": "portraits/elizabeth.jpg",
+   "xy": [
+    1540,
+    430
+   ],
+   "name": "ELIZABETH",
+   "role": "EMPRESS OF RUSSIA",
+   "type": "portrait",
+   "t": [
+    408.48,
+    413.16
+   ]
+  },
+  {
    "bg": "castle",
    "caption": "K\u00d6NIGSBERG, 1758",
    "chars": [
@@ -1934,26 +2033,6 @@
    ]
   },
   {
-   "corner": "right",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     427.13,
-     "hold"
-    ],
-    [
-     433.63,
-     "write"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    427.13,
-    438.71
-   ]
-  },
-  {
    "names": [
     "prussia1715"
    ],
@@ -2003,11 +2082,11 @@
    "poses": [
     [
      445.36,
-     "arms"
+     "marker"
     ],
     [
      451.86,
-     "raise"
+     "shrug"
     ]
    ],
    "type": "mascot",
@@ -2161,11 +2240,11 @@
     ],
     [
      493.1,
-     "shrug"
+     "hold"
     ],
     [
      499.6,
-     "point"
+     "write"
     ]
    ],
    "type": "mascot",
@@ -3363,30 +3442,6 @@
    ]
   },
   {
-   "corner": "right",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     545.81,
-     "marker"
-    ],
-    [
-     552.31,
-     "hold"
-    ],
-    [
-     558.81,
-     "write"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    545.81,
-    563.81
-   ]
-  },
-  {
    "names": [
     "corridor"
    ],
@@ -3654,6 +3709,30 @@
    ]
   },
   {
+   "corner": "right",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     602.42,
+     "wave"
+    ],
+    [
+     608.92,
+     "arms"
+    ],
+    [
+     615.42,
+     "raise"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    602.42,
+    620.42
+   ]
+  },
+  {
    "from": [
     20.2,
     54.6
@@ -3685,30 +3764,6 @@
    "t": [
     607.83,
     617.67
-   ]
-  },
-  {
-   "corner": "right",
-   "k": 0.72,
-   "mood": "happy",
-   "poses": [
-    [
-     610.91,
-     "wave"
-    ],
-    [
-     617.41,
-     "arms"
-    ],
-    [
-     623.91,
-     "raise"
-    ]
-   ],
-   "type": "mascot",
-   "t": [
-    610.91,
-    628.91
    ]
   },
   {
@@ -3834,6 +3889,48 @@
    "t": [
     635.51,
     645.88
+   ]
+  },
+  {
+   "img": "archive/potsdam.jpg",
+   "xy": [
+    1460,
+    390
+   ],
+   "w": 440,
+   "rot": 3,
+   "caption": "POTSDAM, 1945",
+   "csize": 30,
+   "pin": true,
+   "from": 170,
+   "type": "photo",
+   "t": [
+    636.01,
+    638.07
+   ]
+  },
+  {
+   "corner": "right",
+   "k": 0.72,
+   "mood": "happy",
+   "poses": [
+    [
+     638.87,
+     "point"
+    ],
+    [
+     645.37,
+     "marker"
+    ],
+    [
+     651.87,
+     "shrug"
+    ]
+   ],
+   "type": "mascot",
+   "t": [
+    638.87,
+    656.87
    ]
   },
   {
@@ -4184,22 +4281,22 @@
    "mood": "happy",
    "poses": [
     [
-     723.94,
+     721.44,
      "point"
     ],
     [
-     730.44,
+     727.94,
      "marker"
     ],
     [
-     736.94,
-     "shrug"
+     734.44,
+     "hold"
     ]
    ],
    "type": "mascot",
    "t": [
-    723.94,
-    741.94
+    721.44,
+    739.44
    ]
   },
   {
@@ -4299,6 +4396,24 @@
    ]
   },
   {
+   "img": "archive/castle.jpg",
+   "xy": [
+    1460,
+    390
+   ],
+   "w": 440,
+   "rot": 3,
+   "caption": "K\u00d6NIGSBERG CASTLE",
+   "csize": 30,
+   "pin": true,
+   "from": 170,
+   "type": "photo",
+   "t": [
+    748.7,
+    757.12
+   ]
+  },
+  {
    "alpha": 0.4,
    "dur": 0.4,
    "type": "flash",
@@ -4341,22 +4456,22 @@
    "mood": "happy",
    "poses": [
     [
-     775.86,
-     "point"
+     776.7,
+     "write"
     ],
     [
-     782.36,
-     "marker"
+     783.2,
+     "wave"
     ],
     [
-     788.86,
-     "hold"
+     789.7,
+     "arms"
     ]
    ],
    "type": "mascot",
    "t": [
-    775.86,
-    793.86
+    776.7,
+    794.7
    ]
   },
   {
@@ -4838,15 +4953,15 @@
    "poses": [
     [
      868.39,
-     "write"
+     "raise"
     ],
     [
      874.89,
-     "wave"
+     "point"
     ],
     [
      881.39,
-     "arms"
+     "marker"
     ]
    ],
    "type": "mascot",
@@ -5008,7 +5123,7 @@
    "poses": [
     [
      907.9,
-     "raise"
+     "shrug"
     ],
     [
      914.4,
@@ -5299,15 +5414,15 @@
    "poses": [
     [
      980.23,
-     "shrug"
+     "hold"
     ],
     [
      986.73,
-     "point"
+     "write"
     ],
     [
      993.23,
-     "marker"
+     "wave"
     ]
    ],
    "type": "mascot",
@@ -5798,15 +5913,15 @@
    "poses": [
     [
      1048.05,
-     "hold"
+     "arms"
     ],
     [
      1054.55,
-     "write"
+     "raise"
     ],
     [
      1061.05,
-     "wave"
+     "point"
     ]
    ],
    "type": "mascot",
@@ -5950,11 +6065,11 @@
    "poses": [
     [
      1089.6,
-     "arms"
+     "marker"
     ],
     [
      1096.1,
-     "raise"
+     "shrug"
     ],
     [
      1102.6,
