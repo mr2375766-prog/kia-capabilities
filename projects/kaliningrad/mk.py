@@ -247,7 +247,7 @@ count(w('million', t0) - .5, w('speak', t0) - .1, 1, 'M', 'PEOPLE', xy=(1500, 30
 icon(w('roubles', t0) - .2, w('clocks', t0) + 1.2, 'payments', 'ROUBLES', (21.8, 55.25), color=GREEN)
 tm = w('Moscow', t0)
 M(tm - .4, 29.5, 55.5, 15, 62, 0, d=2.4)
-measure(tm, s['t1'] + .5, KAL, C['moscow'], '1,000+ KM', off=-50)
+measure(tm, s['t1'] + .5, KAL, C['moscow'], '~1,000 KM', off=-50)
 city('moscow', tm, s['t1'] + .5, 'MOSCOW')
 zone(w('rest', tm), s['t1'] + .5, 'russia_main', RED, alpha=.35, flash=.5)
 flag(w('foreign', tm), s['t1'] + .5, ['lithuania', 'belarus'], 'eu', alpha=.0) if False else None
@@ -758,7 +758,7 @@ date(w('1991', t0) - .1, s['t1'] + .5, '1991', 'STRANDED')
 flag(w('1991', t0), s['t1'] + .5, ['lithuania', 'belarus', 'latvia'], 'eu', alpha=.0) if False else None
 zone(w('1991', t0), s['t1'] + .5, ['lithuania', 'belarus', 'latvia'], GREY, alpha=.5)
 
-s = para('Today, the cathedral where Kant'); t0 = s['t0']
+s = para('Today, the cathedral beside Kant'); t0 = s['t0']
 M(t0 - .3, 20.51, 54.71, 1.4, 56, -8, d=2.0)
 photo('archive/old_city.jpg', t0 + .2, w('House', t0) - .2, xy=(1460, 390), caption='THE CATHEDRAL ISLAND')
 photo('archive/house_soviets.jpg', w('House', t0) - .1, w('students', t0) - .3, xy=(1460, 400), rot=-3, caption='HOUSE OF SOVIETS, TODAY')

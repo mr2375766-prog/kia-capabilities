@@ -14,7 +14,7 @@ RED: Wait. [pause .2] Is that... Russia?
 
 This is Red. Red redraws maps for a living. And yes, Red. That is Russia.
 
-This is Kaliningrad. About a million people live here. They speak Russian, they pay in roubles, and their clocks run on Russian time. But Moscow is more than a thousand kilometres away, and the rest of Russia is on the other side of a foreign border.
+This is Kaliningrad. About a million people live here. They speak Russian, they pay in roubles, and their clocks run on Russian time. But Moscow is about a thousand kilometres away, and the rest of Russia is on the other side of a foreign border.
 
 And here is the strangest part. [pause .4] Eighty years ago, almost nobody here spoke Russian at all. This was a German city. It had been German for nearly seven hundred years. Prussian kings were crowned here. One of the greatest thinkers in history spent his whole life here.
 
@@ -194,7 +194,7 @@ In 2022, after Russia invaded Ukraine, Lithuania began stopping sanctioned goods
 
 So, why does Russia own a piece of the EU? [pause .3] Because in 1945, Stalin wanted a warm-water port on the Baltic, and the winners let him have it. Because the people who lived there were sent away, and new people came. And because in 1991, the Soviet Union fell apart around it, and left it stranded.
 
-Today, the cathedral where Kant is buried has been rebuilt. The House of Soviets still stands empty. And the students at the university here study at a school named after Immanuel Kant, [pause .3] who once swore loyalty to Russia.
+Today, the cathedral beside Kant's tomb has been rebuilt. The House of Soviets still stands empty. And the students at the university here study at a school named after Immanuel Kant, [pause .3] who once swore loyalty to Russia.
 
 RED: Same land. Different country. Different people. [pause .2] Even a different name.
 

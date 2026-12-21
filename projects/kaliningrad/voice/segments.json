@@ -58,9 +58,9 @@
   "skit": null,
   "spk": "N",
   "voice": "am_fenrir",
-  "text": "This is Kaliningrad. About a million people live here. They speak Russian, they pay in roubles, and their clocks run on Russian time. But Moscow is more than a thousand kilometres away, and the rest of Russia is on the other side of a foreign border.",
+  "text": "This is Kaliningrad. About a million people live here. They speak Russian, they pay in roubles, and their clocks run on Russian time. But Moscow is about a thousand kilometres away, and the rest of Russia is on the other side of a foreign border.",
   "t0": 34.317,
-  "t1": 54.108
+  "t1": 54.069
  },
  {
   "i": 6,
@@ -661,7 +661,7 @@
   "voice": "am_fenrir",
   "text": "In 1946, the region was given to Soviet Russia. And on the fourth of July, the city was given a new name. [pause .4] Kaliningrad.",
   "t0": 669.087,
-  "t1": 680.67
+  "t1": 680.721
  },
  {
   "i": 62,
@@ -760,7 +760,7 @@
   "voice": "am_fenrir",
   "text": "Kaliningrad became one of the most closed places in the Soviet Union. It was home to the Baltic Fleet, at the ice-free port of Baltiysk. Foreigners were kept out. Even many Soviet citizens needed a special permit to visit.",
   "t0": 770.341,
-  "t1": 788.346
+  "t1": 788.259
  },
  {
   "i": 71,
@@ -771,7 +771,7 @@
   "voice": "am_fenrir",
   "text": "But here is the key. On the map of the Soviet Union, none of this seemed strange. Kaliningrad belonged to Russia, and Lithuania, Latvia and Belarus around it were all Soviet too. There were no real borders. You could take a train from Kaliningrad to Moscow without ever leaving the country.",
   "t0": 788.896,
-  "t1": 812.126
+  "t1": 812.18
  },
  {
   "i": 72,
@@ -823,7 +823,7 @@
   "voice": "am_fenrir",
   "text": "And Kaliningrad woke up on an island.",
   "t0": 835.997,
-  "t1": 838.753
+  "t1": 838.843
  },
  {
   "i": 77,
@@ -834,7 +834,7 @@
   "voice": "am_fenrir",
   "text": "Overnight, it was separated from Russia by Lithuania and Belarus, now foreign countries with their own borders, passports and customs. To get home, Kaliningraders had to cross at least one foreign country.",
   "t0": 839.303,
-  "t1": 856.142
+  "t1": 856.117
  },
  {
   "i": 78,
@@ -933,7 +933,7 @@
   "voice": "am_fenrir",
   "text": "That's the one, Red. Forty-five years late. [pause .3] Kaliningrad was Russian for good.",
   "t0": 906.748,
-  "t1": 913.783
+  "t1": 913.878
  },
  {
   "i": 87,
@@ -944,7 +944,7 @@
   "voice": "am_fenrir",
   "text": "The nineties were hard. Factories closed. Russia tried to help by making Kaliningrad a special economic zone, with lower taxes and tariffs. Factories began building cars and televisions there. And there was one thing Kaliningrad had more of than anyone. [pause .3] Amber. About nine tenths of all the world's amber comes out of the ground here.",
   "t0": 914.333,
-  "t1": 942.439
+  "t1": 942.624
  },
  {
   "i": 88,
@@ -963,7 +963,7 @@
   "voice": "am_fenrir",
   "text": "Then the map changed again. Poland joined NATO in 1999. In 2004, Lithuania joined NATO too, and both countries joined the European Union. Kaliningrad was now a piece of Russia completely surrounded by the West.",
   "t0": 945.039,
-  "t1": 965.804
+  "t1": 965.741
  },
  {
   "i": 90,
@@ -974,7 +974,7 @@
   "voice": "am_fenrir",
   "text": "Russia and the EU had to make a deal. Russians travelling by train between Kaliningrad and the rest of Russia got a special transit document. They can cross Lithuania, but they cannot get off the train.",
   "t0": 966.354,
-  "t1": 982.403
+  "t1": 982.365
  },
  {
   "i": 91,
@@ -985,7 +985,7 @@
   "voice": "am_fenrir",
   "text": "And the military never left. Kaliningrad is still home to the Baltic Fleet. And since 2018, Russia has kept Iskander missiles there, which can carry nuclear warheads. From here, they can reach Warsaw and Vilnius in minutes.",
   "t0": 982.953,
-  "t1": 1000.99
+  "t1": 1001.037
  },
  {
   "i": 92,
@@ -996,7 +996,7 @@
   "voice": "am_fenrir",
   "text": "Now look at this narrow strip of land, here. [pause .3] The border between Poland and Lithuania. On one side, Kaliningrad. On the other, Belarus, Russia's closest ally. At its narrowest, the gap between them is only about sixty-five kilometres wide.",
   "t0": 1001.54,
-  "t1": 1023.005
+  "t1": 1023.054
  },
  {
   "i": 93,
@@ -1018,7 +1018,7 @@
   "voice": "am_puck",
   "text": "So Kaliningrad could cut off the Baltics... [pause .2] and the Baltics already cut off Kaliningrad.",
   "t0": 1041.119,
-  "t1": 1046.345
+  "t1": 1046.401
  },
  {
   "i": 95,
@@ -1040,7 +1040,7 @@
   "voice": "am_fenrir",
   "text": "In 2022, after Russia invaded Ukraine, Lithuania began stopping sanctioned goods on the railway to Kaliningrad. Moscow was furious. Flights from Russia must now fly around, over the Baltic Sea. And in 2023, Poland's official naming commission decided that in Polish, the city would no longer be called Kaliningrad. It would be called by its old Polish name, [pause .2] Kr\u00f3lewiec.",
   "t0": 1050.815,
-  "t1": 1084.0
+  "t1": 1084.058
  },
  {
   "i": 97,
@@ -1068,9 +1068,9 @@
   "skit": null,
   "spk": "N",
   "voice": "am_fenrir",
-  "text": "Today, the cathedral where Kant is buried has been rebuilt. The House of Soviets still stands empty. And the students at the university here study at a school named after Immanuel Kant, [pause .3] who once swore loyalty to Russia.",
+  "text": "Today, the cathedral beside Kant's tomb has been rebuilt. The House of Soviets still stands empty. And the students at the university here study at a school named after Immanuel Kant, [pause .3] who once swore loyalty to Russia.",
   "t0": 1113.178,
-  "t1": 1130.464
+  "t1": 1130.613
  },
  {
   "i": 100,
@@ -1092,7 +1092,7 @@
   "voice": "am_fenrir",
   "text": "That's Kaliningrad. A city redrawn so many times, it ended up as an island in the middle of Europe.",
   "t0": 1136.731,
-  "t1": 1144.738
+  "t1": 1144.858
  },
  {
   "i": 102,
