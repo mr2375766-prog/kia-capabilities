@@ -17,27 +17,36 @@ def murmur(d):
     n=rng.standard_normal(int(d*SR)); b=np.convolve(n,np.ones(24)/24,'same')-np.convolve(n,np.ones(240)/240,'same')
     t=np.arange(len(b))/SR; env=(1+.5*np.sin(t*9)+.3*np.sin(t*23))/1.8; return (b*env).astype(np.float32)
 
-add(vo.astype(np.float32),0,1.0)
-cuts=[T[1][0]-.15,T[2][0]+1.9,T[3][0]-.1,T[3][0]+.8,T[4][0]-.1]
-for t in cuts: add(whoosh(),t-.12,.3)
-# morning: birds + yawn-stretch sparkle
-for k,f in enumerate([2637,3136,2794,3520,2637]): add(tone(f,.09,25)*.5,0.5+k*0.13+(k>2)*0.5,.25)
-for k,f in enumerate([784,988,1175,1568]): add(glock(f),1.6+k*.1,.28)
-add(chime(1568),T[0][1]-.2,.35)
+
+# thought lines: soft echo so they sound "inside the head"
+v=vo.astype(np.float32).copy()
+for k in (2,4):
+    a,b=int(T[k][0]*SR),int(T[k][1]*SR)+int(.35*SR); seg=v[a:b].copy()
+    for d,g in ((0.09,.35),(0.18,.18)):
+        o=int(d*SR); v[a+o:b]+=seg[:len(v[a+o:b])]*g
+add(v,0,1.0)
+WAKE=T[0][0]+1.15
+C=[T[1][0]-.1,T[2][0]-.15,T[3][0]+1.9,T[4][0]-.1,T[4][0]+.8,T[5][0]-.1]
+for t in C: add(whoosh(),t-.12,.3)
+# hook: snap-zoom hit when eyes open, then thoughts flood in
+add(whoosh(.35),WAKE-.25,.6); add(tone(110,.5,6),WAKE,.5); add(noise(.08,40),WAKE,.3)
+for i in range(5): add(pop(),WAKE+.35+i*.26,.5)
+m=murmur(1.6); add(m*np.linspace(0,1,len(m)),WAKE+.4,.5)
+# stretch: birds + sparkle
+for k,f in enumerate([2637,3136,2794,3520,2637]): add(tone(f,.09,25)*.5,C[0]+.2+k*.13+(k>2)*.4,.22)
+for k,f in enumerate([784,988,1175,1568]): add(glock(f),C[0]+.6+k*.1,.28)
 # thought bubbles
-for t in [T[1][0]-.15,T[3][0]-.15]: add(pop(),t,.6); add(chime(2093),t+.05,.15)
-# lips not moving: tiny comedic double-boop
-add(tone(660,.12,20),T[2][0]+2.4,.35); add(tone(495,.16,18),T[2][0]+2.6,.35)
-# pancake reveal: sizzle + womp
-sz=noise(1.6,1.5)*np.linspace(1,0.2,int(1.6*SR)); add(np.convolve(sz,np.ones(6)/6,'same').astype(np.float32),T[3][0]+.8,.22)
-add(womp(),T[3][0]+.85,.45)
-# final scheming: low pluck + sparkle
-add(tone(196,.6,5),T[4][0]+1.5,.4); add(tone(293.7,.6,5),T[4][0]+1.7,.35)
-for k,f in enumerate([1319,1568,2093]): add(glock(f),T[4][1]-.1+k*.1,.25)
+for t in [T[2][0]-.15,T[4][0]-.15]: add(pop(),t,.6); add(chime(2093),t+.05,.15)
+add(tone(660,.12,20),T[3][0]+3.0,.35); add(tone(495,.16,18),T[3][0]+3.2,.35)
+sz=noise(1.8,1.4)*np.linspace(1,0.2,int(1.8*SR)); add(np.convolve(sz,np.ones(6)/6,'same').astype(np.float32),C[4],.22)
+add(womp(),C[4]+.05,.45)
+add(tone(196,.6,5),T[5][0]+1.5,.4); add(tone(293.7,.6,5),T[5][0]+1.7,.35)
+for k,f in enumerate([1319,1568,2093]): add(glock(f),T[5][1]-.1+k*.1,.25)
 t=0.0;i=0;notes=[261.6,329.6,392,329.6,220,277.2,329.6,277.2,174.6,220,261.6,220,196,246.9,293.7,246.9];beat=60/96
-while t<T[4][1]+.6:
-    f=notes[i%16];add(mixs(tone(f,.35,9)*.5,tone(f*2,.2,14)*.15),t,.07)
-    if i%4==0:add(tone(f/2,.45,6),t,.08)
+while t<T[5][1]+.6:
+    f=notes[i%16];g=.035 if t<WAKE else .07
+    add(mixs(tone(f,.35,9)*.5,tone(f*2,.2,14)*.15),t,g)
+    if i%4==0:add(tone(f/2,.45,6),t,g+.01)
     t+=beat/2;i+=1
-mix=mix[:int((T[4][1]+.6)*SR)]
+mix=mix[:int((T[5][1]+.6)*SR)]
 mix=mix/(np.abs(mix).max()*1.03);sf.write('mix.wav',mix,SR)
