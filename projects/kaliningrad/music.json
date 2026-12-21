@@ -1,0 +1,51 @@
+{
+ "music_db": -27,
+ "duck_db": 5,
+ "sfx_db": 0,
+ "fade_out": 5,
+ "sections": [
+  {
+   "track": "music_epic",
+   "a": 0,
+   "b": 94.074,
+   "offset": 0,
+   "xf": 1.5,
+   "fade_in": 0.3
+  },
+  {
+   "track": "music_drive",
+   "a": 93.774,
+   "b": 457.147,
+   "offset": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "music_epic",
+   "a": 456.847,
+   "b": 578.793,
+   "offset": 20,
+   "xf": 1.5
+  },
+  {
+   "track": "music_somber",
+   "a": 578.493,
+   "b": 823.891,
+   "offset": 0,
+   "xf": 1.5
+  },
+  {
+   "track": "music_drive",
+   "a": 823.591,
+   "b": 1087.6,
+   "offset": 60,
+   "xf": 1.5
+  },
+  {
+   "track": "music_epic",
+   "a": 1087.3,
+   "b": 1159.01,
+   "offset": 40,
+   "xf": 1.5
+  }
+ ]
+}

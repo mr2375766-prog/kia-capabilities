@@ -1,0 +1,58 @@
+kaliningrad            13,449 km2  NE Kaliningrad Oblast (ref. 15,125 km2)
+russia_eu           1,285,639 km2  NE Russia, European part in frame
+russia_main         1,272,190 km2  NE Russia without the exclave
+poland                313,431 km2  
+lithuania              64,939 km2  
+latvia                 64,576 km2  
+estonia                45,819 km2  
+belarus               207,499 km2  
+germany               357,674 km2  
+ukraine               571,999 km2  
+czechia                78,759 km2  
+france                547,843 km2  
+sweden                279,474 km2  
+finland               181,874 km2  
+denmark                42,696 km2  
+eu                  3,214,273 km2  EU 27 (2026)
+baltics               175,335 km2  Baltic states
+ussr_west           2,273,678 km2  western Soviet republics (today's borders)
+teutonic1300           30,941 km2  hb 1300 Teutonic Knights, Prussian part
+prussians              26,089 km2  APPROX: Old Prussian lands = hb 1300 Order land east of the Vistula
+teutonic1400          111,844 km2  hb 1400 Teutonic Knights (peak)
+polilith1500        1,026,524 km2  hb 1500 Poland-Lithuania
+duchy1530              43,632 km2  hb 1530 Duchy of Prussia
+brand1715              70,402 km2  hb 1715 Brandenburg
+prussia1715            35,280 km2  hb 1715 Prussia (ducal Prussia part)
+plc1715               777,219 km2  hb 1715 Commonwealth
+ruemp1783           1,675,250 km2  hb 1783 Russian Empire, in frame
+prussia1783           176,838 km2  hb 1783 Kingdom of Prussia
+germany1914           523,832 km2  hb 1914 German Empire
+eprussia1930           35,761 km2  hb 1930 East Prussia
+germany1930           421,657 km2  hb 1930 Germany (without East Prussia)
+poland1930            391,052 km2  hb 1930 Poland
+corridor               21,727 km2  APPROX: Polish Corridor = hb 1930 Poland north of 52.9 N between the two German parts
+danzig                  1,390 km2  hb 1930 Free City of Danzig
+memel                   2,428 km2  Memel territory = German Empire 1914 north of East Prussia 1930
+lithuania1930          55,341 km2  hb 1930 Lithuania
+ep_south               23,917 km2  East Prussia 1930 minus today's Kaliningrad Oblast (to Poland 1945)
+ep_north               12,235 km2  northern East Prussia (to the USSR 1945)
+ussr1945            2,251,898 km2  hb 1945 USSR in frame
+city_kaliningrad          132 km2  urban area
+city_moscow             1,639 km2  urban area
+city_berlin             1,022 km2  urban area
+city_warsaw               802 km2  urban area
+city_vilnius              126 km2  urban area
+city_prague               317 km2  urban area
+city_krakow               469 km2  urban area
+city_gdansk               257 km2  urban area
+city_klaipeda              47 km2  urban area
+city_suwalki               26 km2  urban area
+city_stpete               644 km2  urban area
+city_minsk                211 km2  urban area
+city_riga                 171 km2  urban area
+city_paris              2,415 km2  urban area
+city_kalinin               89 km2  urban area
+r_vistula        205 pts
+r_pregel         5 pts
+r_neman          34 pts
+suwalki border line 88 km along the border, 66 km straight between ends (22.764878781318696, 54.35581650431221) (23.485711271596383, 53.937256058786765)

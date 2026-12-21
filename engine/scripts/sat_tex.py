@@ -49,7 +49,7 @@ def wcrop(im, k):
 # ---- land colour ----
 if a.bm:
     src = Image.open(a.bm)
-    src.draft('RGB', (src.width // 2, src.height // 2))      # 21600 px source -> 30 px/deg, enough for ppd <= 30
+    if ppd <= 30: src.draft('RGB', (src.width // 2, src.height // 2))      # 21600 px source = 60 px/deg; half is enough for ppd <= 30
 else:
     src = Image.open(NE1)
 sx = src.width / 360

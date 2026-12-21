@@ -1149,6 +1149,17 @@ const TOON=(()=>{
   RUSS:    {voice:'am_onyx',   skin:'#efc29a',body:'#efece4',body2:'#c9a24a',legs:'#2a2a2a',belt:'#c9a24a',hat:'cap',hatCol:'#1f1a16',hair:'#3a2a20',beard:'full',beardCol:'#3a2a20'},
   MONGOL:  {voice:'am_onyx',   skin:'#d9a478',body:'#7a2e22',body2:'#e0b23c',legs:'#3a2c22',robe:true,belt:'#e0b23c',hat:'papakha',hatCol:'#5a3a22',hair:'#1f1a16',moustache:true,prop:'spear'},
   KHAN:    {voice:'bm_george', skin:'#d9a478',body:'#1f4e7a',body2:'#e0b23c',legs:'#2a2a2a',robe:true,belt:'#e0b23c',hat:'papakha',hatCol:'#c9a24a',hair:'#1f1a16',moustache:true},
+  // Kaliningrad video (21 Dec 2026)
+  KNIGHT:  {voice:'bm_george', skin:'#f0c39c',body:'#f1ece0',body2:'#1f1a16',legs:'#6f7378',robe:true,belt:'#1f1a16',hat:'helmet',hatCol:'#9aa0a6',hair:'#6b4426',beard:'full',beardCol:'#6b4426',prop:'spear'},
+  MONK:    {voice:'bm_lewis',  skin:'#efc29a',body:'#7a5a3a',body2:'#e8dcc0',legs:'#5a4630',robe:true,belt:'#e8dcc0',hat:'hood',hatCol:'#7a5a3a',hair:'#3a2a20',prop:'scroll'},
+  FRED:    {voice:'bm_daniel', skin:'#f2c9a6',body:'#a82a2a',body2:'#f4f0e6',legs:'#f1ece0',robe:true,belt:'#e0b23c',hat:'crown',hatCol:'#e0b23c',hair:'#4a3226',moustache:true},
+  CLERK:   {voice:'am_michael',skin:'#f0c6a2',body:'#1d2f52',body2:'#f4f0e6',legs:'#26262b',hat:'tricorn',hatCol:'#1f1a16',hair:'#e8e2d6',prop:'quill'},
+  KANT:    {voice:'bm_fable',  skin:'#f2cdb0',body:'#6b5a44',body2:'#f4f0e6',legs:'#3a332c',hat:'tricorn',hatCol:'#26262b',hair:'#ece8df',prop:'quill'},
+  OFFICER: {voice:'am_onyx',   skin:'#efc29a',body:'#2e5e3a',body2:'#a82a2a',legs:'#f1ece0',belt:'#e0b23c',hat:'tricorn',hatCol:'#1f1a16',hair:'#ece8df',moustache:true,prop:'scroll'},
+  COMRADE: {voice:'am_onyx',   skin:'#efc29a',body:'#5a6148',body2:'#a82a2a',legs:'#3a3d30',belt:'#3a2c22',hat:'cap',hatCol:'#4a5040',hair:'#2b2118',prop:'scroll'},
+  BOSS:    {voice:'bm_george', skin:'#f0c39c',body:'#6e6e72',body2:'#f4f0e6',legs:'#4a4a4e',hat:'cap',hatCol:'#3a3a3e',hair:'#9a948a',moustache:true,prop:'scroll'},
+  GUARD:   {voice:'am_echo',   skin:'#e9b88f',body:'#3f5a3a',body2:'#e0b23c',legs:'#2e3a2a',belt:'#1f1a16',hat:'cap',hatCol:'#2e3a2a',hair:'#3a2a20',prop:'scroll'},
+  TRAVELLER:{voice:'am_adam',  skin:'#f1c6a0',body:'#2f6fa8',body2:'#e8dcc0',legs:'#2a2f3a',hair:'#6b4426',prop:'bag'},
  });
  const SCENE_KEYS=['id','x','y','k','flip','mood','pose','poses','enter','at'];
  // build the character a scene asked for: the cast look plus the scene's placement/acting only
@@ -1301,6 +1312,47 @@ const TOON=(()=>{
   else if(kind=='mountains'){fx.fillStyle='rgba(210,228,240,.5)';fx.fillRect(0,0,1920,760);cloud(800-drift,150,1.2);
    for(const [x,h,w] of [[300,560,520],[960,700,620],[1600,580,560]]){fx.beginPath();fx.moveTo(x-w/2,880);fx.lineTo(x,880-h);fx.lineTo(x+w/2,880);fx.closePath();fo('#8c7a66',6);fx.beginPath();fx.moveTo(x,880-h);fx.lineTo(x-w*.12,880-h*.78);fx.lineTo(x-w*.03,880-h*.82);fx.lineTo(x+w*.05,880-h*.76);fx.lineTo(x+w*.12,880-h*.8);fx.closePath();fo('#ffffff',4)}
    ground('#b59f78',860)}
+  else if(kind=='castle'){fx.fillStyle='rgba(205,222,236,.55)';fx.fillRect(0,0,1920,760);cloud(380-drift,170,1.2);cloud(1500-drift*.6,120,.9);
+   // a hill with a brick-gothic castle (Teutonic style): keep, gabled hall, crenellated wall, black-cross banner
+   fx.beginPath();fx.moveTo(0,860);fx.quadraticCurveTo(960,470,1920,860);fx.closePath();fo('#8fa267');
+   const BR='#b5523b';rr(560,430,800,300,6);fo(BR);for(let x=560;x<1360;x+=64){rr(x+6,396,40,40,3);fo(BR,4)}
+   rr(1180,230,150,500,6);fo(BR);for(let x=1180;x<1330;x+=50){rr(x+5,200,34,36,3);fo(BR,4)}
+   fx.beginPath();fx.moveTo(700,430);fx.lineTo(820,260);fx.lineTo(940,430);fx.closePath();fo('#7a3426');
+   for(const [x,y] of [[640,520],[760,520],[1000,520],[1240,320],[1240,450]]){rr(x,y,40,74,18);fo('#2b2118',3)}
+   rr(900,600,120,130,50);fo('#4a2e20',4);
+   fx.lineWidth=7;fx.strokeStyle=INK;fx.beginPath();fx.moveTo(1255,200);fx.lineTo(1255,70);fx.stroke();
+   const wv=Math.sin(t*3)*8;fx.beginPath();fx.moveTo(1255,75);fx.quadraticCurveTo(1330,75+wv,1400,85);fx.lineTo(1400,165);fx.quadraticCurveTo(1330,155+wv,1255,155);fx.closePath();fo('#f4f0e6',4);
+   fx.fillStyle='#1f1a16';fx.fillRect(1318,92,16,58);fx.fillRect(1296,113,60,16);
+   ground('#a7b97a',880)}
+  else if(kind=='throne'){fx.fillStyle='#e6d6b4';fx.fillRect(0,0,1920,1080);
+   for(let x=120;x<1920;x+=360){rr(x,90,120,560,60);fo('#f1e6cc',4)}
+   for(const x of [0,1680]){rr(x,0,240,900,0);fo('#7a1f2a',5);fx.strokeStyle='rgba(224,180,58,.8)';fx.lineWidth=6;fx.beginPath();fx.moveTo(x+40,0);fx.lineTo(x+40,900);fx.moveTo(x+200,0);fx.lineTo(x+200,900);fx.stroke()}
+   // throne + black eagle banner
+   rr(860,330,200,420,30);fo('#a82a2a');rr(830,600,260,70,14);fo('#e0b43a');
+   rr(880,110,160,180,8);fo('#f4f0e6',4);fx.font='900 120px M';fx.textAlign='center';fx.fillStyle='#1f1a16';fx.fillText('\u2720',960,245);fx.textAlign='left';
+   fx.beginPath();fx.moveTo(0,880);fx.lineTo(1920,880);fx.lineTo(1920,1080);fx.lineTo(0,1080);fx.closePath();fo('#8a5a3a');
+   for(let x=0;x<1920;x+=120){fx.strokeStyle='rgba(43,33,24,.3)';fx.lineWidth=3;fx.beginPath();fx.moveTo(x,880);fx.lineTo(x-60,1080);fx.stroke()}}
+  else if(kind=='office'){fx.fillStyle='#d9d2bc';fx.fillRect(0,0,1920,1080);fx.fillStyle='#b9b49a';fx.fillRect(0,560,1920,340);
+   // a framed map with "KÖNIGSBERG" crossed out, a red flag, a filing cabinet, a desk lamp
+   rr(640,120,640,380,8);fo('#5a3a22',6);rr(670,150,580,320,4);fo('#efe6cc',4);
+   fx.beginPath();fx.moveTo(760,360);fx.lineTo(840,250);fx.lineTo(1000,230);fx.lineTo(1120,280);fx.lineTo(1150,400);fx.lineTo(980,420);fx.lineTo(820,420);fx.closePath();fo('#d9a84a',4);
+   fx.font='800 46px H';fx.textAlign='center';fx.fillStyle=INK;fx.fillText('K\u00d6NIGSBERG',955,345);fx.lineWidth=9;fx.strokeStyle='#d62f2a';fx.beginPath();fx.moveTo(800,330);fx.lineTo(1110,340);fx.stroke();
+   const k=Math.min(1,Math.max(0,(t-1.2)/1.2));fx.save();fx.globalAlpha=k;fx.font='800 44px H';fx.fillStyle='#d62f2a';fx.fillText('???',955,410);fx.restore();fx.textAlign='left';
+   fx.lineWidth=8;fx.strokeStyle=INK;fx.beginPath();fx.moveTo(240,860);fx.lineTo(240,160);fx.stroke();const wv=Math.sin(t*2.5)*10;
+   fx.beginPath();fx.moveTo(244,170);fx.quadraticCurveTo(330,170+wv,420,180);fx.lineTo(420,320);fx.quadraticCurveTo(330,310+wv,244,310);fx.closePath();fo('#c8202a',4);
+   fx.font='60px DejaVu Sans';fx.fillStyle='#ffd700';fx.fillText('\u262d',262,262);
+   rr(1560,420,220,460,8);fo('#7a7a6e');for(const y of [450,600,750]){rr(1580,y,180,120,6);fo('#8e8e82',4);rr(1640,y+50,60,16,6);fo('#d8d2bc',3)}
+   ground('#8a6a48',900)}
+  else if(kind=='border'){fx.fillStyle='rgba(205,222,236,.6)';fx.fillRect(0,0,1920,860);cloud(1200-drift,150,1.2);
+   // a border post: booth, striped barrier, sign, and a train passing behind
+   const tx=((t*120)%2600)-700;fx.save();for(let i=0;i<4;i++){rr(tx+i*260,520,240,150,14);fo(i==0?'#2f6fa8':'#3f7fb8',5);for(let j=0;j<3;j++){rr(tx+i*260+24+j*72,548,52,52,6);fo('#d8ecf8',3)}}fx.restore();
+   fx.fillStyle=INK;fx.fillRect(0,672,1920,10);
+   rr(1420,470,260,390,10);fo('#e8e2d0');rr(1450,520,200,120,6);fo('#bfe0f2',4);fx.beginPath();fx.moveTo(1400,470);fx.lineTo(1550,400);fx.lineTo(1700,470);fx.closePath();fo('#3f5a3a');
+   fx.save();fx.translate(1400,760);for(let i=0;i<8;i++){fx.fillStyle=i%2?'#f4f0e6':'#d62f2a';fx.fillRect(-120*(i+1),-14,120,28)}fx.lineWidth=4;fx.strokeStyle=INK;fx.strokeRect(-960,-14,960,28);fx.restore();
+   rr(1380,740,40,120,6);fo('#555');
+   rr(120,420,360,150,10);fo('#f4f0e6',5);fx.font='800 52px H';fx.fillStyle=INK;fx.textAlign='center';fx.fillText('LIETUVA',300,480);fx.font='700 34px H';fx.fillText('LITHUANIA',300,535);fx.textAlign='left';
+   fx.lineWidth=8;fx.beginPath();fx.moveTo(300,570);fx.lineTo(300,860);fx.stroke();
+   ground('#a7b97a',860)}
   else{cloud(500-drift,180,1.2);ground('#a7b97a',860)}
  }
  return {draw,bubble,bg,speaking,rr,RED,CAST,cast,lipAt}})();
