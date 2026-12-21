@@ -93,14 +93,16 @@ const nodeTimes={};
 
 Object.assign(DRAW,{
 // two-line title: white line + gold line, slams from big scale, then creeps larger (Germany preview style)
-title(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),lines=s.lines,tot=lines.reduce((h,l)=>h+(l[1]??90)*1.04,0);let yy=y-tot/2;
+title(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x0_,y]=at(s),lines=s.lines,Wm=Math.max(...lines.map(l=>mw(l[0],l[1]??90,l[3]??900))),fit=Math.min(1,1760/Math.max(1,Wm)),hx=Wm*fit/2+60,x=Math.max(hx,Math.min(1920-hx,x0_)),tot=lines.reduce((h,l)=>h+(l[1]??90)*fit*1.04,0);let yy=y-tot/2; // fit: keep the whole title on screen
+
  if(s.box){const W=Math.max(...lines.map(l=>mw(l[0],l[1]??90,l[3]??900)))+80,k=S5((T-a)/.3);fx.save();fx.globalAlpha=L.o*.8*k;fx.fillStyle='rgba(6,10,20,.75)';fx.beginPath();fx.roundRect(x-W/2,y-tot/2-30,W,tot+60,18);fx.fill();fx.restore()}
- lines.forEach((l,i)=>{const [str,size=90,color='#fff',wt=900]=l,t0=a+i*(s.stagger??.13);yy+=size*.52;if(T>=t0){const e=S5((T-t0)/(s.fly??.36)),al=clamp((T-t0)/.1)*L.o;
+ lines.forEach((l,i)=>{const [str,size0=90,color='#fff',wt=900]=l,size=size0*fit,t0=a+i*(s.stagger??.13);yy+=size*.52;if(T>=t0){const e=S5((T-t0)/(s.fly??.36)),al=clamp((T-t0)/.1)*L.o;
   const sc=(1+(s.from??1.1)*(1-e)**2)*(1+(s.creep??.012)*(T-t0))*(1+.4*(1-L.o));
   mtext(str,x,yy,size,{color,weight:wt,alpha:al,sc,glow:l[4]??(color==='gold'?'rgba(255,170,0,.45)':null),gb:.35,ls:s.ls??1.5})}yy+=size*.52});
  if(s.bar){const l=lines[lines.length-1],w=mw(l[0],l[1]??90,l[3]??900,'M',s.ls??1.5),k=S5((T-a-.35)/.35);fx.save();fx.globalAlpha=L.o;fx.fillStyle=s.bar;fx.shadowColor=s.bar;fx.shadowBlur=14;fx.fillRect(x-w/2,yy+8,w*k,(l[1]??90)*.08);fx.restore()}},
 // huge neon word that flies from full-screen size down into place (Darien style)
-nslam(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),e=S5((T-a)/(s.fly??.42)),sz=s.size??150;
+nslam(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x0_,y]=at(s),e=S5((T-a)/(s.fly??.42)),sz0=s.size??150,Wm=mw(cnt(s,s.text,TC),sz0,900),fit=Math.min(1,1740/Math.max(1,Wm)),sz=sz0*fit,hx=Wm*fit/2+70,x=Math.max(hx,Math.min(1920-hx,x0_)); // keep it on screen
+
  mtext(cnt(s,s.text,TC),x,y,sz,{color:s.color??'#fff',glow:s.glow??'#ff2a3c',gb:.6,alpha:clamp((T-a)/.06)*L.o,sc:(1+(s.from??6)*(1-e)**2.2)*(1+.015*(T-a))*(1+.5*(1-L.o)),rot:s.rot??0,core:s.core,ls:s.ls??2})},
 // red tag box + typed word (27 Years style)
 rtag(s,T){const [a,b]=tw(s),L=life(T,a,b);if(!L)return;const [x,y]=at(s),sz=s.size??60,pad=sz*.32,w1=mw(s.tag,sz,900,'M',1),k=S5((T-a)/.28);
@@ -152,8 +154,10 @@ lower3(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.35);if(!L)return;const k=S5((T-a)
  if(k>.5){const al=clamp((k-.5)/.4)*L.o,x0=x-(1-k)*120+sz*.55;mtext(s.text,x0,y+(s.sub?sz*.8:h/2),sz,{align:'left',weight:800,alpha:al,ls:2});if(s.sub)mtext(s.sub,x0,y+sz*1.66,sz*.62,{align:'left',color:'gold',weight:700,alpha:al,ls:3})}},
 // text lying on the map plane, letters rising one by one (India / Darien style)
 maptext(s,T){const [a,b]=tw(s),L=life(T,a,b,.5,.4);if(!L)return;const F=frameLL(...s.lonlat),K=100,px=(s.size??2)*K,str=s.text;
- fx.save();fx.transform(F[0]/K,F[1]/K,F[2]/K,F[3]/K,F[4],F[5]);fx.rotate((s.rot??0)*Math.PI/180);fx.font=`${s.weight??900} ${px}px ${s.font??'M'}`;fx.letterSpacing='0px';fx.textAlign='center';fx.textBaseline='middle';
- const ls=(s.ls??.06)*px,ws=[...str].map(c=>fx.measureText(c).width),W=ws.reduce((p,q)=>p+q+ls,-ls);let x0=-W/2;
+ fx.save();fx.font=`${s.weight??900} ${px}px ${s.font??'M'}`;fx.letterSpacing='0px';const ls=(s.ls??.06)*px,ws=[...str].map(c=>fx.measureText(c).width),W=ws.reduce((p,q)=>p+q+ls,-ls);let x0=-W/2;
+ // keep the whole word on screen: shrink it if the camera is close, and slide it in from the edges
+ const sw=W*Math.abs(F[0])/K,fit=Math.min(1,1700/Math.max(1,sw)),hw=sw*fit/2+60,cx=Math.max(hw,Math.min(1920-hw,F[4])),cy=Math.max(90,Math.min(990,F[5]));
+ fx.translate(cx-F[4],cy-F[5]);fx.transform(F[0]/K,F[1]/K,F[2]/K,F[3]/K,F[4],F[5]);fx.scale(fit,fit);fx.rotate((s.rot??0)*Math.PI/180);fx.textAlign='center';fx.textBaseline='middle';
  [...str].forEach((ch,i)=>{const t0=a+i*(s.step??.03),uo=s.out!=null?1-S5((T-s.out-(s.oorder?s.oorder.indexOf(i):i)*(s.ostep??.1))/.45):1,u=S5((T-t0)/.35)*uo;if(u>0){fx.save();fx.globalAlpha=u*L.o;fx.translate(x0+ws[i]/2,(1-u)*px*(uo<1?-.5:.7));
    const dep=px*.07;fx.fillStyle=s.depth??'rgba(0,0,0,.6)';for(let j=dep;j>0;j-=px*.014)fx.fillText(ch,j*.25,j);
    fx.shadowColor=s.glow??'rgba(0,0,0,.85)';fx.shadowBlur=px*.28;fx.fillStyle=s.color??'#fff';fx.fillText(ch,0,0);if(!s.glow){fx.shadowBlur=px*.1;fx.fillText(ch,0,0)}fx.restore()}x0+=ws[i]+ls});fx.restore()},
@@ -189,7 +193,7 @@ icon(s,T){const [a,b]=tw(s),L=life(T,a,b,.4,.3);if(!L)return;const p=s.xy??proj(
  fx.shadowColor='rgba(0,0,0,.55)';fx.shadowBlur=22;fx.shadowOffsetY=6;fx.fillStyle=s.bg??'#fff';fx.beginPath();fx.arc(0,0,r,0,7);fx.fill();fx.shadowColor='transparent';
  if(s.rim){fx.strokeStyle=s.rim;fx.lineWidth=r*.12;fx.stroke()}fx.font=`${Math.round(r*1.3)}px I`;fx.textAlign='center';fx.textBaseline='middle';fx.fillStyle=s.color??'#e3182d';fx.fillText(s.glyph,0,r*.02);
  if(s.slash&&T>s.slash){const k=S5((T-s.slash)/.22);fx.strokeStyle='#ff1e32';fx.lineCap='round';fx.lineWidth=r*.2;fx.shadowColor='#ff1e32';fx.shadowBlur=20;fx.beginPath();fx.moveTo(-r*1.15,-r*1.15);fx.lineTo(-r*1.15+2.3*r*k,-r*1.15+2.3*r*k);fx.stroke()}
- fx.restore();if(s.label)mtext(s.label,x,y+r*1.8,s.lsize??36,{weight:800,alpha:L.o*clamp((T-a-.25)/.25),ls:2})},
+ fx.restore();if(s.label){const ls_=s.lsize??36,lw=mw(s.label,ls_,800)+40,lx=Math.max(lw/2+30,Math.min(1890-lw/2,x));mtext(s.label,lx,Math.min(1040,y+r*1.8),ls_,{weight:800,alpha:L.o*clamp((T-a-.25)/.25),ls:2})}},
 // animated dashed route with glowing head and pulsing nodes (Darien style); camera can follow it via cam2.follow
 route2(s,T){const [a,b]=tw(s),L=life(T,a,b,.1,.4);if(!L)return;const C=curveOf(s.path),N=260,dr=s.draw??2,u=S5((T-a)/dr);if(u<=0)return;const n=Math.max(2,Math.round(N*u));
  const Q=[];for(let i=0;i<=n;i++){const v=C.getPointAt(Math.min(1,i/N*(u*N/n)));Q.push(proj(v.x,v.z,.3))}

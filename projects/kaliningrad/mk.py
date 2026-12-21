@@ -111,7 +111,7 @@ def slam(a, b, text, xy=(960, 520), size=180, glow=RED):
 def icon(a, b, glyph, label, lonlat, color=GOLD, size=66):
     if color == WHITE:
         color = '#1d2433'  # a white glyph on the white disc is invisible
-    S('icon', a, b, glyph=glyph, big=True, color=color, label=label, size=size, lsize=36, lonlat=list(lonlat)); X('pop', a)
+    S('icon', a, b, glyph=glyph, big=True, color=color, label=label, size=size, lsize=42, lonlat=list(lonlat)); X('pop', a)
 
 
 def arrow(a, b, f, t_, bend=-.2, draw=.9):
@@ -247,7 +247,7 @@ count(w('million', t0) - .5, w('speak', t0) - .1, 1, 'M', 'PEOPLE', xy=(1500, 30
 icon(w('roubles', t0) - .2, w('clocks', t0) + 1.2, 'payments', 'ROUBLES', (21.8, 55.25), color=GREEN)
 tm = w('Moscow', t0)
 M(tm - .4, 29.5, 55.5, 15, 62, 0, d=2.4)
-measure(tm, s['t1'] + .5, KAL, C['moscow'], '~1,000 KM', off=-50)
+measure(tm, s['t1'] + .5, KAL, C['moscow'], '~1,000 KM', off=-60, size=70)
 city('moscow', tm, s['t1'] + .5, 'MOSCOW')
 zone(w('rest', tm), s['t1'] + .5, 'russia_main', RED, alpha=.35, flash=.5)
 flag(w('foreign', tm), s['t1'] + .5, ['lithuania', 'belarus'], 'eu', alpha=.0) if False else None
@@ -259,7 +259,7 @@ date(w('Eighty', t0), w('German', t0) - .2, '1945', '80 YEARS AGO')
 te_ = w('German', t0)
 zone(te_, s['t1'] + .3, 'eprussia1930', GOLD, alpha=.45)
 mtext(te_ + .3, w('Prussian', te_) - .1, 'K\u00d6NIGSBERG', (20.5, 55.0), size=.9, color=GOLD)
-slam(w('seven', te_) - .1, w('Prussian', te_) - .2, '700 YEARS', size=170, glow=GOLD)
+slam(w('seven', te_) - .1, w('Prussian', te_) - .2, '700 YEARS', xy=(960, 190), size=150, glow=GOLD)
 icon(w('Prussian', te_), w('One', te_), 'crown', 'KINGS CROWNED HERE', (20.5, 55.15))
 icon(w('thinkers', te_) - .4, s['t1'] + .3, 'menu_book', 'A WORLD-FAMOUS THINKER', (20.5, 55.15), color=WHITE)
 
@@ -276,8 +276,8 @@ M(t0 - .6, 20.8, 54.3, 6.5, 62, -4, d=2.0)
 date(t0, w('Not', t0), '1255', '770 YEARS AGO')
 zone(w('Prussians', t0) - .1, s['t1'] + .4, 'prussians', ORANGE, alpha=.5)
 mtext(w('Prussians', t0) + .3, s['t1'] + .4, 'OLD PRUSSIANS', (20.9, 54.0), size=.8, color=ORANGE)
-mtext(w('Lithuanians', t0) - .1, s['t1'] + .3, 'LITHUANIANS', (24.0, 55.4), size=.55)
-mtext(w('Latvians', t0) - .1, s['t1'] + .3, 'LATVIANS', (25.0, 56.9), size=.55)
+mtext(w('Lithuanians', t0) - .1, s['t1'] + .3, 'LITHUANIANS', (24.3, 55.2), size=.42)
+mtext(w('Latvians', t0) - .1, s['t1'] + .3, 'LATVIANS', (25.2, 56.5), size=.42)
 icon(w('pagans', t0) - .2, s['t1'] + .4, 'local_fire_department', 'PAGANS', (21.8, 53.6), color=ORANGE)
 
 s = para('To the Catholic Church'); t0 = s['t0']
@@ -292,7 +292,7 @@ s = para('In 1255, after a winter campaign'); t0 = s['t0']
 M(t0 - .3, 20.5, 54.72, 1.8, 54, -10, d=2.2)
 date(t0, s['t1'] + .3, '1255', 'A FORT ON THE PREGEL')
 route(w('Pregel', t0) - .2, s['t1'] + .3, D['lines']['r_pregel'], color='#4fc3ff', width=5)
-mtext(w('Pregel', t0), s['t1'] + .3, 'PREGEL', (21.15, 54.62), size=.45, color='#bfe9ff')
+mtext(w('Pregel', t0), s['t1'] + .3, 'PREGEL', (21.15, 54.62), size=.2, color='#bfe9ff')
 icon(w('fort', t0) - .2, s['t1'] + .3, 'castle', 'WOODEN FORT', KAL, color=GOLD)
 tk = w('Ottokar', t0)
 person('portraits/ottokar.jpg', tk - .3, s['t1'] + .4, 'OTTOKAR II', 'KING OF BOHEMIA')
@@ -314,12 +314,12 @@ zone(t0, s['t1'] + .4, 'teutonic1300', GREY, alpha=.5)
 mtext(t0 + .3, s['t1'] + .4, 'TEUTONIC ORDER', (19.6, 53.7), size=.7)
 date(t0 + .2, w('language', t0), '1283', 'PRUSSIANS CRUSHED')
 arrow(w('settlers', t0) - .2, s['t1'] + .3, (13.4, 52.5), (19.5, 53.9), bend=-.2)
-icon(w('name', t0) - .1, s['t1'] + .3, 'swap_horiz', 'THE NAME TAKEN OVER', (21.5, 54.0), color=WHITE)
+icon(w('name', t0) - .1, s['t1'] + .3, 'swap_horiz', 'THE NAME TAKEN OVER', (21.5, 54.9), color=WHITE)
 
 s = para('Königsberg grew into a rich trading port') if any(clean(x.get('text', '')).startswith('Königsberg grew') for x in SEGS) else para('K\u00f6nigsberg grew')
 t0 = s['t0']
 M(t0 - .3, 17.0, 55.2, 14, 64, 2, d=2.2)
-icon(w('Hanseatic', t0) - .2, w('1457', t0) - .3, 'sailing', 'HANSEATIC LEAGUE', (17.5, 56.2), color=GOLD)
+icon(w('Hanseatic', t0) - .2, w('1457', t0) - .3, 'sailing', 'HANSEATIC LEAGUE', (17.5, 56.8), color=GOLD)
 for c_, lab in (('gdansk', 'DANZIG'), ('riga', 'RIGA')):
     city(c_, w('Hanseatic', t0) + .4, w('1457', t0) - .3, lab)
 t5 = w('1457', t0)
@@ -510,7 +510,7 @@ photo('archive/old_city.jpg', t0 + .3, w('fire', t0) - .1, xy=(1460, 390), capti
 icon(w('bombers', t0) - .2, s['t1'] + .3, 'flight', 'RAF BOMBERS', (19.9, 55.0), color=WHITE)
 icon(w('fire', t0) - .2, s['t1'] + .3, 'local_fire_department', 'OLD CITY BURNS', KAL, color=ORANGE)
 S('flash', w('fire', t0) - .1, alpha=.35, dur=.4); X('boom', w('fire', t0) - .1, -8)
-slam(w('Seven', t0) - .1, s['t1'] + .9, '700 YEARS \u00b7 ONE WEEK', size=110, glow=ORANGE)
+slam(w('Seven', t0) - .1, s['t1'] + .9, '700 YEARS \u00b7 ONE WEEK', xy=(1180, 330), size=100, glow=ORANGE)
 
 s = para('Then the Red Army came'); t0 = s['t0']
 M(t0 - .3, 21.5, 54.2, 9, 62, 0, d=2.0)
@@ -698,14 +698,14 @@ s = para('Russia and the EU had to make a deal'); t0 = s['t0']
 M(t0 - .3, 24.0, 54.8, 8, 62, 0, d=2.0)
 date(w('transit', t0) - .3, s['t1'] + .3, '2003', 'TRANSIT DEAL')
 route(w('train', t0) - .2, s['t1'] + .5, [KAL, [22.0, 54.75], [23.9, 54.9], C['vilnius'], [26.6, 54.4], C['minsk']], color=WHITE, width=6, draw=2.0)
-icon(w('document', t0) - .3, s['t1'] + .5, 'description', 'TRANSIT DOCUMENT', (24.3, 55.5), color=GOLD)
-icon(w('cannot', t0) - .2, s['t1'] + .5, 'block', "DON'T GET OFF", (24.0, 54.4), color=RED)
+icon(w('document', t0) - .3, s['t1'] + .5, 'description', 'TRANSIT DOCUMENT', (24.3, 55.9), color=GOLD)
+icon(w('cannot', t0) - .2, s['t1'] + .5, 'block', "DON'T GET OFF", (24.0, 53.9), color=RED)
 
 s = para('And the military never left'); t0 = s['t0']
 M(t0 - .3, 21.5, 53.8, 10, 62, 0, d=2.0)
 icon(w('Fleet', t0) - .3, s['t1'] + .3, 'anchor', 'BALTIC FLEET', (19.6, 54.95), color=WHITE)
 date(w('2018', t0) - .2, s['t1'] + .3, '2018', 'ISKANDER')
-icon(w('Iskander', t0) - .2, s['t1'] + .3, 'rocket_launch', 'ISKANDER MISSILES', (21.2, 54.4), color=RED)
+icon(w('Iskander', t0) - .2, s['t1'] + .3, 'rocket_launch', 'ISKANDER MISSILES', (22.3, 54.0), color=RED)
 tr_ = w('reach', t0)
 arrow(tr_ - .3, s['t1'] + .5, KAL, C['warsaw'], bend=-.25)
 arrow(tr_ + .1, s['t1'] + .5, KAL, C['vilnius'], bend=.25)

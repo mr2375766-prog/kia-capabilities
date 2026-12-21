@@ -14,7 +14,7 @@ tpin(s,T){const [a,b]=tw(s),L=life(T,a,b,.35,.3);if(!L)return;const [x,y]=at(s),
  fx.translate(x,y+drop);fx.shadowColor='rgba(0,0,0,.45)';fx.shadowBlur=10;fx.shadowOffsetY=4;fx.fillStyle=col;fx.beginPath();
  fx.moveTo(0,0);fx.bezierCurveTo(-r*.35,-r*.9,-r,-r*1.25,-r,-r*1.9);fx.arc(0,-r*1.9,r,Math.PI,0);fx.bezierCurveTo(r,-r*1.25,r*.35,-r*.9,0,0);fx.fill();
  fx.shadowColor='transparent';fx.lineWidth=2.5;fx.strokeStyle='rgba(120,80,0,.55)';fx.stroke();fx.fillStyle='#fff';fx.beginPath();fx.arc(0,-r*1.9,r*.38,0,7);fx.fill();fx.restore();
- if(s.label){const sz=s.lsize??40,lx=x+(s.side=='left'?-r*1.5:r*1.5),ly=y-r*1.7+drop;fx.save();fx.globalAlpha=L.o*k;fx.font=`800 ${sz}px M`;fx.textBaseline='middle';fx.textAlign=s.side=='left'?'right':'left';
+ if(s.label){const sz=s.lsize??40,left=s.side=='left'||(x+r*1.5+mw(s.label,sz,800)>1880),lx=x+(left?-r*1.5:r*1.5),ly=y-r*1.7+drop;fx.save();fx.globalAlpha=L.o*k;fx.font=`800 ${sz}px M`;fx.textBaseline='middle';fx.textAlign=left?'right':'left';
   fx.lineJoin='round';fx.lineWidth=sz*.18;fx.strokeStyle='rgba(15,18,24,.8)';fx.strokeText(s.label,lx,ly);fx.fillStyle=s.lcolor??'#fff';fx.fillText(s.label,lx,ly);fx.restore()}},
 
 // skit {t:[a,b], bg:'kremlin'|'taiga'|'harbour'|'treaty'|'mountains'|'plain', chars:[toon spec...], lines:[{who,t0,t1,text}],
