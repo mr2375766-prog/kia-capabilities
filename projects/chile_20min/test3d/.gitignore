@@ -1,0 +1,6 @@
+# generated: textures (tex.py), stills, copies of three.js and the font
+*.jpg
+*.png
+three.*.js
+anton.woff2
+list.txt
