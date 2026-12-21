@@ -766,7 +766,7 @@ person('portraits/kant.jpg', w('Kant', w('students', t0)) - .8, s['t1'] + .5, 'I
 red_says('Same land. Different country.', mood='happy', pose='marker', corner='right')
 
 s = para("That's Kaliningrad."); t0 = s['t0']
-M(t0 - .3, 22.0, 54.0, 20, 66, 0, d=3.0)
+M(t0 - .3, 20.8, 54.4, 13, 64, 0, d=3.0)
 zone(t0, s['t1'] + 6, 'kaliningrad', RED, alpha=.65, flash=1.0)
 S('inkline', t0 + .3, s['t1'] + 6, names=['kaliningrad'], draw=1.8, w=6, nib=False, fout=.5); X('marker', t0 + .3)
 ytitle(w('island', t0) - .5, s['t1'] + 1.0, 'AN ISLAND IN', 'THE MIDDLE OF EUROPE', xy=(960, 840), bsize=96)
