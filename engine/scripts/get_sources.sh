@@ -14,3 +14,7 @@ get vasturiano/three-globe globe example/img/earth-topology.png           # elev
 get mrdoob/three.js three build/three.module.js build/three.core.js \
   examples/textures/planets/earth_day_4096.jpg examples/textures/planets/earth_bump_roughness_clouds_4096.jpg
 get lipis/flag-icons flags flags/4x3
+# NASA Blue Marble, June 2004, topography + bathymetry, 21600x10800 (public domain) - the deep satellite map
+# used from the Russia video on (sat_tex.py --bm). Served by GitHub's LFS host.
+[ -f bm/bm_jun.png ] || { mkdir -p bm; curl -sfL -o bm/bm_jun.png https://media.githubusercontent.com/media/j1Lib/v8thread/HEAD/data/world.topo.bathy.200406.3x21600x10800.png; }
+echo "95f027dd8b9c897a713cbd6987dff682e8486208e104badaf9470ff50f7749b1  bm/bm_jun.png" | sha256sum -c -
