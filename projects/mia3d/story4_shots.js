@@ -45,7 +45,7 @@ cut(T(12),'morning','bedroom',{type:'wide',a:mia,dir:[1.0,0.25,0.7],d:5.2,move:'
 cut(Wd(12,'worst'),'kitchen','kitchen',{type:'insert',at:[11.4,1.25,-3.1],dir:[-0.3,0.15,1],d:1.6,move:'push',fov:36,roll:0.06},t=>{plates.layout(Math.sin(t*9)*1.2);});
 // ---- Grant ----
 cut(T(13),'insert','bedroom',null,(t,u)=>{scSitUp(t,{e:'half',m:'flat'});phoneInsert(t,u,{...lockSt(17,'7:03'),notifs:[{from:'Mr. Grant',text:'Mia, quick favor...',c:'#4a5568'}],count:'18'},{ry:-0.1,roll:-0.04});buzz(iphone,t,T(13),0.8);});
-cut(T(14),'office','office',{type:'low',a:grant,ang:0.45,d:2.9,move:'arc'},t=>{grantOffice(t,{e:'calm',m:'sm',b:'flat'});});
+cut(T(14),'office','office',{type:'med',a:grant,ang:0.45,d:2.9,move:'arc'},t=>{grantOffice(t,{e:'calm',m:'sm',b:'flat'});});
 cut(Wd(14,'sunday'),'office','office',{type:'med',a:grant,ang:-0.5,d:3.0,move:'push'},t=>{grantOffice(t,{e:'half',m:'sm',b:'flat'});});
 cut(T(15)-0.08,'morning','bedroom',{type:'med',a:mia,ang:-0.35,d:2.9,move:'static'},t=>{miaPhoneBed(t,{e:'panic',m:'grin',x:'sweat'},grantChat(1,[{from:'me',text:'Yes, absolutely!'}]),{look:0});});
 cut(T(16),'insert','bedroom',{type:'insert',at:[3.4,1.7,-0.35],dir:[-1,0.05,0.12],d:1.25,move:'push',roll:0.04},t=>{cal.draw(t<Wd(16,'died')?'':t<Wd(16,'died')+0.4?'5':'5,6',0);});

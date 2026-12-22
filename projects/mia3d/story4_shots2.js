@@ -193,7 +193,7 @@ cut(Wd(99,'will')-0.3,'morning','bedroom',{type:'two',a:mia,b:jess,d:3.6,move:'a
 cut(T(100),'insert','bedroom',null,(t,u)=>{inBed(mia,t);phoneInsert(t,u,{...grantChat(1),draft:t<T(101)?'I\'m sorry, I can\'t wor|':'Message',msgs:[{from:'them',text:"Mia, quick favor. Can you work this Saturday? And Sunday?"},{from:'me',text:'Yes, absolutely!'},...(t>T(101)+0.4?[{from:'me',text:"I'm sorry, I can't work this weekend after all.",no:1}]:[])]},{tap:true});});
 cut(T(101)+0.4,'morning','bedroom',{type:'med',a:mia,ang:0.35,d:2.9,move:'push'},t=>{inBed(mia,t);holdPhone(mia,phone,1);A.setArm(mia,-1,'phone');talk(mia,t,{e:'calm',m:'sm'},{hands:false});A.lookAt(mia,A.wp(phone),0.5);});
 cut(T(102),'office','office',{type:'med',a:grant,ang:-0.35,d:3.0,move:'push'},t=>{grantOffice(t,{e:'calm',m:'sm'},false);A.setArm(grant,-1,'shrug',bump(t,T(102),E(102)+0.5,0.3,0.3));});
-cut(T(103),'office','office',{type:'low',a:kevin,ang:0.2,d:2.8,move:'push'},t=>{kevinOffice(t,{e:'happy',m:'grin'});A.setArm(kevin,1,'wave',0.6+0.4*Math.sin(t*7));grantOffice(t,{e:'calm',m:'sm'},false);});
+cut(T(103),'office','office',{type:'med',a:kevin,ang:0.2,d:2.8,move:'push'},t=>{kevinOffice(t,{e:'happy',m:'grin'});A.setArm(kevin,1,'wave',0.6+0.4*Math.sin(t*7));grantOffice(t,{e:'calm',m:'sm'},false);});
 cut(T(104),'morning','bedroom',{type:'wide',a:mia,dir:[1.0,0.25,0.9],d:5.0,move:'pull'},t=>{inBed(mia,t);A.face(mia,t,{e:'happy',m:'big'});const k=bump(t,T(104)+0.2,E(104)+0.6,0.6,0.5);A.arms(mia,'stretch','stretch',k);});
 
 // ================= how to say no =================
