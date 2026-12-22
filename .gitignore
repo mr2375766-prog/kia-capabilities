@@ -8,3 +8,5 @@ __pycache__/
 projects/russia_15min/sfx/
 projects/kaliningrad/sfx/
 projects/mia3d/sfx_lib/
+projects/mia3d/build4/*
+!projects/mia3d/build4/run.sh
