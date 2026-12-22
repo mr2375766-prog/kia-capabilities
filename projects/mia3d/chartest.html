@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#000"><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {initChars} from './chars3.js';
+const W=1600,H=900;const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});R.setSize(W,H,false);
+R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.background=new THREE.Color('#f3e6f7');const cam=new THREE.PerspectiveCamera(30,W/H,0.05,100);
+const mk=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
+const gm=mk([110,190,255]),gmS=mk([212,238,255]);
+const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
+const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});
+function ol(m,th){m.geometry.computeBoundingSphere();const r=m.geometry.boundingSphere.radius;const o=new THREE.Mesh(m.geometry,INK);o.scale.setScalar(1+th/r);m.add(o);}
+function M(geo,col,th=0.02,o={}){const m=new THREE.Mesh(geo,typeof col==='string'?toon(col,o):col);m.castShadow=m.receiveShadow=true;if(th)ol(m,th);return m;}
+const C=initChars({THREE,M,toon,skinM,gmS,RoundedBoxGeometry});window.C=C;
+S.add(new THREE.HemisphereLight('#ffe9f0','#6a5a8a',0.9));const sun=new THREE.DirectionalLight('#ffe0b0',2.6);sun.position.set(3,5,6);sun.castShadow=true;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;sun.shadow.mapSize.set(2048,2048);S.add(sun);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),toon('#e8dcef'));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const CH=window.CH={
+ mia:C.makeChar({id:'mia',hair:'long',hairC:'#4a2c20',top:'#b9a0de',top2:'#a88fd2',bottom:'#4a5f8f',iris:'#6b4aa8',clip:1}),
+ jess:C.makeChar({id:'jess',skin:'#f2c7a8',hair:'bun',hairC:'#c0532d',top:'#7fbf8e',top2:'#6aa77a',bottom:'#3d4a6b',iris:'#3f8a5a',brow:'#9a3f22',glasses:'#2b1d4e',freck:1}),
+ tara:C.makeChar({id:'tara',skin:'#c98d6a',hair:'bob',hairC:'#231a2b',top:'#f5a623',top2:'#e0901a',bottom:'#2f3a52',iris:'#4a2c20',brow:'#231a2b',beanie:'#3fa7d6'}),
+ grant:C.makeChar({id:'grant',skin:'#efc4a4',hair:'short',hairC:'#8a8a96',top:'#4a5568',bottom:'#2d3340',lash:false,brow:'#6a6a76',browW:12,iris:'#3a5a8a',tie:'#e5484d',collar:false}),
+ mom:C.makeChar({id:'mom',skin:'#f0c3a0',hair:'bob',hairC:'#6b3a22',top:'#e86a7b',bottom:'#5a4a6a',iris:'#5a3a2a',brow:'#6b3a22'}),
+};
+const cat=C.makeCat();S.add(cat);
+Object.values(CH).forEach((c,i)=>{c.position.set(-3.2+i*1.6,0,0);S.add(c);c.armL.rotation.z=-0.15;c.armR.rotation.z=0.15;});cat.position.set(4.6,0,0.5);
+window.shot=(mode,arg)=>{
+ if(mode==='line'){cam.fov=30;cam.position.set(0.6,2.0,9.5);cam.lookAt(0.6,1.4,0);}
+ if(mode==='face'){const [k,e,m,x]=arg;const c=CH[k];c.setExpr({e,m,x});const h=new THREE.Vector3();c.head.getWorldPosition(h);cam.fov=26;cam.position.set(h.x+0.1,h.y,h.z+2.3);cam.lookAt(h.x,h.y-0.03,h.z);}
+ cam.updateProjectionMatrix();R.render(S,cam);};
+window.ready=true;
+</script></body></html>

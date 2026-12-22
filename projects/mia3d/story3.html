@@ -1,0 +1,254 @@
+<!DOCTYPE html><html><head>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {buildHome} from './home.js';
+import {initChars} from './chars3.js';
+
+const Q=new URLSearchParams(location.search);
+const W=+Q.get('w')||1280,H=Math.round(W*9/16);
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H,false);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene();S.background=new THREE.Color('#2a2238');
+const cam=new THREE.PerspectiveCamera(40,W/H,0.03,100);
+
+// ---------- materials / helpers ----------
+const mkG=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
+const gm=mkG([110,190,255]),gmS=mkG([212,238,255]);
+const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});
+const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
+const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});
+function ol(mesh,th=0.02){mesh.geometry.computeBoundingSphere();const r=mesh.geometry.boundingSphere.radius;const o=new THREE.Mesh(mesh.geometry,INK);o.scale.setScalar(1+th/r);mesh.add(o);return mesh;}
+function M(geo,col,th=0.02,o={}){const m=new THREE.Mesh(geo,typeof col==='string'?toon(col,o):col);m.castShadow=true;m.receiveShadow=true;if(th)ol(m,th);return m;}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const ss=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const camE=u=>{u=clamp(u,0,1);return 0.72*u+0.28*ss(u);};   // gentle ease-in, then almost linear (measured on the reference)
+const V=(a,b,c)=>new THREE.Vector3(a,b,c);
+const ff=new FontFace('Caveat','url(assets/caveat.ttf)');await ff.load();document.fonts.add(ff);
+
+const C=initChars({THREE,M,toon,skinM,gmS,RoundedBoxGeometry});
+const TL=await (await fetch(Q.get('tl')||'timing3_test.json')).json();
+const HOME=await buildHome({THREE,S,M,toon,RoundedBoxGeometry});
+S.traverse(o=>{if(o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.x+1.7)<0.01&&Math.abs(o.position.z+2.85)<0.01)o.visible=false;});
+const {FL,dust,rays,sun}=HOME;
+
+// ---------- cast ----------
+const mia=C.makeChar({id:'mia',hair:'long',hairC:'#4a2c20',top:'#b9a0de',top2:'#a88fd2',bottom:'#4a5f8f',iris:'#6b4aa8',clip:1});
+const jess=C.makeChar({id:'jess',skin:'#f2c7a8',hair:'bun',hairC:'#c0532d',top:'#7fbf8e',top2:'#6aa77a',bottom:'#3d4a6b',iris:'#3f8a5a',brow:'#9a3f22',glasses:'#2b1d4e',freck:1});
+const grant=C.makeChar({id:'grant',skin:'#efc4a4',hair:'short',hairC:'#8a8a96',top:'#4a5568',bottom:'#2d3340',lash:false,brow:'#6a6a76',browW:12,iris:'#3a5a8a',tie:'#e5484d',collar:false});
+const CAST=[mia,jess,grant];CAST.forEach(c=>S.add(c));
+
+// ---------- props ----------
+const phone=C.makePhone();S.add(phone);            // the phone Mia holds / that lies on the nightstand
+const iphone=C.makePhone();S.add(iphone);          // insert phone for screen close-ups
+const ihands=[C.hand(skinM('#f7d5c0'),0.75),C.hand(skinM('#f7d5c0'),0.75)];ihands[1].scale.x*=-1;ihands.forEach(h=>S.add(h));
+const jphone=C.makePhone();jess.armR.hand.add(jphone);jphone.position.set(0,-0.13,0.06);jphone.rotation.set(-0.3,0,0);
+const gphone=C.makePhone();grant.armR.hand.add(gphone);gphone.position.set(0,-0.12,0.05);
+const clock=C.makeClock();clock.position.set(-1.7,0.72,-2.88);clock.rotation.y=0.35;S.add(clock);
+const cal=C.makeCalendar();cal.position.set(3.46,1.7,-0.35);cal.rotation.y=-Math.PI/2;cal.scale.setScalar(0.9);S.add(cal);
+const plates=C.makePlates(28);plates.position.set(11.55,0.91,-3.1);S.add(plates);
+const blanket=M(new RoundedBoxGeometry(1.5,0.34,1.45,4,0.12),'#c9a3e8',0.02);S.add(blanket);
+// mini office for Mr. Grant (its own little set far from the home)
+const OFF=new THREE.Group();OFF.position.set(40,0,0);S.add(OFF);
+{const wall=new THREE.Mesh(new THREE.PlaneGeometry(8,4),toon('#cfd8e3'));wall.position.set(0,2,-1.6);wall.receiveShadow=true;OFF.add(wall);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,6),toon('#8a93a6'));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;OFF.add(fl);
+ const desk=M(new RoundedBoxGeometry(2.0,0.08,0.9,2,0.02),'#7a5a44',0.01);desk.position.set(0,0.95,0.75);OFF.add(desk);
+ const dk=M(new RoundedBoxGeometry(1.9,0.9,0.1,2,0.02),'#6a4c38',0.01);dk.position.set(0,0.48,1.15);OFF.add(dk);
+ const mon=M(new RoundedBoxGeometry(0.7,0.42,0.04,2,0.02),'#1e1e26',0.008);mon.position.set(-0.55,1.35,0.55);mon.rotation.y=0.5;OFF.add(mon);
+ const mug=C.makeMug('#e5484d');mug.position.set(0.6,1.05,0.7);OFF.add(mug);
+ const win=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.2),new THREE.MeshBasicMaterial({color:'#bfe0ff'}));win.position.set(1.4,2.1,-1.58);OFF.add(win);
+ for(let i=0;i<3;i++){const b=M(new THREE.BoxGeometry(0.06,1.2,0.02),'#f2f2f2',0);b.position.set(0.85+i*0.55,2.1,-1.56);OFF.add(b);}
+ const sh=M(new THREE.BoxGeometry(1.4,0.06,0.3),'#7a5a44',0.006);sh.position.set(-1.6,2.2,-1.45);OFF.add(sh);
+ for(let i=0;i<6;i++){const b=M(new THREE.BoxGeometry(0.1,0.3,0.22),['#e86a7b','#6aa7e8','#f5c542','#7fbf8e'][i%4],0.004);b.position.set(-2.1+i*0.15,2.38,-1.45);OFF.add(b);}
+ const ol_=new THREE.PointLight('#fff4e0',1.5,8,1.5);ol_.position.set(0.5,3,2);OFF.add(ol_);}
+
+// ---------- HUD ----------
+const HUD=new THREE.Scene();const AR=W/H;const hcam=new THREE.OrthographicCamera(-AR,AR,1,-1,0,10);hcam.position.z=5;
+function wordTex(txt,fill,stroke,size=300,w=1024,h=420){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  g.font=`900 ${size}px "Inter Display", Inter, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.fillStyle='rgba(20,10,40,.35)';g.fillText(txt,w/2+10,h/2+16);g.strokeStyle=stroke;g.lineWidth=46;g.strokeText(txt,w/2,h/2);g.fillStyle=fill;g.fillText(txt,w/2,h/2);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const plane=(map,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,depthTest:false}));m.visible=false;HUD.add(m);return m;};
+const NOT=wordTex('NO','#ff4d5e','#2b1d4e');const NOS=[];for(let i=0;i<5;i++){const t=NOT.clone();t.needsUpdate=true;t.repeat.set(0.2,1);t.offset.set(i*0.2,0);NOS.push(plane(t,1.4*0.2,0.575));}
+const YEST=wordTex('YES!','#ffd23f','#2b1d4e');const YES=plane(YEST,1.4,0.575);YES.renderOrder=3;
+const burstT=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.translate(256,256);g.fillStyle='#fff6c2';g.strokeStyle='#2b1d4e';g.lineWidth=10;
+  g.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?150:240;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const BURST=plane(burstT,1.3,1.3);BURST.renderOrder=2;
+const fadeM=new THREE.Mesh(new THREE.PlaneGeometry(10,4),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:0,depthTest:false}));HUD.add(fadeM);
+const popK=(t,t0,hold)=>{if(t<t0)return 0;if(t>t0+hold)return Math.max(0,1-(t-t0-hold)/0.15);const u=Math.min(1,(t-t0)/0.3),c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);};
+
+// ---------- post: bokeh, bloom, output, colour grade ----------
+const comp=new EffectComposer(R);comp.setSize(W,H);
+comp.addPass(new RenderPass(S,cam));
+const bokeh=new BokehPass(S,cam,{focus:3,aperture:0.004,maxblur:0.01});comp.addPass(bokeh);
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.2,0.5,0.92));
+comp.addPass(new OutputPass());
+const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},tint:{value:V(1,1,1)},sat:{value:1},con:{value:1},vig:{value:0.3},lift:{value:V(0,0,0)},flash:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform vec3 tint,lift;uniform float sat,con,vig,flash;varying vec2 vUv;
+  void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;c=c*tint+lift;
+  vec2 d=vUv-.5;c*=1.-vig*dot(d,d)*1.6;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`});
+comp.addPass(grade);
+const GRADES={morning:{tint:[1.05,1.0,0.94],sat:1.22,con:1.12,vig:0.32,lift:[0.01,0,0.02]},kitchen:{tint:[1.02,1.02,0.97],sat:1.2,con:1.1,vig:0.28,lift:[0,0,0]},
+  office:{tint:[0.95,1.0,1.06],sat:1.0,con:1.12,vig:0.36,lift:[0,0.005,0.02]},insert:{tint:[1.03,1.0,0.97],sat:1.2,con:1.12,vig:0.42,lift:[0,0,0]}};
+function setGrade(n){const g=GRADES[n];grade.uniforms.tint.value.set(...g.tint);grade.uniforms.sat.value=g.sat;grade.uniforms.con.value=g.con;grade.uniforms.vig.value=g.vig;grade.uniforms.lift.value.set(...g.lift);}
+
+// ---------- acting helpers ----------
+const env=(L,t)=>{const l=TL[L];if(!l||t<l.s||t>l.e)return 0;return l.env[Math.floor((t-l.s)*15)]||0;};
+function rest(ch){ch.visible=true;ch.rotation.set(0,0,0);ch.position.set(0,0,0);ch.head.rotation.set(0,0,0);ch.head.scale.setScalar(1);ch.torso.rotation.set(0,0,0);ch.torso.position.y=ch.baseY;
+  ch.armL.rotation.set(0.05,0,-0.12);ch.armR.rotation.set(0.05,0,0.12);ch.armL.el.rotation.set(-0.25,0,0);ch.armR.el.rotation.set(-0.25,0,0);
+  for(const h of[ch.armL.hand,ch.armR.hand]){h.rotation.set(0,0,0);h.fing.forEach(f=>f.rotation.x=0);}
+  ch.legs.forEach(l=>{l.visible=true;l.rotation.set(0,0,0);l.knee.rotation.set(0,0,0);});if(ch.longB)ch.longB.rotation.set(0,0,0);}
+const POSE={rest:[[0.05,0,-0.12],-0.25,[0.05,0,0.12],-0.25],
+  phone:[[-0.55,0,-0.38],-1.55,[-0.55,0,0.38],-1.55],
+  phoneR:[[0.05,0,-0.12],-0.3,[-0.5,0,0.2],-1.7],
+  ear:[[0.05,0,-0.12],-0.3,[-0.2,0,0.55],-2.55],
+  cheeks:[[-1.25,0,-0.35],-1.95,[-1.25,0,0.35],-1.95],
+  mouth:[[0.05,0,-0.12],-0.3,[-0.6,0,0.15],-2.3],
+  chest:[[0.05,0,-0.12],-0.3,[-0.35,0,0.45],-1.95],
+  stretch:[[0.1,0,-2.7],-0.3,[0.1,0,2.7],-0.3],
+  shrug:[[0.2,0,-0.6],-1.3,[0.2,0,0.6],-1.3],
+  flop:[[0.0,0,-1.3],-0.2,[0.0,0,1.3],-0.2]};
+function pose(ch,name,k=1,from='rest'){const A=POSE[from],B=POSE[name];
+  ch.armL.rotation.set(...A[0].map((v,i)=>lerp(v,B[0][i],k)));ch.armL.el.rotation.x=lerp(A[1],B[1],k);
+  ch.armR.rotation.set(...A[2].map((v,i)=>lerp(v,B[2][i],k)));ch.armR.el.rotation.x=lerp(A[3],B[3],k);}
+// talking: mouth from envelope + small head/arm beats
+function act(ch,L,t,ex,seed=0){const e=env(L,t);const m=ch===speaker(L)?C.talkMouth(e,t,ex.m):ex.m;
+  const bl=((t+seed)%3.3)>3.18&&!['happy','blink','wince'].includes(ex.e);ch.setExpr({e:bl?'blink':ex.e,m,x:ex.x,b:ex.b,lk:ex.lk});
+  if(ch===speaker(L)&&e>0.02){ch.head.rotation.x+=Math.sin(t*5.3)*0.03;ch.head.rotation.z+=Math.sin(t*3.1)*0.025;}}
+const WHO={M:mia,J:jess,B:grant};const speaker=L=>TL[L]&&TL[L].kind==='say'?WHO[TL[L].who]:null;
+const hp=ch=>{const v=new THREE.Vector3();ch.head.getWorldPosition(v);return v;};
+let CP=V(0,1,3),CL=V(0,1,0),CF=40,FOC=3,ROLL=0,AP=0.004;
+const lookFrom=(target,dir,dist)=>target.clone().add(dir.clone().normalize().multiplyScalar(dist));
+function camShot(u,p0,p1,l0,l1,f0,f1,roll=0){const k=camE(u);CP=p0.clone().lerp(p1,k);CL=l0.clone().lerp(l1,k);CF=lerp(f0,f1,k);FOC=CP.distanceTo(CL);ROLL=roll;}
+// face close-up: camera in front of head (world dir), pushing from d0 to d1
+function faceCam(u,ch,dir,d0,d1,f=30,dy=0,roll=0){d0*=1.6;d1*=1.6;const h=hp(ch).add(V(0,dy,0));camShot(u,lookFrom(h,dir,d0),lookFrom(h,dir,d1),h,h,f,f,roll);}
+
+// ---------- states used by many shots ----------
+function miaInBed(t){rest(mia);mia.position.set(-0.6,0.42,-2.75);mia.torso.position.y=0.45+Math.sin(t*2.2)*0.008;mia.legs.forEach(l=>l.visible=false);}
+function miaAsleep(t){rest(mia);mia.rotation.x=-Math.PI/2;mia.position.set(-0.6,0.86,-1.1);mia.legs.forEach(l=>l.visible=false);mia.head.rotation.z=0.25;
+  mia.torso.position.y=mia.baseY+Math.sin(t*1.4)*0.01;blanket.visible=true;blanket.position.set(-0.6,0.85,-2.05);blanket.scale.set(1,1+Math.sin(t*1.4)*0.03,1);}
+function phoneInHand(){mia.armR.hand.add(phone);phone.position.set(0.05,-0.2,0.06);phone.rotation.set(-1.25,0,0.1);}
+const lockN=(n)=>{const all=[{from:'Jess',text:'Hey! Can you do the dishes this week?',c:'#7fbf8e'},{from:'Mr. Grant',text:'Mia, quick favor...',c:'#4a5568'},{from:'Mom',text:'Sweetheart, can you come home Sunday?',c:'#e86a7b'},{from:'Book club',text:'Can you host this month?',c:'#3fa7d6'}];
+  return {app:'lock',clock:'7:00',date:'Saturday, March 14',time:'7:00',bat:80,notifs:all.slice(0,Math.min(4,n)).reverse(),count:n>1?String(n):''};};
+// insert shot: hands holding the phone close to camera, room blurred behind
+function phoneInsert(t,u,st,o={}){const P=o.pos||V(-0.6,1.25,-1.6);iphone.visible=true;iphone.position.copy(P);iphone.rotation.set(-0.35,o.ry||0.12,0);iphone.draw(st);
+  ihands.forEach((h,i)=>{h.visible=false;const sd=i?1:-1;const off=V(sd*0.09,-0.1,-0.03).applyEuler(iphone.rotation);h.position.copy(P).add(off);h.rotation.set(-0.35,o.ry||0.12,sd*0.35);});
+  ihands[0].fing.forEach(f=>f.rotation.x=-0.2);ihands[1].thumb.rotation.z=0.9+(o.tap?Math.max(0,Math.sin(t*14))*0.5:0);
+  const n=V(0,0,1).applyEuler(iphone.rotation);const c=P.clone().add(V(0,0.01,0));
+  camShot(u,lookFrom(c,n,o.d0||0.66),lookFrom(c,n,o.d1||0.57),c,c,32,32,o.roll||0.05);AP=0.012;}
+
+// ---------- shot list (start time, function) ----------
+const T=i=>TL[i].s, E=i=>TL[i].e;
+const SH=[];const sh=(t0,f,g='morning',room='bedroom')=>SH.push({t0,f,g,room});
+// L0: asleep, top-down push
+sh(0,(t,u)=>{miaAsleep(t);mia.setExpr({e:'blink',m:'small'});const h=hp(mia);camShot(u,h.clone().add(V(0.15,2.4,0.55)),h.clone().add(V(0.1,1.7,0.35)),h.clone().add(V(0,0,0.2)),h.clone().add(V(0,0,0.15)),40,38,0.06);AP=0.002;});
+// eyes snap open
+sh(1.55,(t,u)=>{miaAsleep(t);const k=t-1.55;mia.setExpr({e:k<0.45?'blink':k<0.6?'half':'wide',m:k<0.6?'small':'o'});const h=hp(mia);
+  camShot(u,h.clone().add(V(0.08,1.65,0.15)),h.clone().add(V(0.05,1.4,0.1)),h,h,30,28,-0.04);});
+// L1: sitting up, NO appears then breaks on "Gone"
+sh(3.1,(t,u)=>{miaInBed(t);act(mia,1,t,{e:'worried',m:'small',lk:-0.3});pose(mia,'shrug',ss((t-3.3)/0.4)*0.5);
+  const h=hp(mia);camShot(u,h.clone().add(V(0.5,-0.25,2.3)),h.clone().add(V(0.4,-0.2,1.95)),h.clone().add(V(0,0.15,0)),h.clone().add(V(0,0.12,0)),36,36,0.03);
+  const k=popK(t,3.25,3.0);const br=clamp((t-4.2)/0.55,0,1);
+  NOS.forEach((p,i)=>{p.visible=k>0;p.scale.setScalar((k||0.001)*0.8);const x=(-0.56+i*0.28)*k;p.position.set(x*0.8+(i-2)*br*0.25,0.74-br*br*(1.2+i*0.25),0);p.rotation.z=br*(i-2)*0.5;p.material.opacity=1-ss((br-0.6)/0.4);});});
+// L2: face, tries to say it
+sh(4.7,(t,u)=>{miaInBed(t);mia.setExpr({e:'squint',m:t<5.25?'flat':'o',b:'angry'});mia.head.rotation.x=-0.05;
+  faceCam(u,mia,V(0.15,0,1),1.5,1.25,30,-0.04);});
+// L3: YES comes out
+sh(5.75,(t,u)=>{miaInBed(t);const k=t-5.75;mia.setExpr({e:k<0.25?'squint':'panic',m:k<0.25?'o':'grin',x:k>0.5?'sweat':''});pose(mia,'cheeks',ss((k-0.55)/0.3),'rest');
+  mia.head.position.x=Math.sin(t*40)*0.006*(k>0.3);faceCam(u,mia,V(-0.1,0.02,1),1.45,1.05,32,-0.06,-0.03);
+  const y=popK(t,5.95,0.9);YES.visible=y>0;YES.scale.setScalar(y||0.001);YES.position.set(1.05,0.55,0);YES.rotation.z=-0.12;BURST.visible=y>0;BURST.scale.setScalar((y||0.001)*1.05);BURST.position.set(1.05,0.55,0);BURST.rotation.z=t*0.6;});
+// L4: phone on nightstand buzzing
+sh(6.95,(t,u)=>{miaInBed(t);phone.visible=true;S.add(phone);const k=t-7.2;const n=k<0.95?1:k<1.75?2:clamp(Math.floor(2+(k-1.75)*16),2,17);
+  phone.draw(lockN(n));const buzz=[0.0,0.9,1.65,2.0,2.25,2.5].some(b=>k>b&&k<b+0.18);phone.position.set(-2.02+(buzz?Math.sin(t*90)*0.008:0),0.618,-2.92);phone.rotation.set(-Math.PI/2,0,0.3+(buzz?Math.sin(t*70)*0.03:0));
+  clock.draw('7:00');const c=V(-1.95,0.63,-2.9);camShot(u,c.clone().add(V(0.35,0.42,0.75)),c.clone().add(V(0.25,0.32,0.55)),c,c,32,30,0.04);AP=0.01;},'insert');
+sh(8.5,(t,u)=>{miaInBed(t);const k=t-7.2;const n=clamp(Math.floor(2+(k-1.75)*16),2,17);phone.visible=true;S.add(phone);phone.draw(lockN(n));
+  phone.position.set(-2.02,0.618,-2.92);phone.rotation.set(-Math.PI/2,0,0.3);const c=V(-2.02,0.63,-2.92);camShot(u,c.clone().add(V(0.02,0.55,0.03)),c.clone().add(V(0.02,0.4,0.02)),c,c,34,34,0.3+Math.sin(t*60)*0.004*(n<17));AP=0.006;},'insert');
+// L5: Mia reads the phone, tired
+sh(10.0,(t,u)=>{miaInBed(t);phoneInHand();phone.visible=true;phone.draw(lockN(17));pose(mia,'phoneR');act(mia,5,t,{e:'tired',m:'flat',lk:0.2});mia.head.rotation.x=0.12;
+  const h=hp(mia);camShot(u,h.clone().add(V(-0.55,0.05,1.6)),h.clone().add(V(-0.45,0.02,1.3)),h.clone().add(V(0,-0.12,0)),h.clone().add(V(0,-0.1,0)),34,34,-0.02);});
+sh(11.45,(t,u)=>{miaInBed(t);clock.draw('7:00',1);const c=clock.position.clone();const bob=Math.sin(t*12)*0.004;camShot(u,c.clone().add(V(0.18,0.06+bob,0.9)),c.clone().add(V(0.12,0.04,0.7)),c,c,32,30,-0.05);AP=0.008;},'insert');
+// L6: Jess's chat opens
+sh(12.6,(t,u)=>{miaInBed(t);const k=t-12.6;phoneInsert(t,u,{name:'Jess',c:'#7fbf8e',sub:'roommate',time:'7:01',bat:79,msgs:[{from:'them',text:'did u eat my yogurt'},{from:'me',text:'...maybe'}],typing:k>0.4},{tap:k<0.4});},'insert');
+// L7: Jess in the kitchen, voice note
+sh(14.6,(t,u)=>{rest(jess);jess.position.set(10.4,0,-2.3);pose(jess,'phoneR');act(jess,7,t,{e:'happy',m:'sm'},0.4);jess.head.rotation.y=0.1;
+  const h=hp(jess);camShot(u,h.clone().add(V(0.6,-0.15,2.6)),h.clone().add(V(0.5,-0.1,2.1)),h.clone().add(V(0,-0.25,0)),h.clone().add(V(0,-0.2,0)),36,34,0.02);},'kitchen','kitchen');
+sh(16.75,(t,u)=>{rest(jess);jess.position.set(10.4,0,-2.3);plates.layout(Math.sin(t*9)*1.2);const c=plates.position.clone().add(V(0,0.25,0));
+  camShot(u,c.clone().add(V(-0.25,-0.05,1.05)),c.clone().add(V(-0.2,0.25,0.95)),c.clone().add(V(0,-0.05,0)),c.clone().add(V(0,0.3,0)),34,34,0.05);AP=0.008;},'kitchen','kitchen');
+sh(17.75,(t,u)=>{rest(jess);plates.layout(0);jess.position.set(10.4,0,-2.3);pose(jess,'phoneR');act(jess,7,t,{e:'happy',m:'sm',x:'blush'},0.4);jess.head.rotation.z=0.12;
+  faceCam(u,jess,V(0.15,0,1),1.45,1.2,30,-0.04,0.03);},'kitchen','kitchen');
+// L8: Mia's inner NO
+sh(19.0,(t,u)=>{miaInBed(t);phoneInHand();phone.visible=true;phone.draw({name:'Jess',c:'#7fbf8e',time:'7:02',bat:79,msgs:[{from:'them',text:'Hey! Can you do the dishes this week? Like... all of them?'}]});
+  pose(mia,'phoneR');mia.setExpr({e:'half',m:'flat',b:'flat'});faceCam(u,mia,V(0.25,0,1),1.55,1.3,30,-0.05);});
+sh(20.95,(t,u)=>{miaInBed(t);mia.setExpr({e:'squint',m:'sm',b:'angry'});pose(mia,'chest',ss((t-21.0)/0.35));mia.torso.rotation.x=-0.06;
+  const h=hp(mia);camShot(u,h.clone().add(V(0.35,-0.75,1.45)),h.clone().add(V(0.3,-0.7,1.25)),h.clone().add(V(0,0.05,0)),h.clone().add(V(0,0.05,0)),38,38,-0.06);});
+// L9: opens mouth
+sh(23.15,(t,u)=>{miaInBed(t);const k=t-23.15;mia.setExpr({e:'squint',m:k<0.8?'flat':'o',b:'angry'});mia.torso.rotation.x=-0.04*ss(k/1.2);
+  faceCam(u,mia,V(0,-0.05,1),1.2,0.85,30,-0.12);});
+// L10: "Yes! Of course!"
+sh(24.75,(t,u)=>{miaInBed(t);const e=env(10,t);mia.setExpr({e:'panic',m:e>0.03?(Math.floor(t*12)%3?'yes':'grin'):'grin',x:'sweat'});pose(mia,'shrug',0.6);
+  mia.head.position.x=Math.sin(t*38)*0.005;faceCam(u,mia,V(0.12,0,1),1.25,0.95,32,-0.05,0.04);
+  const y=popK(t,24.9,1.25);YES.visible=y>0;YES.scale.setScalar((y||0.001)*1.15);YES.position.set(-1.05,0.55,0);YES.rotation.z=0.1;BURST.visible=y>0;BURST.scale.setScalar((y||0.001)*1.2);BURST.position.set(-1.05,0.55,0);BURST.rotation.z=-t*0.6;});
+// L11: "Why did I say yes?!"
+sh(26.55,(t,u)=>{miaInBed(t);act(mia,11,t,{e:'panic',m:'wavy',x:'sweat'});pose(mia,'cheeks',ss((t-26.6)/0.3));mia.head.scale.set(1,1+Math.sin(t*20)*0.01,1);
+  const h=hp(mia);camShot(u,h.clone().add(V(-0.35,0.1,1.9)),h.clone().add(V(-0.3,0.08,1.6)),h.clone().add(V(0,-0.1,0)),h.clone().add(V(0,-0.08,0)),36,36,0.07);});
+// L12: sent bubble, then flops back
+sh(28.6,(t,u)=>{miaInBed(t);const k=t-28.6;phoneInsert(t,u,{name:'Jess',c:'#7fbf8e',time:'7:03',bat:78,msgs:[{from:'them',text:'did u eat my yogurt'},{from:'me',text:'...maybe'},{from:'them',text:'Hey! Can you do the dishes this week? Like... all of them?'},{from:'me',text:'Yes! Of course!'},...(k>0.9?[{from:'them',text:"YAY!! You're the best!!"}]:[])]},{d0:0.55,d1:0.45});},'insert');
+sh(30.55,(t,u)=>{const k=t-30.55;if(k<0.55){miaInBed(t);mia.setExpr({e:'half',m:'flat'});mia.torso.rotation.x=-ss(k/0.55)*0.9;}else{miaAsleep(t);blanket.visible=false;mia.setExpr({e:'calm',m:'sm'});pose(mia,'flop');}
+  const h=V(-0.6,1.0,-2.6);camShot(u,h.clone().add(V(0.2,2.3,1.1)),h.clone().add(V(0.25,2.9,1.4)),h,h.clone().add(V(0,0,0.2)),40,40,0.08);AP=0.002;});
+// L13: phone again, Mr. Grant
+sh(32.95,(t,u)=>{const k=t-32.95;const bz=(k<0.3||(k>0.45&&k<0.75));
+  phone.visible=true;S.add(phone);phone.position.set(-0.35+(bz?Math.sin(t*90)*0.006:0),0.805,-1.85);phone.rotation.set(-Math.PI/2,0,-0.4);phone.draw({...lockN(18),notifs:[{from:'Mr. Grant',text:'Mia, quick favor...',c:'#4a5568'}],count:'18',clock:'7:03',time:'7:03'});
+  const c=phone.position.clone();camShot(u,c.clone().add(V(0.12,0.62,0.12)),c.clone().add(V(0.08,0.46,0.08)),c,c,34,34,-0.06);AP=0.01;},'insert');
+sh(34.55,(t,u)=>{miaInBed(t);phoneInsert(t,u,{name:'Mr. Grant',c:'#4a5568',sub:'Boss',time:'7:03',bat:78,msgs:[{from:'them',text:'Great job on the report.'},{from:'me',text:'Thank you!!'}],typing:true},{ry:-0.1});},'insert');
+// L14: Grant in his office
+const gOff=()=>{rest(grant);grant.position.set(40,0,-0.1);grant.rotation.y=0.15;pose(grant,'ear');};
+sh(35.9,(t,u)=>{gOff();act(grant,14,t,{e:'half',m:'flat'},0.2);const h=hp(grant);
+  camShot(u,h.clone().add(V(-0.5,-0.2,2.5)),h.clone().add(V(-0.4,-0.15,2.05)),h.clone().add(V(0,-0.2,0)),h.clone().add(V(0,-0.18,0)),36,36,-0.02);},'office','office');
+sh(37.6,(t,u)=>{miaInBed(t);const fill=t<38.35?[]:t<39.0?[5]:[5,6];cal.draw(fill.join(','),0);const c=cal.position.clone();
+  camShot(u,c.clone().add(V(-1.45,0.05,0.15)),c.clone().add(V(-1.2,0,0.1)),c,c,36,36,0.03);AP=0.006;},'insert');
+sh(39.2,(t,u)=>{gOff();act(grant,14,t,{e:'calm',m:'sm'},0.2);faceCam(u,grant,V(-0.2,0,1),1.5,1.25,30,-0.05,-0.02);},'office','office');
+// L15: "Yes, absolutely!"
+sh(40.55,(t,u)=>{miaInBed(t);phoneInHand();phone.visible=true;phone.draw({name:'Mr. Grant',c:'#4a5568',time:'7:04',bat:77,msgs:[{from:'them',text:'Can you work this Saturday? And Sunday?'}]});pose(mia,'phoneR');
+  const e=env(15,t);const k=t-40.55;mia.setExpr({e:k<0.25?'half':'panic',m:k<0.25?'flat':(e>0.03?(Math.floor(t*12)%3?'yes':'grin'):'grin'),x:'sweat'});mia.head.position.x=Math.sin(t*38)*0.005;
+  faceCam(u,mia,V(-0.15,0.02,1),1.35,1.0,32,-0.05,-0.04);
+  const y=popK(t,40.8,1.5);YES.visible=y>0;YES.scale.setScalar((y||0.001)*1.25);YES.position.set(1.0,0.55,0);YES.rotation.z=-0.1;BURST.visible=y>0;BURST.scale.setScalar((y||0.001)*1.3);BURST.position.set(1.0,0.55,0);BURST.rotation.z=t*0.6;});
+// L16: weekend died; 7:04
+sh(43.0,(t,u)=>{miaInBed(t);cal.draw('5,6',t>43.9?1:0);cal.drops.forEach((d,i)=>{const ph=((t-43.9)*0.9+i/6)%1;d.visible=t>43.9;d.position.set((i%2?0.16:-0.16)*0.95,-0.32-ph*0.6,0.03);});
+  const c=cal.position.clone();camShot(u,c.clone().add(V(-1.6,0.0,-0.12)),c.clone().add(V(-1.3,-0.05,-0.08)),c.clone().add(V(0,-0.05,0)),c.clone().add(V(0,-0.1,0)),38,36,-0.04);AP=0.006;},'insert');
+sh(44.85,(t,u)=>{miaInBed(t);clock.draw('7:04',1);mia.setExpr({e:'tired',m:'frown'});const c=clock.position.clone();
+  camShot(u,c.clone().add(V(-0.1,0.05,0.85)),c.clone().add(V(-0.05,0.03,0.65)),c,c,30,28,0.05);AP=0.008;},'insert');
+const END=46.6;window.DUR=END;
+
+// ---------- frame ----------
+window.frame=(t)=>{
+  CAST.forEach(c=>{rest(c);c.visible=false;});blanket.visible=false;phone.visible=false;iphone.visible=false;ihands.forEach(h=>h.visible=false);
+  cal.drops.forEach(d=>d.visible=false);cal.draw('',0);plates.layout(0);clock.draw('7:00');
+  [YES,BURST,...NOS].forEach(p=>p.visible=false);
+  AP=0.004;
+  FL.forEach((b,i)=>b.material.color.setHSL([0.13,0.95,0.58][i%3],0.9,0.72+Math.sin(t*2+i*1.3)*0.12));
+  dust.rotation.y=t*0.01;rays.forEach((r,i)=>r.material.opacity=0.28+Math.sin(t*0.8+i)*0.07);
+  let k=0;while(k<SH.length-1&&t>=SH[k+1].t0)k++;const s=SH[k];const t1=k<SH.length-1?SH[k+1].t0:END;const u=(t-s.t0)/(t1-s.t0);
+  HOME.setRoom(s.room==='office'?'living':s.room);setGrade(s.g);
+  // characters that are not in the shot stay hidden; shot functions make their own visible
+  CAST.forEach(c=>c.visible=false);
+  const vis=new Set();const _rest=rest;
+  s.f(t,u);
+  // a character is visible when the shot touched it (rest() sets visible=true)
+  let f=0;if(t<0.3)f=1-t/0.3;if(t>END-0.45)f=Math.max(f,(t-(END-0.45))/0.45);fadeM.material.opacity=f;
+  cam.position.copy(CP);cam.fov=CF;cam.up.set(0,1,0);cam.lookAt(CL);cam.rotateZ(ROLL);cam.updateProjectionMatrix();
+  bokeh.uniforms.focus.value=FOC;bokeh.uniforms.aperture.value=AP;bokeh.uniforms.aspect.value=W/H;
+  comp.render();R.autoClear=false;R.render(HUD,hcam);R.autoClear=true;};
+window.SH=SH;window.dbg=()=>{const v=iphone.position.clone().project(cam);return [v.x,v.y,cam.position.toArray(),iphone.position.toArray(),CL.toArray()];};window.ready=true;
+</script></body></html>

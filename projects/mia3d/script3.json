@@ -1,0 +1,534 @@
+[
+[
+"N",
+"narr",
+"What if tomorrow morning... you woke up, and the word NO was gone?",
+0.15,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Not forgotten. Gone.",
+0.1,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Every time you try to say it...",
+0.1,
+"bedroom"
+],
+[
+"N",
+"narr",
+"...YES comes out instead.",
+0.35,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Your phone buzzes. Once. Twice. Seventeen times.",
+0.1,
+"bedroom"
+],
+[
+"M",
+"think",
+"Seventeen? It's seven in the morning.",
+0.12,
+"bedroom"
+],
+[
+"N",
+"narr",
+"The first message is from your roommate, Jess.",
+0.1,
+"bedroom"
+],
+[
+"J",
+"say",
+"Hey! Can you do the dishes this week? Like... all of them?",
+0.15,
+"bedroom"
+],
+[
+"M",
+"think",
+"No. Absolutely not. I did them all last week.",
+0.12,
+"bedroom"
+],
+[
+"N",
+"narr",
+"You open your mouth to say it.",
+0.2,
+"bedroom"
+],
+[
+"M",
+"say",
+"Yes! Of course!",
+0.25,
+"bedroom"
+],
+[
+"M",
+"think",
+"Why did I say yes?!",
+0.12,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Relax. It's just dishes. What's the worst that could happen?",
+0.4,
+"bedroom"
+],
+[
+"N",
+"narr",
+"The next message is from your boss, Mr. Grant.",
+0.1,
+"bedroom"
+],
+[
+"B",
+"say",
+"Mia, quick favor. Can you work this Saturday? And Sunday? We're a little short.",
+0.15,
+"bedroom"
+],
+[
+"M",
+"say",
+"Yes, absolutely!",
+0.25,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Your weekend just died. And it's only seven oh four.",
+0.25,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Message three. Your mom.",
+0.1,
+"bedroom"
+],
+[
+"MOM",
+"say",
+"Sweetheart, can you come home Sunday? Also, your cousin's wedding. You're in all the photos.",
+0.15,
+"bedroom"
+],
+[
+"M",
+"say",
+"Yes, Mom! Love it!",
+0.2,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Look at your calendar. It's crying.",
+0.2,
+"bedroom"
+],
+[
+"N",
+"narr",
+"And you haven't even gotten out of bed.",
+0.5,
+"bedroom"
+],
+[
+"N",
+"narr",
+"You stumble into the kitchen. Jess is waiting. Next to a mountain of plates.",
+0.1,
+"kitchen"
+],
+[
+"J",
+"say",
+"You're a lifesaver! Also, can I borrow your car tonight? And your jacket? And your last coffee pod?",
+0.15,
+"kitchen"
+],
+[
+"M",
+"say",
+"Yes. Yes. And... yes.",
+0.2,
+"kitchen"
+],
+[
+"N",
+"narr",
+"Jess smiles. You smile. Your eyeballs scream.",
+0.2,
+"kitchen"
+],
+[
+"N",
+"narr",
+"The car keys are already in her hand. The jacket is already on her back.",
+0.1,
+"kitchen"
+],
+[
+"N",
+"narr",
+"It's eight fifteen.",
+0.3,
+"kitchen"
+],
+[
+"M",
+"think",
+"I can do this. Everybody does favors.",
+0.12,
+"kitchen"
+],
+[
+"N",
+"narr",
+"True. Favors are lovely.",
+0.1,
+"kitchen"
+],
+[
+"N",
+"narr",
+"But there's a difference between helping someone...",
+0.1,
+"kitchen"
+],
+[
+"N",
+"narr",
+"...and being the person nobody ever has to ask twice.",
+0.5,
+"kitchen"
+],
+[
+"N",
+"narr",
+"Ding dong. Your friend, Tara. With a suitcase.",
+0.1,
+"hallway"
+],
+[
+"T",
+"say",
+"Hi! My landlord kicked me out. Can I stay with you? Two weeks. Maybe three. Maybe until spring?",
+0.15,
+"hallway"
+],
+[
+"M",
+"say",
+"Yes! Come in!",
+0.25,
+"hallway"
+],
+[
+"N",
+"narr",
+"Tara walks in. Followed by a second suitcase. Followed by a cat.",
+0.15,
+"hallway"
+],
+[
+"N",
+"narr",
+"You don't own a cat. Now you own a cat.",
+0.4,
+"hallway"
+],
+[
+"N",
+"narr",
+"By noon, you've said yes eleven times.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"You're hosting a dinner for someone you barely know.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"You're babysitting the neighbor's nephew.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"You're helping a coworker move. On Tuesday. At six in the morning.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"You're organizing the office gift exchange. Alone.",
+0.15,
+"living"
+],
+[
+"N",
+"narr",
+"Your phone is at nine percent. So is your soul.",
+0.3,
+"living"
+],
+[
+"M",
+"think",
+"I'm fine. It's fine. Everything is fine.",
+0.12,
+"living"
+],
+[
+"N",
+"narr",
+"It is not fine.",
+0.5,
+"living"
+],
+[
+"N",
+"narr",
+"Around seven, the door opens. Jess walks in. With forty people.",
+0.1,
+"living"
+],
+[
+"J",
+"say",
+"Surprise! I told everyone you'd host my birthday party tonight!",
+0.15,
+"living"
+],
+[
+"M",
+"say",
+"Yes... of course...",
+0.25,
+"living"
+],
+[
+"N",
+"narr",
+"Your living room has never been this crowded.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"Someone is dancing on your coffee table. Someone else is eating your houseplant.",
+0.15,
+"living"
+],
+[
+"N",
+"narr",
+"Everyone tells you, thank you, you're the best.",
+0.1,
+"living"
+],
+[
+"N",
+"narr",
+"Nobody asks how you are.",
+0.4,
+"living"
+],
+[
+"N",
+"narr",
+"At eleven, you lock yourself in the bathroom.",
+0.1,
+"bathroom"
+],
+[
+"N",
+"narr",
+"The music thumps through the wall. Your phone buzzes. Twenty-three new messages.",
+0.15,
+"bathroom"
+],
+[
+"N",
+"narr",
+"You look at yourself in the mirror.",
+0.1,
+"bathroom"
+],
+[
+"N",
+"narr",
+"And you notice something strange.",
+0.3,
+"bathroom"
+],
+[
+"N",
+"narr",
+"Everyone you said yes to today is happy.",
+0.15,
+"bathroom"
+],
+[
+"N",
+"narr",
+"The only person nobody asked how she feels... is you.",
+0.5,
+"bathroom"
+],
+[
+"N",
+"narr",
+"Your phone buzzes one more time.",
+0.1,
+"bathroom"
+],
+[
+"M",
+"say",
+"Mia, can you take care of yourself tonight?",
+0.2,
+"bathroom"
+],
+[
+"N",
+"narr",
+"It's from you. A note you wrote months ago and forgot.",
+0.15,
+"bathroom"
+],
+[
+"N",
+"narr",
+"And for the first time all day, your mouth opens... and the word that comes out is exactly the one you mean.",
+0.15,
+"bathroom"
+],
+[
+"M",
+"say",
+"Yes.",
+0.6,
+"bathroom"
+],
+[
+"N",
+"narr",
+"Midnight. The spell breaks.",
+0.4,
+"bathroom"
+],
+[
+"N",
+"narr",
+"The next morning, your phone buzzes. Of course it does.",
+0.1,
+"bedroom"
+],
+[
+"J",
+"say",
+"Hey, can you do the dishes again this week?",
+0.15,
+"bedroom"
+],
+[
+"N",
+"narr",
+"You take a deep breath.",
+0.25,
+"bedroom"
+],
+[
+"M",
+"say",
+"No. But I can do Thursday.",
+0.4,
+"bedroom"
+],
+[
+"N",
+"narr",
+"Silence. And then...",
+0.3,
+"bedroom"
+],
+[
+"J",
+"say",
+"Oh! Okay. Sorry, I didn't realize it was too much.",
+0.2,
+"bedroom"
+],
+[
+"N",
+"narr",
+"That's it. No fight. No drama. No disaster.",
+0.2,
+"bedroom"
+],
+[
+"N",
+"narr",
+"The people who truly care about you won't be hurt by your no.",
+0.15,
+"bedroom"
+],
+[
+"N",
+"narr",
+"And the ones who are... were never asking for your help. They were asking for your yes.",
+0.35,
+"bedroom"
+],
+[
+"N",
+"narr",
+"No is a complete sentence. You don't owe anyone a speech, an excuse, or your Saturday.",
+0.2,
+"bedroom"
+],
+[
+"N",
+"narr",
+"And saying yes to yourself isn't selfish. It's how you keep enough of you to share.",
+0.4,
+"bedroom"
+],
+[
+"N",
+"narr",
+"So tell me in the comments. What's one thing you said yes to this week... that you wish you'd said no to?",
+0.6,
+"bedroom"
+]
+]
