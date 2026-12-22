@@ -258,7 +258,7 @@ cut(T(2),'morning','bedroom',{type:'mcu',a:mia,ang:0.2,d:2.2,move:'push'},t=>{sc
 cut(Wd(3,'yes')-0.12,'morning','bedroom',{type:'med',a:mia,ang:-0.25,d:3.0,move:'static'},t=>{scSitUp(t,{e:'panic',m:'grin',x:'sweat'});A.setArm(mia,1,'mouth',bump(t,Wd(3,'comes'),E(3)+1,0.2,0.2));A.setArm(mia,-1,'mouth',bump(t,Wd(3,'comes')+0.1,E(3)+1,0.2,0.2));});
 // ---- phone buzz ----
 cut(T(4),'insert','bedroom',{type:'insert',at:[-1.72,0.63,-2.86],dir:[0.5,0.9,0.6],d:0.75,move:'push',fov:32,roll:0.08},t=>{scSitUp(t,{e:'half',m:'flat'});nsPhone(t,t<Wd(4,'once')?1:t<Wd(4,'twice')?2:t<Wd(4,'seventeen')?3:17);});
-cut(Wd(4,'twice')+0.15,'morning','bedroom',{type:'fixed',p0:[0.1,1.75,-1.2],p1:[0.0,1.7,-1.4],l0:[-1.6,0.8,-2.8],l1:[-1.65,0.75,-2.85],fov:36},t=>{scSitUp(t,{e:'tired',m:'flat'});
+cut(Wd(4,'twice')+0.15,'morning','bedroom',{type:'fixed',p0:[-2.35,1.55,-0.9],p1:[-2.3,1.5,-1.1],l0:[-1.3,0.85,-2.6],l1:[-1.35,0.8,-2.65],fov:40},t=>{scSitUp(t,{e:'tired',m:'flat'});
   const k=bump(t,Wd(4,'twice')+0.2,E(5)+2,0.5,0.3);A.setArm(mia,-1,'point',k*0.8);mia.torso.rotation.y+=0.5*k;mia.torso.rotation.z+=0.15*k;nsPhone(t,t<Wd(4,'seventeen')?3:17);});
 cut(T(5),'morning','bedroom',{type:'med',a:mia,ang:0.4,d:2.9,move:'push'},t=>{miaPhoneBed(t,{e:'squint',m:'flat',b:'angry'},lockSt(17));});
 cut(Wd(5,'seven',false)+0.05,'insert','bedroom',{type:'insert',at:[-2.25,0.72,-3.0],dir:[0.3,0.18,1],d:0.65,move:'push',roll:-0.05},t=>{scSitUp(t,{e:'tired',m:'flat'});clock.position.x=-2.25;clock.rotation.y=0.2;clock.draw('7:00');});
