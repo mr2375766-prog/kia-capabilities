@@ -8,3 +8,4 @@ parts/
 brand/*.png
 vo_lines/
 *.log
+lib3d/

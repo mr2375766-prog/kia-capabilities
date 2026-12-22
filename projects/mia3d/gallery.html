@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0"><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const Q=new URLSearchParams(location.search);const S=200,C=8;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const L=new GLTFLoader();
+window.sheet=async(files)=>{const rows=Math.ceil(files.length/C);R.setSize(S*C,S*rows,false);R.setScissorTest(true);
+ R.setClearColor('#dfe6ee');R.clear();
+ for(let i=0;i<files.length;i++){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight('#fff','#887',2.2));const d=new THREE.DirectionalLight('#fff',2);d.position.set(3,5,4);sc.add(d);
+  try{const g=await L.loadAsync(files[i]);const o=g.scene;sc.add(o);const b=new THREE.Box3().setFromObject(o);const c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length();
+  const cam=new THREE.PerspectiveCamera(30,1,0.01,1000);cam.position.copy(c).add(new THREE.Vector3(0.9,0.7,1.2).multiplyScalar(s*1.25));cam.lookAt(c);
+  const x=(i%C)*S,y=(rows-1-Math.floor(i/C))*S;R.setViewport(x,y,S,S);R.setScissor(x,y,S,S);R.render(sc,cam);}catch(e){console.log('fail',files[i])}}
+ return true};
+window.ready=true;
+</script></body></html>
