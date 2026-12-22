@@ -23,7 +23,7 @@ function jessLeaving(t){const t0=Wd(32,'bye');if(t<t0){jessK(t,{e:'happy',m:'big
   jacket.visible=true;jess.armL.hand.add(keys);keys.visible=true;keys.position.set(0,-0.12,0.05);}
 cut(T(32),'kitchen','kitchen',{type:'two',a:mia,b:jess,d:3.4,move:'arc'},t=>{kitchenBase(t);miaK(t,{e:'panic',m:'grin'});jessLeaving(t);if(t<Wd(32,'bye'))mia.position.x+=0.15;});
 cut(T(33),'kitchen','kitchen',{type:'lead',a:jess,ang:0.3,d:2.6,h:-0.3},t=>{kitchenBase(t);jessLeaving(t);A.lookAt(jess,V(KM[0],2,KM[1]),bump(t,T(33),Wd(33,'you'),0.2,0.3));A.face(jess,t,{e:'happy',m:'big'});});
-cut(Wd(33,'you'),'kitchen','kitchen',{type:'mcu',a:mia,ang:-0.3,d:2.3,move:'push'},t=>{kitchenBase(t);miaK(t,{e:'happy',m:'grin'});});
+cut(Wd(33,'you'),'kitchen','kitchen',{type:'mcu',a:mia,ang:-0.3,d:2.3,move:'push'},t=>{kitchenBase(t);miaK(t,{e:'happy',m:'grin'});sun.intensity*=0.55;});
 cut(Wd(33,'eyeballs'),'kitchen','kitchen',{type:'fixed',p0:[0,0,0],l0:[0,0,0]},t=>{kitchenBase(t);miaK(t,{e:'panic',m:'grin',x:'sweat',lk:0});const h=A.headP(mia);CAM={pos:h.clone().add(V(1.05,0.05,0.05)),look:h.clone().add(V(0,0.05,0)),fov:22,roll:0.04,focus:1.05};});
 cut(T(34),'insert','hallway',{type:'fixed',p0:[4.95,1.75,1.6],p1:[4.92,1.72,1.9],l0:[4.25,1.25,7.2],l1:[4.25,1.25,7.4],fov:40},t=>{A.reset(jess);const sp=[[4.3,2.6],[4.3,7.7]];A.walk(jess,t,sp,T(34)-0.6,1.0);A.life(jess,t,0.4);
   jess.armL.hand.add(keys);keys.visible=true;keys.position.set(0,-0.12,0.05);keys.rotation.z=Math.sin(t*10)*0.5;A.setArm(jess,-1,'carry');jacket.visible=true;A.face(jess,t,{e:'happy',m:'sm'});
