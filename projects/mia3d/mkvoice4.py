@@ -101,9 +101,9 @@ for n,(who,kind,text,pad,room,pace) in ORDER:
         kw=dict(exaggeration=float(np.clip(ex,0.3,1.0)),cfg_weight=cfg,temperature=0.8)
         if who!='N' or NREF!='builtin': kw['audio_prompt_path']=f'vo4_lines/ref_{who}.wav'
         best=None
-        nt=2 if len(tts.split())<4 else 3
+        nt=(2 if len(tts.split())<4 else 3)+(3 if os.environ.get('SEEDOFF') else 0)
         for take in range(nt):
-            torch.manual_seed(1000*n+10*ci+take)
+            torch.manual_seed(1000*n+10*ci+take+int(os.environ.get('SEEDOFF','0')))
             a=trim(m.generate(tts,**kw).squeeze(0).numpy().astype(np.float32))
             sc,acc,note=score(a,ct,who,pace)
             print(f'  {n}.{ci} take{take} {sc:.2f} {note} | {tts}',flush=True)
