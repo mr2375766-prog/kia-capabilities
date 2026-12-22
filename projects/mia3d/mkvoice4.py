@@ -88,7 +88,9 @@ def score(a,text,who,pace):
                 notes.append(f'stress{lift:.1f}')
     return s,acc,' '.join(notes)
 S=json.load(open('script4.json'))
-for n,(who,kind,text,pad,room,pace) in enumerate(S):
+REV=os.environ.get('REV')=='1'
+ORDER=list(enumerate(S))[::-1] if REV else list(enumerate(S))
+for n,(who,kind,text,pad,room,pace) in ORDER:
     f=f'vo4_lines/{n:03d}.wav'
     if os.path.exists(f): continue
     t0=time.time(); parts=[]
@@ -113,6 +115,7 @@ for n,(who,kind,text,pad,room,pace) in enumerate(S):
         parts+= [a, np.zeros(int(g*SR),np.float32)] if kindc!='end' else [a]
     y=np.concatenate(parts); sf.write(f,y,SR)
     print(n,round(time.time()-t0,1),'s',who,pace,round(len(y)/SR,2),text,flush=True)
+if REV or any(not os.path.exists(f'vo4_lines/{k:03d}.wav') for k in range(len(S))): sys.exit(0)
 # assemble with per-line pads; word timings for lip-sync and cutting on phrases
 out=[np.zeros(int(.3*SR),np.float32)]; T=[]; t=.3
 for n,(who,kind,text,pad,room,pace) in enumerate(S):
