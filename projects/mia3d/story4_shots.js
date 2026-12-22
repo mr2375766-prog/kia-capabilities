@@ -65,7 +65,7 @@ const RUN1=[[0.9,-2.0],[2.6,0.6],[3.4,1.3],[4.3,1.3]];
 cut(T(23),'morning','bedroom',{type:'follow',a:mia,d:3.0,side:-0.9,h:0.4},t=>{A.reset(mia);A.walk(mia,t,RUN1,T(23),3.0);A.life(mia,t,0.4);A.face(mia,t,{e:'open',m:'small'});});
 const RUN2=[[3.2,5.1],[2.5,4.85],[1.9,4.6]];
 function miaSink(t,ex,o={}){A.reset(mia);mia.position.set(1.9,0,4.6);mia.rotation.y=-Math.PI/2;A.life(mia,t);A.arms(mia,'hold','hold',0.4);talk(mia,t,ex,o);}
-cut(Wd(23,'mirror')-0.2,'morning','bathroom',{type:'fixed',p0:[0.7,1.8,6.4],p1:[0.8,1.75,6.2],l0:[2.6,1.5,4.9],l1:[2.0,1.6,4.7],fov:40},t=>{A.reset(mia);const w=A.walk(mia,t,RUN2,Wd(23,'mirror')-0.35,2.2);A.life(mia,t,0.5);A.face(mia,t,{e:'open',m:'sm'});});
+cut(Wd(23,'mirror')-0.2,'morning','bathroom',{type:'fixed',p0:[3.2,2.0,6.5],p1:[3.1,1.95,6.4],l0:[2.6,1.5,4.9],l1:[1.9,1.5,4.6],fov:46},t=>{A.reset(mia);const w=A.walk(mia,t,RUN2,Wd(23,'mirror')-0.35,2.2);A.life(mia,t,0.5);A.face(mia,t,{e:'open',m:'sm'});});
 // "camera as the mirror": looking out from the mirror at Mia
 const mirCam=(d=1.25,dx=0,dy=-0.15)=>u=>{const h=A.headP(mia);return {pos:V(0.1,h.y+dy,4.6+dx),look:h.clone().add(V(0,-0.12,0)),fov:lerp(40,37,A.camE(u)),roll:0,focus:h.x-0.12};};
 cut(T(24),'morning','bathroom',mirCam(),t=>{miaSink(t,{e:'calm',m:'sm',b:'flat'});A.setArm(mia,1,'point',bump(t,Wd(24,'two'),E(24)+0.3,0.2,0.3)*0.6);});

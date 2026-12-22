@@ -111,7 +111,7 @@ const ALARM=(()=>{const c=document.createElement('canvas');c.width=c.height=512;
   g.fillStyle='#2b1d4e';g.font='900 90px Inter';g.textAlign='center';g.fillText('!',0,-185);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return plane(t,0.55,0.55);})();
 const TALLY=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=300;const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const p=plane(tex,1.1,0.322);let last=-1;
   p.set=(n)=>{if(n===last)return;last=n;const g=c.getContext('2d');g.clearRect(0,0,1024,300);g.font='900 150px "Inter Display",Inter,sans-serif';g.textAlign='center';g.lineJoin='round';g.strokeStyle='#2b1d4e';g.lineWidth=36;
-    const s='YES ×'+n;g.strokeText(s,512,200);g.fillStyle='#ffd23f';g.fillText(s,512,200);tex.needsUpdate=true;};return p;})();
+    const s='YES \u00d7'+n;g.strokeText(s,512,200);g.fillStyle='#ffd23f';g.fillText(s,512,200);tex.needsUpdate=true;};return p;})();
 const END_T=plane(wordTex('What would YOU say?','#ffffff','#2b1d4e',120,1600,300),1.6,0.3);
 
 // ================= timing helpers =================
@@ -139,7 +139,7 @@ function phoneOff(ph){ph.removeFromParent();S.add(ph);ph.visible=false;}
 const lockSt=(n,clk='7:00')=>{const all=[{from:'Jess',text:'Hey! Can you do the dishes this week?',c:'#7fbf8e'},{from:'Mr. Grant',text:'Mia, quick favor...',c:'#4a5568'},{from:'Mom',text:'Sweetheart, can you come home Sunday?',c:'#e86a7b'},{from:'Book club',text:'Can you host this month?',c:'#3fa7d6'}];
   return {app:'lock',clock:clk,date:'Friday, March 13',time:clk,bat:80,notifs:all.slice(0,Math.min(4,n)).reverse(),count:n>1?String(n):''};};
 // insert shot of a phone screen, held by soft hands, room blurred behind
-function phoneInsert(t,u,st,o={}){const P=o.pos||V(-0.6,1.25,-1.6);iphone.visible=true;iphone.position.copy(P);iphone.rotation.set(-0.35,o.ry||0.12,0);iphone.draw(st);
+function phoneInsert(t,u,st,o={}){if(o.hideMia)mia.visible=false;const P=o.pos||V(-0.6,1.25,-1.6);iphone.visible=true;iphone.position.copy(P);iphone.rotation.set(-0.35,o.ry||0.12,0);iphone.draw(st);
   const n=V(0,0,1).applyEuler(iphone.rotation);const c=P.clone().add(V(0,0.01,0));const k=A.camE(u);
   CAM={pos:c.clone().add(n.clone().multiplyScalar(lerp(o.d0||0.66,o.d1||0.57,k))),look:c,fov:32,roll:o.roll===undefined?0.05:o.roll,focus:0.6,ap:0.012};}
 function buzz(ob,t,t0,len=2.5){if(t>t0&&t<t0+len&&Math.floor((t-t0)*6)%3!==2){ob.position.x+=Math.sin(t*90)*0.006;ob.rotation.z+=Math.sin(t*70)*0.04;}}

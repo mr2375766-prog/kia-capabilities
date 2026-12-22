@@ -1,3 +1,4 @@
+const HIDDEN=[];window.HIDDEN=HIDDEN;window.SH=SH;window.guests=guests;
 // ================= HUD pops (driven by the timeline) =================
 function hud(t){
   [YES,BURST,...NOS,NOG,ALARM,TALLY,END_T,...TIPS].forEach(p=>p.visible=false);
@@ -35,10 +36,25 @@ window.frame=(t)=>{
   dust.rotation.y=t*0.01;rays.forEach((r,i)=>r.material.opacity=0.28+Math.sin(t*0.8+i)*0.07);
   let k=0;while(k<SH.length-1&&t>=SH[k+1].t0)k++;const s=SH[k];const t1=k<SH.length-1?SH[k+1].t0:END;const u=clamp((t-s.t0)/(t1-s.t0),0,1);
   HOME.setRoom(['office','mom','cave'].includes(s.room)?'living':s.room);GF=0;
-  dimHome(1);FD.rotation.y=FD0;BD.rotation.y=BD0;CAVE.eyes.forEach(e=>e.visible=false);cat.faceMat.map=cat.CF.half;cat.head.rotation.set(0,0,0);
+  HIDDEN.forEach(c=>c.visible=true);HIDDEN.length=0;mia.visible=true;dimHome(1);FD.rotation.y=FD0;BD.rotation.y=BD0;CAVE.eyes.forEach(e=>e.visible=false);cat.faceMat.map=cat.CF.half;cat.head.rotation.set(0,0,0);
   CAM=null;if(s.sc)s.sc(t,u);
   setGrade(s.g);
   const c=CAM||camFrom(s.cam,u);
+  // keep the lens out of heads and bodies: a blocker between camera and target pushes the camera past it; a target too close pushes it back
+  // like a film set: a background extra standing between lens and subject steps out of frame
+  if(!s.noHide){S.updateMatrixWorld(true);const p=c.pos,tg=c.look;const dv=tg.clone().sub(p);const L=dv.length();const dn=dv.clone().normalize();let tgt=null,best=1e9;
+    const PPL=CAST.concat(typeof guests!=="undefined"?guests:[]);for(const ch of PPL){if(!ch.visible)continue;const d=A.headP(ch).distanceTo(tg);if(d<best){best=d;tgt=ch;}}
+    for(const ch of PPL){if(!ch.visible||ch===tgt||ch===mia)continue;const sc=ch.userData.sc||1;
+      const tf=Math.tan(((c.fov||34)*Math.PI/180)/2)*1.25;
+      for(const q of [A.headP(ch),A.headP(ch).add(V(0,-0.8*sc,0))]){const tt=q.clone().sub(p).dot(dn);if(tt<0.05||tt>L-0.9)continue;
+        const dd=p.clone().add(dn.clone().multiplyScalar(tt)).distanceTo(q);if(dd<0.62*sc||(dd-0.5*sc)/tt<tf){ch.visible=false;HIDDEN.push(ch);break;}}}}
+  if(!s.noAvoid&&!CAM&&s.cam&&typeof s.cam==='object'&&!['insert','fixed','top'].includes(s.cam.type)){const tg=c.look.clone();for(let it=0;it<3;it++){const p=c.pos;const dv=tg.clone().sub(p);const L=dv.length();const dn=dv.clone().normalize();let moved=false;
+    for(const ch of CAST){if(!ch.visible)continue;const sc=ch.userData.sc||1;const hc=A.headP(ch);
+      for(const [q,r] of [[hc,0.62*sc],[hc.clone().add(V(0,-0.75*sc,0)),0.42*sc]]){const isT=q.distanceTo(tg)<r*1.05;
+        if(isT){const dd=p.distanceTo(q);if(dd<r+0.35){p.copy(q).add(p.clone().sub(q).normalize().multiplyScalar(r+0.45));moved=true;}continue;}
+        const tt=q.clone().sub(p).dot(dn);if(tt<-r*0.5||tt>L-0.25)continue;const cl=p.clone().add(dn.clone().multiplyScalar(tt)).distanceTo(q);
+        if(cl<r){const np=tt+Math.sqrt(Math.max(0,r*r-cl*cl))+0.15;if(L-np>0.6){p.add(dn.clone().multiplyScalar(np));}else{const side=V(-dn.z,0,dn.x);p.add(side.multiplyScalar((r-cl+0.25)*(q.clone().sub(p).dot(side)>0?-1:1)));}moved=true;}}}
+    if(!moved)break;}}
   {const B={living:[5.25,12.95,-3.35,4.3],kitchen:[5.25,12.95,-3.35,4.3],bathroom:[0.12,3.35,3.65,6.85]}[s.room];const p=c.pos;
    if(B&&!s.free){p.x=clamp(p.x,B[0],B[1]);p.z=clamp(p.z,B[2],B[3]);}
    if(s.room==='hallway'&&!s.free){if(p.z<8.0){p.x=clamp(p.x,3.62,4.98);}else{p.x=clamp(p.x,1.95,6.65);p.z=Math.min(p.z,11.45);}}
