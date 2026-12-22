@@ -32,7 +32,7 @@ cut(T(5),'morning','bedroom',{type:'med',a:mia,ang:0.4,d:2.9,move:'push'},t=>{mi
 cut(Wd(5,'seven',false)+0.05,'insert','bedroom',{type:'insert',at:[-1.95,0.72,-3.0],dir:[0.6,0.25,1],d:0.65,move:'push',roll:-0.05},t=>{scSitUp(t,{e:'tired',m:'flat'});clock.draw('7:00');});
 // ---- Jess ----
 cut(T(6),'morning','bedroom',{type:'ots',a:mia,b:{head:phone},side:1,d:0.9,fov:34},t=>{miaPhoneBed(t,{e:'half',m:'flat'},jessChat(0),{up:true});});
-SH[SH.length-1].cam=u=>{const h=A.headP(mia),p=A.wp(phone);return {pos:h.clone().add(V(0.62,0.32,-0.22+0.08*A.camE(u))),look:p,fov:34,roll:0.04,focus:h.distanceTo(p)};};
+SH[SH.length-1].cam=u=>{const h=A.headP(mia),p=A.wp(phone);return {pos:p.clone().add(V(0.75,0.55,0.55-0.08*A.camE(u))),look:p.clone().add(V(-0.1,0.05,-0.05)),fov:34,roll:0.04,focus:0.9};};
 cut(T(7),'kitchen','kitchen',{type:'med',a:jess,ang:-0.35,d:3.0,move:'push'},t=>{jessKitchen(t,{e:'happy',m:'big'});});
 cut(Wd(7,'like'),'insert','bedroom',null,(t,u)=>{scSitUp(t,{e:'half',m:'flat'});phoneInsert(t,u,jessChat(1));});
 cut(T(8),'morning','bedroom',{type:'low',a:mia,ang:0.95,d:2.7,h:-0.5,move:'push'},t=>{miaPhoneBed(t,{e:'squint',m:'frown',b:'angry'},jessChat(1),{look:0.2});mia.head.rotation.y-=0.25;});
@@ -69,7 +69,7 @@ cut(Wd(23,'mirror')-0.2,'morning','bathroom',{type:'fixed',p0:[3.2,2.0,6.5],p1:[
 // "camera as the mirror": looking out from the mirror at Mia
 const mirCam=(d=1.25,dx=0,dy=-0.15)=>u=>{const h=A.headP(mia);return {pos:V(0.1,h.y+dy,4.6+dx),look:h.clone().add(V(0,-0.12,0)),fov:lerp(40,37,A.camE(u)),roll:0,focus:h.x-0.12};};
 cut(T(24),'morning','bathroom',mirCam(),t=>{miaSink(t,{e:'calm',m:'sm',b:'flat'});A.setArm(mia,1,'point',bump(t,Wd(24,'two'),E(24)+0.3,0.2,0.3)*0.6);});
-cut(T(25),'morning','bathroom',{type:'fixed',p0:[3.0,2.1,5.65],p1:[2.85,2.08,5.5],l0:[0.1,2.0,4.6],l1:[0.1,2.0,4.6],fov:30},t=>{miaSink(t,{e:t<Wd(25,'yes')?'squint':'panic',m:t<Wd(25,'yes')?'flat':'grin',b:'angry'},{body:false});});
+cut(T(25),'morning','bathroom',mirCam(1.15,-0.1,-0.1),t=>{miaSink(t,{e:t<Wd(25,'yes')?'squint':'panic',m:t<Wd(25,'yes')?'flat':'grin',b:'angry'},{body:false});});
 cut(T(26),'morning','bathroom',mirCam(1.2,0.12),t=>{miaSink(t,{e:'half',m:'sm',b:'skep'},{hands:false});const n=t<Wd(26,'november')?1:t<Wd(26,'nobody')?2:3;A.setArm(mia,1,'point',0.7);mia.armR.hand.fing.forEach((f,i)=>f.rotation.x=i<n?0:1.6);});
 cut(T(27),'morning','bathroom',{type:'mcu',a:mia,ang:0.45,d:2.0,move:'push'},t=>{miaSink(t,{e:'tired',m:'frown',b:'sad'});mia.head.rotation.x+=0.1;});
 cut(T(28),'morning','bathroom',{type:'fixed',p0:[3.25,2.4,6.75],p1:[3.1,2.3,6.55],l0:[1.6,1.5,4.6],l1:[1.6,1.55,4.6],fov:44},t=>{miaSink(t,{e:'tired',m:'frown',b:'sad'});mia.torso.rotation.x+=0.25;A.arms(mia,'carry','carry');});

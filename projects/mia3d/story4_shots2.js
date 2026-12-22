@@ -45,7 +45,7 @@ function porchPots(){pots.forEach((p,i)=>{p.visible=true;p.position.set(3.0+(i%5
 function rossiDoor(t,ex,o={}){stand(rossi,4.0,8.6,2.7,t);talk(rossi,t,ex,o);if(!o.noBowl){rossi.armR.hand.add(bowl);bowl.visible=true;bowl.position.set(-0.08,-0.2,0.18);A.setArm(rossi,1,'hold');}
   bowl.fish.position.x=Math.sin(t*1.7)*0.06;bowl.fish.rotation.y=Math.cos(t*1.7)>0?0:Math.PI;}
 // door cameras: IN = inside the hall looking out, OUT = from the building corridor looking in
-const IN_OTS={type:'fixed',p0:[3.66,1.6,4.5],p1:[3.68,1.6,5.0],l0:[4.0,1.62,8.6],l1:[4.0,1.62,8.6],fov:32};
+const IN_OTS={type:'fixed',p0:[3.72,1.72,6.2],p1:[3.78,1.72,6.5],l0:[4.0,1.75,8.6],l1:[4.0,1.75,8.6],fov:38};
 const OUT_OTS={type:'fixed',p0:[5.5,1.72,10.9],p1:[5.4,1.7,10.5],l0:[4.7,1.58,7.1],l1:[4.7,1.58,7.1],fov:30};
 const IN_LOW={type:'fixed',p0:[3.7,1.0,5.4],p1:[3.7,1.05,5.8],l0:[4.0,1.85,8.6],l1:[4.0,1.85,8.6],fov:36};
 const OUT_MCU={type:'fixed',p0:[5.1,1.66,9.45],p1:[5.05,1.66,9.3],l0:[4.7,1.65,7.1],l1:[4.7,1.65,7.1],fov:30};
