@@ -25,7 +25,7 @@ cut(T(32),'kitchen','kitchen',{type:'two',a:mia,b:jess,d:3.4,move:'arc'},t=>{kit
 cut(T(33),'kitchen','kitchen',{type:'lead',a:jess,ang:0.3,d:2.6,h:-0.3},t=>{kitchenBase(t);jessLeaving(t);A.lookAt(jess,V(KM[0],2,KM[1]),bump(t,T(33),Wd(33,'you'),0.2,0.3));A.face(jess,t,{e:'happy',m:'big'});});
 cut(Wd(33,'you'),'kitchen','kitchen',{type:'mcu',a:mia,ang:-0.3,d:2.3,move:'push'},t=>{kitchenBase(t);miaK(t,{e:'happy',m:'grin'});});
 cut(Wd(33,'eyeballs'),'kitchen','kitchen',{type:'fixed',p0:[0,0,0],l0:[0,0,0]},t=>{kitchenBase(t);miaK(t,{e:'panic',m:'grin',x:'sweat',lk:0});const h=A.headP(mia);CAM={pos:h.clone().add(V(1.05,0.05,0.05)),look:h.clone().add(V(0,0.05,0)),fov:22,roll:0.04,focus:1.05};});
-cut(T(34),'insert','hallway',{type:'insert',at:[4.3,1.15,4.0],dir:[0.6,0.2,-1],d:0.9,move:'push',roll:0.06},t=>{A.reset(jess);const sp=[[4.3,2.6],[4.3,7.7]];A.walk(jess,t,sp,T(34)-0.6,1.0);A.life(jess,t,0.4);
+cut(T(34),'insert','hallway',{type:'fixed',p0:[4.95,1.75,1.6],p1:[4.92,1.72,1.9],l0:[4.25,1.25,7.2],l1:[4.25,1.25,7.4],fov:40},t=>{A.reset(jess);const sp=[[4.3,2.6],[4.3,7.7]];A.walk(jess,t,sp,T(34)-0.6,1.0);A.life(jess,t,0.4);
   jess.armL.hand.add(keys);keys.visible=true;keys.position.set(0,-0.12,0.05);keys.rotation.z=Math.sin(t*10)*0.5;A.setArm(jess,-1,'carry');jacket.visible=true;A.face(jess,t,{e:'happy',m:'sm'});
   SH.find(x=>x.t0===T(34)).cam.at=V(4.3,1.0,lerp(2.6,7.7,0))});
 cut(Wd(34,'jacket'),'hallway','hallway',{type:'follow',a:jess,d:3.2,side:0.6,h:0.3},t=>{A.reset(jess);A.walk(jess,t,[[4.3,3.2],[4.3,8.6]],Wd(34,'jacket')-0.3,1.3);A.life(jess,t,0.4);jacket.visible=true;A.face(jess,t,{e:'happy',m:'sm'});
@@ -121,7 +121,7 @@ function partyCrowd(t,t0,o={}){guests.forEach((g,i)=>{A.reset(g);if(t0!==null&&t
 cut(T(66),'evening','hallway',{type:'fixed',p0:[4.3,1.8,1.6],p1:[4.3,1.75,2.4],l0:[4.3,1.4,7.8],l1:[4.3,1.4,7.8],fov:40},t=>{door(t,T(66)-0.2,E(70)+5);A.reset(jess);A.walk(jess,t,[[4.35,8.9],[4.3,4.6]],Wd(66,'jess')-0.6,1.4);A.life(jess,t);A.face(jess,t,{e:'happy',m:'big'});
   balloons.forEach((b,i)=>{jess.armR.hand.add(b);b.visible=true;b.position.set(-0.1+i*0.06,0.9+(i%2)*0.15,0);b.rotation.z=(i-2)*0.12;});A.setArm(jess,1,'point',0.4);
   partyCrowd(t,Wd(66,'forty')-0.4);});
-cut(T(67),'party','living',{type:'low',a:jess,ang:0.2,d:3.4,move:'push'},t=>{stand(jess,7.6,0.8,1.3,t);talk(jess,t,{e:'happy',m:'grin'},{hands:false});A.arms(jess,'stretch','stretch',0.8);
+cut(T(67),'party','living',{type:'low',a:jess,ang:-0.45,d:3.4,move:'push'},t=>{stand(jess,7.6,0.8,1.3,t);talk(jess,t,{e:'happy',m:'grin'},{hands:false});A.arms(jess,'stretch','stretch',0.8);
   partyCrowd(t,null);balloons.forEach((b,i)=>{b.visible=true;b.position.set(7.2+i*0.25,2.0+Math.sin(t*2+i)*0.06,0.4);});});
 cut(Wd(67,'host'),'party','living',{type:'med',a:mia,ang:0.25,d:3.0,move:'push'},t=>{onSofa(mia,t,9.4);A.face(mia,t,{e:'wide',m:'o',lk:-0.3});partyCrowd(t,null);});
 cut(T(68),'party','living',{type:'mcu',a:jess,ang:-0.3,d:2.3,move:'push'},t=>{stand(jess,8.6,2.6,Math.PI*0.9,t);talk(jess,t,{e:'happy',m:'big'});A.setArm(jess,-1,'palmUp',0.6);partyCrowd(t,null);});
@@ -217,7 +217,7 @@ cut(T(113),'morning','bedroom',{type:'wide',a:mia,dir:[1,0.35,0.9],d:4.6,move:'p
   cat.visible=true;cat.position.set(-0.1,0.8,-1.9);cat.rotation.y=-0.6;cat.faceMat.map=cat.CF.half;});
 cut(Wd(113,'keep'),'morning','bedroom',{type:'mcu',a:mia,ang:0.3,d:2.2,move:'push'},t=>{inBed(mia,t);A.face(mia,t,{e:'happy',m:'sm'});mia.armR.hand.add(mug);mug.visible=true;mug.position.set(0,-0.12,0.08);A.setArm(mia,1,'hold');});
 // ================= tag + call to action =================
-cut(T(114),'morning','hallway',{type:'fixed',p0:[4.3,1.8,1.4],p1:[4.3,1.75,2.2],l0:[4.3,1.3,8.0],l1:[4.3,1.3,8.0],fov:40},t=>{door(t,T(114)-0.3,E(115)+1);A.reset(tara);A.walk(tara,t,[[4.3,5.6],[4.35,10.0]],T(114)+0.2,1.1);A.life(tara,t);
+cut(T(114),'morning','hallway',{type:'fixed',p0:[4.95,2.0,0.9],p1:[4.92,1.95,1.4],l0:[4.15,1.3,8.0],l1:[4.15,1.3,8.0],fov:40},t=>{door(t,T(114)-0.3,E(115)+1);A.reset(tara);A.walk(tara,t,[[4.3,5.6],[4.35,10.0]],T(114)+0.2,1.1);A.life(tara,t);
   A.face(tara,t,{e:'happy',m:'big'});tara.armR.hand.add(suit1);suit1.visible=true;suit1.position.set(0,-0.9,-0.25);A.setArm(tara,1,'down');A.setArm(tara,-1,'wave',bump(t,Wd(114,'apartment'),E(114)+0.5,0.2,0.3));stand(mia,4.0,4.2,0,t);A.face(mia,t,{e:'happy',m:'sm'});A.setArm(mia,1,'wave',0.6+0.3*Math.sin(t*6));});
 cut(T(115),'kitchen','living',{type:'med',a:mia,ang:0.2,d:2.8,move:'push'},t=>{onSofa(mia,t,9.4);A.face(mia,t,{e:'half',m:'sm'});mia.add(cat);cat.visible=true;cat.position.set(0.0,0.72,0.42);cat.rotation.set(0,0,0);cat.faceMat.map=cat.CF.smug;A.arms(mia,'hold','hold',0.6);A.setArm(mia,-1,'shrug',bump(t,T(115)+0.3,E(115)+1,0.3,0.3));});
 cut(T(116),'kitchen','living',{type:'med',a:mia,ang:0.0,d:2.7,move:'push'},t=>{onSofa(mia,t,9.4);A.face(mia,t,{e:'happy',m:'sm',lk:0});mia.head.rotation.y*=0.3;A.setArm(mia,1,'wave',bump(t,Wd(116,'comments'),Wd(116,'comments')+1.6,0.25,0.3));});
