@@ -36,7 +36,7 @@ function miaWash(t,ex,o={}){stand(mia,10.4,-2.45,Math.PI,t);A.arms(mia,'hold','h
 cut(T(36),'kitchen','kitchen',{type:'fixed',p0:[12.6,1.8,0.2],p1:[12.5,1.78,0.0],l0:[10.4,1.3,-2.6],l1:[10.4,1.3,-2.6],fov:36},t=>{kitchenBase(t);miaWash(t,{e:'squint',m:'flat',b:'angry'},{hands:false});});
 cut(T(37),'kitchen','kitchen',{type:'fixed',p0:[7.6,2.3,0.8],p1:[7.9,2.2,0.4],l0:[10.6,1.2,-2.7],l1:[10.6,1.25,-2.75],fov:38},t=>{kitchenBase(t);miaWash(t,{e:'half',m:'sm'});});
 cut(T(38),'kitchen','kitchen',{type:'fixed',p0:[11.9,2.3,-0.6],p1:[11.8,2.25,-0.75],l0:[10.4,1.0,-2.75],l1:[10.4,1.0,-2.75],fov:36},t=>{kitchenBase(t);miaWash(t,{e:'tired',m:'flat'});});
-cut(Wd(39,'nobody')-0.15,'kitchen','kitchen',{type:'fixed',p0:[11.6,2.75,-1.0],p1:[11.9,2.8,-0.6],l0:[10.4,0.9,-2.6],l1:[10.4,0.9,-2.6],fov:44},t=>{kitchenBase(t);miaWash(t,{e:'tired',m:'flat'});plates2.visible=true;});
+cut(Wd(39,'nobody')-0.15,'kitchen','kitchen',{type:'fixed',p0:[11.7,2.15,-0.75],p1:[11.95,2.2,-0.45],l0:[10.4,0.9,-2.6],l1:[10.4,0.9,-2.6],fov:44},t=>{kitchenBase(t);miaWash(t,{e:'tired',m:'flat'});plates2.visible=true;});
 
 // ================= front door: Mrs. Rossi, Tara, the cat =================
 function door(t,t0,t1){FD.rotation.y=FD0-1.35*bump(t,t0,t1,0.5,0.6);}
