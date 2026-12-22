@@ -97,6 +97,10 @@ const CAVE=new THREE.Group();CAVE.position.set(-40,0,0);S.add(CAVE);
  const mat=M(new RoundedBoxGeometry(1.0,0.03,0.6,2,0.01),'#c0504d',0.004);mat.position.set(4.3,0.02,8.45);P.add(mat);}
 const HOMEL=[];S.traverse(o=>{if(o.isLight&&!o.parent?.isGroup)HOMEL.push([o,o.intensity]);});
 const dimHome=k=>HOMEL.forEach(([l,i])=>l.intensity=i*k);
+const HEMI=S.children.find(o=>o.isHemisphereLight),FILL=S.children.find(o=>o.isDirectionalLight&&o!==sun);
+// light per time of day: s = sun strength, h = sky and fill, c = sun colour, e = exposure
+const LIGHT={morning:{s:1,h:1,c:'#ffd49a',e:0.97},mom:{s:1,h:1,c:'#ffd49a',e:0.97},kitchen:{s:1.1,h:1.08,c:'#fff0d8',e:1.0},office:{s:1.05,h:1.05,c:'#fff4e6',e:0.98},
+  evening:{s:0.7,h:0.8,c:'#ffa860',e:0.95},party:{s:0.55,h:0.85,c:'#ff9f70',e:0.97},lonely:{s:0.4,h:0.7,c:'#b9a8ff',e:0.92},night:{s:0.5,h:0.9,c:'#9fb6ff',e:0.92}};
 // ================= HUD extras =================
 function bubbleTex(txt,col='#ffffff',ink='#2b1d4e',w=1400,h=360){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
   g.fillStyle='rgba(20,10,40,.25)';g.beginPath();g.roundRect(22,30,w-44,h-90,70);g.fill();g.fillStyle=col;g.strokeStyle=ink;g.lineWidth=12;g.beginPath();g.roundRect(14,14,w-44,h-90,70);g.fill();g.stroke();

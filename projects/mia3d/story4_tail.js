@@ -38,6 +38,8 @@ window.frame=(t)=>{
   HOME.setRoom(['office','mom','cave'].includes(s.room)?'living':s.room);GF=0;
   HIDDEN.forEach(c=>c.visible=true);HIDDEN.length=0;mia.visible=true;dimHome(1);FD.rotation.y=FD0;BD.rotation.y=BD0;CAVE.eyes.forEach(e=>e.visible=false);cat.faceMat.map=cat.CF.half;cat.head.rotation.set(0,0,0);
   CAM=null;if(s.sc)s.sc(t,u);
+  // time-of-day lighting, like a film set: inserts and flashbacks keep the light of the scene around them
+  {let j=k;while(j>0&&['insert','flash'].includes(SH[j].g))j--;const L=LIGHT[SH[j].g];if(L){HEMI.intensity*=L.h;FILL.intensity*=L.h;sun.intensity*=L.s;sun.color.set(L.c);R.toneMappingExposure=L.e;}else{sun.color.set('#ffd49a');R.toneMappingExposure=0.97;}}
   setGrade(s.g);
   const c=CAM||camFrom(s.cam,u);
   // keep the lens out of heads and bodies: a blocker between camera and target pushes the camera past it; a target too close pushes it back
