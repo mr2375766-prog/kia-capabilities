@@ -515,7 +515,7 @@ cut(Wd(109,'yourself')-0.15,'morning','bathroom',mirCam(1.25,0,-0.1),t=>{miaSink
 SH.splice(SH.findIndex(x=>x.t0===Wd(109,'sleep')-0.1),0,{t0:T(109),g:'morning',room:'bedroom',cam:{type:'med',a:mia,ang:-0.4,d:3.0,move:'push'},sc:t=>{miaBedEdge(t,{e:'calm',m:'flat'});}});
 
 // ================= the lesson =================
-cut(T(110),'kitchen','kitchen',{type:'fixed',p0:[12.6,1.85,-0.6],p1:[12.45,1.82,-0.75],l0:[10.4,1.4,-2.45],l1:[10.4,1.4,-2.45],fov:40},t=>{stand(mia,10.0,-2.45,Math.PI*0.92,t);A.arms(mia,'hold','hold');A.face(mia,t,{e:'happy',m:'big'});stand(jess,10.85,-2.45,Math.PI*1.08,t);A.arms(jess,'hold','hold');A.face(jess,t,{e:'happy',m:'grin'});A.lookAt(mia,A.headP(jess),0.6);A.lookAt(jess,A.headP(mia),0.6);});
+cut(T(110),'kitchen','kitchen',{type:'fixed',p0:[10.45,2.0,-3.42],p1:[10.45,1.98,-3.38],l0:[10.42,2.0,-2.4],l1:[10.42,1.95,-2.4],fov:80},t=>{stand(mia,10.0,-2.45,Math.PI*0.92,t);A.arms(mia,'hold','hold');A.face(mia,t,{e:'happy',m:'big'});stand(jess,10.85,-2.45,Math.PI*1.08,t);A.arms(jess,'hold','hold');A.face(jess,t,{e:'happy',m:'grin'});A.lookAt(mia,A.headP(jess),0.6);A.lookAt(jess,A.headP(mia),0.6);});
 cut(Wd(111,'never'),'evening','hallway',{type:'fixed',p0:[3.7,1.7,4.0],p1:[3.7,1.65,4.6],l0:[4.1,1.4,9.6],l1:[4.1,1.4,9.6],fov:40},t=>{stand(mia,4.7,7.1,-0.44,t);A.face(mia,t,{e:'calm',m:'sm'});
   [3,6,8].forEach((j,i)=>{const g=guests[j];stand(g,3.3+i*0.75,9.7+i*0.3,Math.PI,t);A.face(g,t,{e:'squint',m:'frown',b:'angry'});A.setArm(g,1,'hip');});door(t,T(111)-0.2,E(111)+0.3);});
 SH.splice(SH.findIndex(x=>x.t0===Wd(111,'never')),0,{t0:T(111),g:'evening',room:'hallway',cam:OUT_MCU,sc:t=>{stand(mia,4.7,7.1,-0.44,t);A.face(mia,t,{e:'calm',m:'sm'});door(t,T(111)-0.2,E(111)+0.3);}});
