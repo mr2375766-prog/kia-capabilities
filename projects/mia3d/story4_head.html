@@ -26,7 +26,7 @@ const cam=new THREE.PerspectiveCamera(40,W/H,0.03,100);
 
 // ---------- materials / helpers ----------
 const mkG=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
-const gm=mkG([110,190,255]),gmS=mkG([178,216,240]);
+const gm=mkG([110,190,255]),gmS=mkG([196,226,245]);
 const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});
 const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
 const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});

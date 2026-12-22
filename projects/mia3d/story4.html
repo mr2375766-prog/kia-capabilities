@@ -26,7 +26,7 @@ const cam=new THREE.PerspectiveCamera(40,W/H,0.03,100);
 
 // ---------- materials / helpers ----------
 const mkG=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
-const gm=mkG([110,190,255]),gmS=mkG([178,216,240]);
+const gm=mkG([110,190,255]),gmS=mkG([196,226,245]);
 const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});
 const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
 const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});
@@ -322,7 +322,7 @@ cut(Wd(30,'car'),'kitchen','kitchen',{type:'fixed',p0:[8.9,1.9,0.6],p1:[9.0,1.88
   jess.armL.hand.add(keys);keys.visible=true;keys.position.set(0,-0.12,0.05);keys.rotation.set(0.3,0,Math.sin(t*8)*0.3);A.setArm(jess,-1,'palmUp');
   jacket.visible=t>Wd(30,'jacket');});
 cut(Wd(30,'pod'),'insert','kitchen',null,(t,u)=>{kitchenBase(t);jessK(t,{e:'happy',m:'sm'},{hands:false});jacket.visible=true;
-  jess.armL.hand.add(pod);pod.visible=true;pod.position.set(0,-0.12,0.08);A.setArm(jess,-1,'palmUp');jess.updateMatrixWorld(true);const pp=A.wp(pod);CAM={pos:pp.clone().add(V(-0.6,0.18,0.38-0.06*A.camE(u))),look:pp,fov:30,roll:-0.05,focus:0.7,ap:0.01};});
+  jess.armL.hand.add(pod);pod.visible=true;pod.position.set(0,-0.12,0.08);A.setArm(jess,-1,'palmUp');jess.updateMatrixWorld(true);const pp=A.wp(pod);CAM={pos:pp.clone().add(V(-0.25,0.45,0.62-0.06*A.camE(u))),look:pp,fov:32,roll:-0.05,focus:0.75,ap:0.01};});
 cut(T(31),'kitchen','kitchen',{type:'fixed',p0:[11.0,1.9,1.4],p1:[10.95,1.88,1.2],l0:[10.35,1.55,-2.25],l1:[10.35,1.55,-2.25],fov:36},t=>{kitchenBase(t);miaK(t,{e:'panic',m:'grin',x:'sweat'});jessK(t,{e:'happy',m:'big'},{hands:false});jacket.visible=true;A.lookAt(mia,A.headP(jess),0.8);});
 // Jess hugs, turns, leaves with the jacket and the keys
 const JOUT=[[KJ[0],KJ[1]],[8.0,-0.4],[5.6,0.5],[4.3,1.4],[4.3,7.7]];
