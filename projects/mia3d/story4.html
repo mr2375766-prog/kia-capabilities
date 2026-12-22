@@ -20,13 +20,13 @@ const Q=new URLSearchParams(location.search);
 const W=+Q.get('w')||1280,H=Math.round(W*9/16);
 const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
 R.setSize(W,H,false);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.97;
 const S=new THREE.Scene();S.background=new THREE.Color('#2a2238');
 const cam=new THREE.PerspectiveCamera(40,W/H,0.03,100);
 
 // ---------- materials / helpers ----------
 const mkG=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
-const gm=mkG([110,190,255]),gmS=mkG([212,238,255]);
+const gm=mkG([110,190,255]),gmS=mkG([178,216,240]);
 const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});
 const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
 const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});
@@ -43,7 +43,7 @@ const C=initChars({THREE,M,toon,skinM,gmS,RoundedBoxGeometry});
 const TL=await (await fetch(Q.get('tl')||'timing4.json')).json();
 const HOME=await buildHome({THREE,S,M,toon,RoundedBoxGeometry});
 S.traverse(o=>{if(o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.x+1.7)<0.01&&Math.abs(o.position.z+2.85)<0.01)o.visible=false;});
-const {FL,dust,rays,sun}=HOME;
+const {FL,dust,rays,sun}=HOME;sun.intensity=2.4;
 
 // ---------- cast ----------
 const mia=C.makeChar({id:'mia',hair:'long',hairC:'#4a2c20',top:'#b9a0de',top2:'#a88fd2',bottom:'#4a5f8f',iris:'#6b4aa8',clip:1});
@@ -70,7 +70,7 @@ const popK=(t,t0,hold)=>{if(t<t0)return 0;if(t>t0+hold)return Math.max(0,1-(t-t0
 const comp=new EffectComposer(R);comp.setSize(W,H);
 comp.addPass(new RenderPass(S,cam));
 const bokeh=new BokehPass(S,cam,{focus:3,aperture:0.004,maxblur:0.01});comp.addPass(bokeh);
-comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.2,0.5,0.92));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.1,0.4,0.97));
 comp.addPass(new OutputPass());
 const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},tint:{value:V(1,1,1)},sat:{value:1},con:{value:1},vig:{value:0.3},lift:{value:V(0,0,0)},flash:{value:0}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -78,8 +78,8 @@ const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},tint:{value:V(1,1,1)
   void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;c=c*tint+lift;
   vec2 d=vUv-.5;c*=1.-vig*dot(d,d)*1.6;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`});
 comp.addPass(grade);
-const GRADES={morning:{tint:[1.05,1.0,0.94],sat:1.22,con:1.12,vig:0.32,lift:[0.01,0,0.02]},kitchen:{tint:[1.02,1.02,0.97],sat:1.2,con:1.1,vig:0.28,lift:[0,0,0]},
-  office:{tint:[0.95,1.0,1.06],sat:1.0,con:1.12,vig:0.36,lift:[0,0.005,0.02]},insert:{tint:[1.03,1.0,0.97],sat:1.2,con:1.12,vig:0.42,lift:[0,0,0]}};Object.assign(GRADES,{evening:{tint:[1.08,0.97,0.9],sat:1.15,con:1.1,vig:0.38,lift:[0.02,0.0,0.01]},
+const GRADES={morning:{tint:[1.05,1.0,0.94],sat:1.1,con:1.05,vig:0.32,lift:[0.01,0,0.02]},kitchen:{tint:[1.02,1.02,0.97],sat:1.1,con:1.04,vig:0.28,lift:[0,0,0]},
+  office:{tint:[0.95,1.0,1.06],sat:1.0,con:1.12,vig:0.36,lift:[0,0.005,0.02]},insert:{tint:[1.03,1.0,0.97],sat:1.1,con:1.05,vig:0.42,lift:[0,0,0]}};Object.assign(GRADES,{evening:{tint:[1.08,0.97,0.9],sat:1.15,con:1.1,vig:0.38,lift:[0.02,0.0,0.01]},
   party:{tint:[1.06,0.96,1.04],sat:1.25,con:1.12,vig:0.4,lift:[0.02,0,0.03]},lonely:{tint:[0.95,0.97,1.04],sat:0.65,con:1.08,vig:0.55,lift:[0,0,0.02]},
   night:{tint:[0.86,0.92,1.12],sat:0.95,con:1.12,vig:0.5,lift:[0,0.005,0.04]},flash:{tint:[1.12,1.0,0.82],sat:0.75,con:1.0,vig:0.6,lift:[0.06,0.04,0.0]},
   cave:{tint:[1.15,0.92,0.78],sat:1.1,con:1.15,vig:0.65,lift:[0.0,0,0]},mom:{tint:[1.06,1.0,0.95],sat:1.15,con:1.08,vig:0.3,lift:[0.01,0.01,0]}});
@@ -354,9 +354,9 @@ function rossiDoor(t,ex,o={}){stand(rossi,4.0,8.6,2.7,t);talk(rossi,t,ex,o);if(!
   bowl.fish.position.x=Math.sin(t*1.7)*0.06;bowl.fish.rotation.y=Math.cos(t*1.7)>0?0:Math.PI;}
 // door cameras: IN = inside the hall looking out, OUT = from the building corridor looking in
 const IN_OTS={type:'fixed',p0:[3.72,1.72,6.2],p1:[3.78,1.72,6.5],l0:[4.0,1.75,8.6],l1:[4.0,1.75,8.6],fov:38};
-const OUT_OTS={type:'fixed',p0:[5.5,1.72,10.9],p1:[5.4,1.7,10.5],l0:[4.7,1.58,7.1],l1:[4.7,1.58,7.1],fov:30};
+const OUT_OTS={type:'fixed',p0:[4.4,1.95,10.9],p1:[4.4,1.93,10.5],l0:[4.75,1.85,7.1],l1:[4.75,1.85,7.1],fov:32};
 const IN_LOW={type:'fixed',p0:[3.7,1.0,5.4],p1:[3.7,1.05,5.8],l0:[4.0,1.85,8.6],l1:[4.0,1.85,8.6],fov:36};
-const OUT_MCU={type:'fixed',p0:[5.1,1.66,9.45],p1:[5.05,1.66,9.3],l0:[4.7,1.65,7.1],l1:[4.7,1.65,7.1],fov:30};
+const OUT_MCU={type:'fixed',p0:[4.45,1.95,9.6],p1:[4.45,1.95,9.45],l0:[4.75,1.92,7.1],l1:[4.75,1.92,7.1],fov:32};
 const DSIDE={type:'fixed',p0:[6.5,1.5,8.9],p1:[6.3,1.45,8.6],l0:[4.35,1.3,7.85],l1:[4.35,1.3,7.85],fov:46};
 cut(T(40),'morning','hallway',{type:'follow',a:mia,d:3.0,side:0.3,h:0.35},t=>{A.reset(mia);A.walk(mia,t,[[4.3,2.6],[4.7,7.1]],T(40)-0.4,1.6);A.life(mia,t,0.5);A.face(mia,t,{e:'half',m:'flat'});door(t,Wd(40,'rossi')-0.3,E(44)+0.5);porchPots();});
 cut(Wd(40,'rossi')-0.1,'morning','hallway',IN_OTS,t=>{miaDoor(t,{e:'half',m:'sm'});rossiDoor(t,{e:'happy',m:'big'});door(t,Wd(40,'rossi')-0.3,E(44)+0.5);porchPots();});

@@ -46,9 +46,9 @@ function rossiDoor(t,ex,o={}){stand(rossi,4.0,8.6,2.7,t);talk(rossi,t,ex,o);if(!
   bowl.fish.position.x=Math.sin(t*1.7)*0.06;bowl.fish.rotation.y=Math.cos(t*1.7)>0?0:Math.PI;}
 // door cameras: IN = inside the hall looking out, OUT = from the building corridor looking in
 const IN_OTS={type:'fixed',p0:[3.72,1.72,6.2],p1:[3.78,1.72,6.5],l0:[4.0,1.75,8.6],l1:[4.0,1.75,8.6],fov:38};
-const OUT_OTS={type:'fixed',p0:[5.5,1.72,10.9],p1:[5.4,1.7,10.5],l0:[4.7,1.58,7.1],l1:[4.7,1.58,7.1],fov:30};
+const OUT_OTS={type:'fixed',p0:[4.4,1.95,10.9],p1:[4.4,1.93,10.5],l0:[4.75,1.85,7.1],l1:[4.75,1.85,7.1],fov:32};
 const IN_LOW={type:'fixed',p0:[3.7,1.0,5.4],p1:[3.7,1.05,5.8],l0:[4.0,1.85,8.6],l1:[4.0,1.85,8.6],fov:36};
-const OUT_MCU={type:'fixed',p0:[5.1,1.66,9.45],p1:[5.05,1.66,9.3],l0:[4.7,1.65,7.1],l1:[4.7,1.65,7.1],fov:30};
+const OUT_MCU={type:'fixed',p0:[4.45,1.95,9.6],p1:[4.45,1.95,9.45],l0:[4.75,1.92,7.1],l1:[4.75,1.92,7.1],fov:32};
 const DSIDE={type:'fixed',p0:[6.5,1.5,8.9],p1:[6.3,1.45,8.6],l0:[4.35,1.3,7.85],l1:[4.35,1.3,7.85],fov:46};
 cut(T(40),'morning','hallway',{type:'follow',a:mia,d:3.0,side:0.3,h:0.35},t=>{A.reset(mia);A.walk(mia,t,[[4.3,2.6],[4.7,7.1]],T(40)-0.4,1.6);A.life(mia,t,0.5);A.face(mia,t,{e:'half',m:'flat'});door(t,Wd(40,'rossi')-0.3,E(44)+0.5);porchPots();});
 cut(Wd(40,'rossi')-0.1,'morning','hallway',IN_OTS,t=>{miaDoor(t,{e:'half',m:'sm'});rossiDoor(t,{e:'happy',m:'big'});door(t,Wd(40,'rossi')-0.3,E(44)+0.5);porchPots();});
