@@ -8,7 +8,7 @@ export function initSets({THREE,toon,S}){
   const path=n=>{const [k,f]=n.split(':');return KIT[k]+f+(f.includes('.')?'':'.glb');};
   async function load(n){if(!cache[n])cache[n]=L.loadAsync(path(n)).then(g=>{g.scene.traverse(o=>{if(o.isMesh){
       const ms=Array.isArray(o.material)?o.material:[o.material];
-      const tm=ms.map(m=>{const t=toon('#ffffff');if(m.color)t.color.copy(m.color);if(m.map){t.map=m.map;}if(m.transparent){t.transparent=true;t.opacity=m.opacity;}t.side=m.side;t.userData.base=t.color.clone();return t;});
+      const tm=ms.map(m=>{const t=toon('#ffffff');if(m.color)t.color.copy(m.color);if(m.map){t.map=m.map;}if(m.transparent){t.transparent=true;t.opacity=m.opacity;}t.side=m.side;t.userData.base=t.color.getHexString();return t;});
       o.material=Array.isArray(o.material)?tm:tm[0];o.castShadow=true;o.receiveShadow=true;}});return g.scene;});
     return (await cache[n]).clone(true);}
   // place(name,[x,y,z],rotY,scale,{tint:{matIndex|'all':color}, h:targetHeight})
@@ -17,7 +17,7 @@ export function initSets({THREE,toon,S}){
     g.scale.setScalar(sc);if(o.sx)g.scale.x*=o.sx;
     if(o.tint){g.traverse(m=>{if(m.isMesh){const ar=Array.isArray(m.material)?m.material:[m.material];
       m.material=Array.isArray(m.material)?ar.map(x=>x.clone()):ar[0].clone();const a2=Array.isArray(m.material)?m.material:[m.material];
-      a2.forEach(x=>{const key=x.userData.base?.getHexString();const c=o.tint[key]||o.tint.all;if(c)x.color.set(c);});}});}
+      a2.forEach(x=>{const key=x.userData.base;const c=o.tint[key]||o.tint.all;if(c)x.color.set(c);});}});}
     (o.parent||S).add(g);return g;}
   async function many(list,parent){return Promise.all(list.map(a=>place(a[0],a[1],a[2]||0,a[3]||1,Object.assign({parent},a[4]||{}))));}
   return {load,place,many,KIT};
