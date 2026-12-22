@@ -79,6 +79,8 @@ window.thumb=(o={})=>{const t=12.3;CAST.forEach(c=>{A.reset(c);c.visible=false;}
   A.face(rossi,t,{e:'happy',m:'big'});rossi.armR.hand.add(bowl);bowl.visible=true;bowl.position.set(-0.08,-0.2,0.18);A.setArm(rossi,1,'hold');
   A.face(tara,t,{e:'happy',m:'grin'});A.setArm(tara,1,'wave',1);suit1.visible=true;suit1.position.set(tara.position.x+0.45,0,tara.position.z+0.2);suit2.visible=true;suit2.position.set(tara.position.x-0.4,0,tara.position.z+0.3);suit2.rotation.y=0.4;
   cat.visible=true;cat.position.set(7.35,0,1.25);cat.rotation.y=0.5;cat.faceMat.map=cat.CF.smug;
+  if(o.solo){HOME.room.visible=false;CAST.forEach(c=>{if(c!==mia)c.visible=false;});cat.visible=false;[tray,gphone,bowl,suit1,suit2].forEach(x=>x.visible=false);dust.visible=false;rays.forEach(r=>r.visible=false);
+    S.background=new THREE.Color('#00ff00');if(S.fog)S.fog=null;A.face(mia,t,{e:o.e||'wide',m:o.m||'grin',x:'sweat',b:'worried',lk:0});A.arms(mia,o.pose||'mouth',o.pose2||o.pose||'mouth',1);grade.uniforms.vig.value=0;}
   const h=A.headP(mia);const look=V(h.x+(o.lx??0.75),h.y-(o.ly??0.2),h.z-0.8);const pos=V(h.x+(o.px??0.3),h.y+(o.py??0.12),h.z+(o.pz??2.7));
   cam.position.copy(pos);cam.fov=o.fov||38;cam.up.set(0,1,0);cam.lookAt(look);cam.updateProjectionMatrix();
   bokeh.uniforms.focus.value=pos.distanceTo(h);bokeh.uniforms.aperture.value=0.0012;bokeh.uniforms.aspect.value=W/H;comp.render();
