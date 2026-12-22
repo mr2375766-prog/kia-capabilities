@@ -7,3 +7,4 @@ node_modules/
 __pycache__/
 projects/russia_15min/sfx/
 projects/kaliningrad/sfx/
+projects/mia3d/sfx_lib/

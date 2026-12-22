@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {buildHome} from './home.js';
+import {initChars} from './chars3.js';
+import {initAnim} from './anim4.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+
+const Q=new URLSearchParams(location.search);
+const W=+Q.get('w')||1280,H=Math.round(W*9/16);
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H,false);R.setPixelRatio(1);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene();S.background=new THREE.Color('#2a2238');
+const cam=new THREE.PerspectiveCamera(40,W/H,0.03,100);
+
+// ---------- materials / helpers ----------
+const mkG=v=>{const t=new THREE.DataTexture(new Uint8Array(v),3,1,THREE.RedFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
+const gm=mkG([110,190,255]),gmS=mkG([212,238,255]);
+const skinM=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gmS});
+const toon=(c,o={})=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:gm},o));
+const INK=new THREE.MeshBasicMaterial({color:'#2b1d4e',side:THREE.BackSide});
+function ol(mesh,th=0.02){mesh.geometry.computeBoundingSphere();const r=mesh.geometry.boundingSphere.radius;const o=new THREE.Mesh(mesh.geometry,INK);o.scale.setScalar(1+th/r);mesh.add(o);return mesh;}
+function M(geo,col,th=0.02,o={}){const m=new THREE.Mesh(geo,typeof col==='string'?toon(col,o):col);m.castShadow=true;m.receiveShadow=true;if(th)ol(m,th);return m;}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const ss=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const camE=u=>{u=clamp(u,0,1);return 0.72*u+0.28*ss(u);};   // gentle ease-in, then almost linear (measured on the reference)
+const V=(a,b,c)=>new THREE.Vector3(a,b,c);
+const ff=new FontFace('Caveat','url(assets/caveat.ttf)');await ff.load();document.fonts.add(ff);
+
+const C=initChars({THREE,M,toon,skinM,gmS,RoundedBoxGeometry});
+const TL=await (await fetch(Q.get('tl')||'timing4.json')).json();
+const HOME=await buildHome({THREE,S,M,toon,RoundedBoxGeometry});
+S.traverse(o=>{if(o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.x+1.7)<0.01&&Math.abs(o.position.z+2.85)<0.01)o.visible=false;});
+const {FL,dust,rays,sun}=HOME;
+
+// ---------- cast ----------
+const mia=C.makeChar({id:'mia',hair:'long',hairC:'#4a2c20',top:'#b9a0de',top2:'#a88fd2',bottom:'#4a5f8f',iris:'#6b4aa8',clip:1});
+const jess=C.makeChar({id:'jess',skin:'#f2c7a8',hair:'bun',hairC:'#c0532d',top:'#7fbf8e',top2:'#6aa77a',bottom:'#3d4a6b',iris:'#3f8a5a',brow:'#9a3f22',glasses:'#2b1d4e',freck:1});
+const grant=C.makeChar({id:'grant',skin:'#efc4a4',hair:'short',hairC:'#8a8a96',top:'#4a5568',bottom:'#2d3340',lash:false,brow:'#6a6a76',browW:12,iris:'#3a5a8a',tie:'#e5484d',collar:false});
+/*CAST*/
+
+// ---------- HUD ----------
+const HUD=new THREE.Scene();const AR=W/H;const hcam=new THREE.OrthographicCamera(-AR,AR,1,-1,0,10);hcam.position.z=5;
+function wordTex(txt,fill,stroke,size=300,w=1024,h=420){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  g.font=`900 ${size}px "Inter Display", Inter, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  g.fillStyle='rgba(20,10,40,.35)';g.fillText(txt,w/2+10,h/2+16);g.strokeStyle=stroke;g.lineWidth=46;g.strokeText(txt,w/2,h/2);g.fillStyle=fill;g.fillText(txt,w/2,h/2);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const plane=(map,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,depthTest:false}));m.visible=false;HUD.add(m);return m;};
+const NOT=wordTex('NO','#ff4d5e','#2b1d4e');const NOS=[];for(let i=0;i<5;i++){const t=NOT.clone();t.needsUpdate=true;t.repeat.set(0.2,1);t.offset.set(i*0.2,0);NOS.push(plane(t,1.4*0.2,0.575));}
+const YEST=wordTex('YES!','#ffd23f','#2b1d4e');const YES=plane(YEST,1.4,0.575);YES.renderOrder=3;
+const burstT=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.translate(256,256);g.fillStyle='#fff6c2';g.strokeStyle='#2b1d4e';g.lineWidth=10;
+  g.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?150:240;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}g.closePath();g.fill();g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const BURST=plane(burstT,1.3,1.3);BURST.renderOrder=2;
+const fadeM=new THREE.Mesh(new THREE.PlaneGeometry(10,4),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:0,depthTest:false}));HUD.add(fadeM);
+const popK=(t,t0,hold)=>{if(t<t0)return 0;if(t>t0+hold)return Math.max(0,1-(t-t0-hold)/0.15);const u=Math.min(1,(t-t0)/0.3),c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);};
+
+// ---------- post: bokeh, bloom, output, colour grade ----------
+const comp=new EffectComposer(R);comp.setSize(W,H);
+comp.addPass(new RenderPass(S,cam));
+const bokeh=new BokehPass(S,cam,{focus:3,aperture:0.004,maxblur:0.01});comp.addPass(bokeh);
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.2,0.5,0.92));
+comp.addPass(new OutputPass());
+const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},tint:{value:V(1,1,1)},sat:{value:1},con:{value:1},vig:{value:0.3},lift:{value:V(0,0,0)},flash:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tDiffuse;uniform vec3 tint,lift;uniform float sat,con,vig,flash;varying vec2 vUv;
+  void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;c=c*tint+lift;
+  vec2 d=vUv-.5;c*=1.-vig*dot(d,d)*1.6;c=mix(c,vec3(1.),flash);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`});
+comp.addPass(grade);
+const GRADES={morning:{tint:[1.05,1.0,0.94],sat:1.22,con:1.12,vig:0.32,lift:[0.01,0,0.02]},kitchen:{tint:[1.02,1.02,0.97],sat:1.2,con:1.1,vig:0.28,lift:[0,0,0]},
+  office:{tint:[0.95,1.0,1.06],sat:1.0,con:1.12,vig:0.36,lift:[0,0.005,0.02]},insert:{tint:[1.03,1.0,0.97],sat:1.2,con:1.12,vig:0.42,lift:[0,0,0]}};

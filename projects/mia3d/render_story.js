@@ -4,7 +4,7 @@ const W=+process.argv[2]||1280,A=process.argv[3],B=process.argv[4],OUT=process.a
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const p=await b.newPage({viewport:{width:W,height:Math.round(W*9/16)}});
   p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CON',m.text())});
-  await p.goto('http://localhost:8124/'+(process.env.PAGE||'story.html')+'?w='+W);await p.waitForFunction('window.ready===true',{timeout:120000});
+  await p.goto('http://localhost:8124/'+(process.env.PAGE||'story.html')+((process.env.PAGE||'').includes('?')?'&':'?')+'w='+W);await p.waitForFunction('window.ready===true',{timeout:120000});
   if(A==='stills'){for(const t of B.split(',')){await p.evaluate(t=>window.frame(t),+t);await p.screenshot({path:`${OUT}_${t}.jpg`,type:'jpeg',quality:85});}await b.close();return;}
   if(A==='dur'){console.log(await p.evaluate('window.DUR'));await b.close();return;}
   const f0=Math.round(+A*30),f1=Math.round(+B*30);
